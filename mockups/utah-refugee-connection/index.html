@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utah Refugee Connection — Volunteer audit and five sign-up page designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio's audit memo — calm, specific, every number sourced.
+   IDEA: the volunteer's path, step by step, then the fixes.
+   COLOUR and TYPE: Utah Refugee Connection orange, purple and green on white; Outfit titles, DM Sans body.
+   LAYOUT: single column to 1080px, tables stack on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0F141B);--ink:light-dark(#141A22,#ECEFF3);--muted:light-dark(#59606B,#A9B1BD);
+--line:light-dark(#E6E1DA,#29313C);--wash:light-dark(#FBF7F2,#18202A);--p:light-dark(#5A4A86,#B3A3E6);--o:light-dark(#B9501A,#F59A5B);--g:light-dark(#00704F,#4FD1A0)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--p);text-underline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{border-bottom:6px solid transparent;border-image:linear-gradient(90deg,#F27A29 20%,#F8B23A 20% 40%,#C83858 40% 60%,#685890 60% 80%,#00805A 80%) 1}
+header.top .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px;font-size:15px;color:var(--muted)}
+header.top b{color:var(--ink)}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:800;margin-top:44px;max-width:24ch;color:var(--p)}
+h2{font-size:clamp(23px,2.8vw,30px);font-weight:800;margin:60px 0 14px}
+h3{font-size:19px;font-weight:600;margin:26px 0 6px}
+.lede{font-size:clamp(18px,2vw,21px);max-width:64ch;margin:18px 0 0}
+.note{color:var(--muted);font-size:15px}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:34px 0 0}
+.marks div{border-radius:14px;padding:18px;background:var(--wash);border-top:5px solid #F27A29}
+.marks div:nth-child(2){border-color:#685890}.marks div:nth-child(3){border-color:#C83858}.marks div:nth-child(4){border-color:#00805A}
+.marks b{display:block;font:800 clamp(26px,3.4vw,38px)/1.05 Outfit,sans-serif;color:var(--p)}
+.marks span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+nav.toc{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;margin-top:30px}
+nav.toc .wrap{display:flex;gap:22px;overflow-x:auto;padding-block:12px;font-size:15px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink)}
+.path{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:p}
+.path li{counter-increment:p;padding:16px;border-radius:12px;border:1px solid var(--line);font-size:15px}
+.path li::before{content:"Step " counter(p);display:block;font:800 13px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin-bottom:4px}
+.path b{display:block;font-size:16px;margin-bottom:2px}
+.path li.bad{border-color:#C83858;background:light-dark(#FDF1F3,#2A1A20)}
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.dir{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dir:hover{border-color:var(--p)}
+.dir i{display:block;aspect-ratio:16/9;background:#ccd center/cover}
+.dir div{padding:14px 16px 16px}
+.dir b{display:block;font:800 19px Outfit,sans-serif;color:var(--p)}
+.dir span{font-size:15px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:700}
+td.n{font:800 18px Outfit,sans-serif;color:var(--o);width:2.2em}
+td.e{white-space:nowrap}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700;background:var(--wash)}
+.scroll{overflow-x:auto}
+.outline{counter-reset:s;list-style:none;padding:0;margin:18px 0 0}
+.outline li{counter-increment:s;position:relative;padding:16px 0 16px 64px;border-bottom:1px solid var(--line)}
+.outline li::before{content:counter(s);position:absolute;left:0;top:14px;width:44px;height:44px;border-radius:50%;background:#685890;color:#fff;display:grid;place-items:center;font:800 18px Outfit,sans-serif}
+.outline b{display:block;font-size:18px}
+.outline p{margin:4px 0 0}
+.cta{background:var(--wash);border-left:5px solid #F27A29;padding:18px 22px;margin:24px 0 0;border-radius:4px}
+.cta p{margin:6px 0 0}
+.good{background:var(--wash);padding:16px 20px;border-radius:10px;margin-top:16px}
+ul.src{columns:2 280px;padding-left:18px;font-size:15px}
+footer{margin-top:72px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media(max-width:760px){.marks,.path{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--muted);font-size:13px}.stack td:empty{display:none}.outline li{padding-left:56px}}
+@media(max-width:440px){.path{grid-template-columns:1fr}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><span><b>Impact Sidekick</b> · prepared for Amy Dott Harmer, Utah Refugee Connection</span><span>Checked read-only on November 30, 2026</span></div></header>
+
+<main>
+<div class="wrap">
+<h1>Utah Refugee Connection: great reach, and a volunteer sign-up that happens somewhere else</h1>
+<p class="lede">serverefugees.org ranks first on Google for people looking to donate to refugees in Utah, and second for people looking to volunteer. But when someone decides to come to a Refugee Cultural Night, they’re sent to a SignUpGenius page where a date that has already passed is listed first, everyone who signed up is shown by name, and the page is surrounded by outside ads.</p>
+<p class="lede">Below are the volunteer path as a visitor sees it today, the top gaps we found across the site, and five designs for a volunteer page that keeps people on your site.</p>
+
+<div class="marks">
+<div><b>Nov 4</b><span>the first date on the sign-up list, with a live Sign Up button, almost four weeks after it happened</span></div>
+<div><b>19</b><span>volunteer names listed publicly under the Nov 4 date alone</span></div>
+<div><b>40</b><span>homepage speed score on mobile, out of 100</span></div>
+<div><b>#1</b><span>on Google for “donate to refugees Utah”</span></div>
+</div>
+</div>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+<a href="#path">The volunteer path today</a><a href="#designs">Design directions</a><a href="#gaps">Top gaps</a><a href="#outline">Volunteer page outline</a><a href="#details">Audit details</a><a href="#sources">Sources</a>
+</div></nav>
+
+<div class="wrap">
+<h2 id="path">The volunteer path today</h2>
+<p>What a visitor who wants to attend a Cultural Night sees, from the homepage:</p>
+<ol class="path">
+<li><b>Homepage</b>“Volunteer” or “Get Involved” opens the Serve page.</li>
+<li><b>Serve page</b>Find “Attend a Refugee Cultural Night” in the list of opportunities and click it.</li>
+<li class="bad"><b>SignUpGenius</b>The visitor leaves your site. Ads load above, beside and below the page.</li>
+<li class="bad"><b>Date list</b>11/04/2026 is listed first with a Sign Up button. Attendee names are listed under each date.</li>
+</ol>
+<p class="note">The other volunteer options on the Serve page are emails or links to partner organizations. Cultural Nights are the only ones with a sign-up list.</p>
+
+<h2 id="designs">Five design directions</h2>
+<p>Five very different volunteer pages, each with a matching homepage hero (open any design, then use the Volunteer button in its header). Every version shows only upcoming dates with the spots left, never shows a volunteer’s name, has no outside ads, and works on a phone. They use your logo, colors, photos and body font from your site. Outfit stands in for Stolzl, your Adobe heading font.</p>
+<div class="dirs">
+<a class="dir" href="design-1-open-circle.html"><i style="background-image:url(img/hero.jpg);background-position:46% 40%"></i><div><b>1. Open Circle</b><span>Your site as it is today, cleaned up: the logo’s circles, lots of white space and orange buttons.</span></div></a>
+<a class="dir" href="design-2-cultural-night.html"><i style="background-image:url(img/womens-day.jpg);background-position:center 30%"></i><div><b>2. Cultural Night</b><span>The evening as the front door: a night-blue page lit by your logo’s colored stones, with ticket-style dates.</span></div></a>
+<a class="dir" href="design-3-community-board.html"><i style="background-image:url(img/craft.jpg)"></i><div><b>3. Community Board</b><span>A neighborhood notice board: pinned flyers, tear-off date tabs and a sign-up sheet that keeps names private.</span></div></a>
+<a class="dir" href="design-4-mosaic.html"><i style="background-image:url(img/teens.jpg)"></i><div><b>4. Mosaic</b><span>Many communities, one picture: your six colors as a tiled grid with big, confident type.</span></div></a>
+<a class="dir" href="design-5-clear-steps.html"><i style="background-image:url(img/mother.jpg)"></i><div><b>5. Clear Steps</b><span>Plain words and big buttons, three steps, and a “who’s coming?” helper that points families, groups and Scouts to the right sign-up.</span></div></a>
+</div>
+<p class="note">Mock-ups only: the forms don’t send anything. Dates, spots, places and project details are taken from your site and your Cultural Nights sign-up page as of November 30. Past dates hide themselves automatically.</p>
+
+<h2 id="gaps">Top 9 gaps, ranked by impact on volunteers and giving</h2>
+<p class="note">Effort: small is under a day, medium is a few days, large is an ongoing program.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>#</th><th>Gap</th><th>What we found</th><th>Fix</th><th>Effort</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td><b>Volunteer sign-up happens off your site</b></td><td>The Cultural Nights SignUpGenius page lists 11/04/2026 first, still with a Sign Up button. Everyone who signed up is listed by name under each date: 10 names on the Nov 4 date plus “+9 more,” 4 on Jan 13 and 1 on Mar 17. On November 30 the ads around it included prescription-drug banners, a credit card and streaming promotions.</td><td>A volunteer page on your site: upcoming dates only, spots left, a short form, private names, a confirmation with directions and a calendar invite.</td><td class="e"><span class="pill">Medium</span></td></tr>
+<tr><td class="n">2</td><td><b>No Cultural Night page</b></td><td>For “refugee cultural night Salt Lake,” your Facebook and Instagram posts rank above the site, and the site result is the homepage. There’s no page that explains the night and its dates.</td><td>One Cultural Night page (part of the volunteer page) with what to expect, ages, location and dates.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">3</td><td><b>Theme demo pages are public</b></td><td>/team/david-green/ shows a stock “Senior Engineer” with “Design 80%, Branding 90%, Construction 88%” and Latin filler. The Board and Memoriam archive pages show real names above the same filler, under a “Request a Quote” button. /newsletter-popup/ says “Open Demo.” All are in the sitemap Google reads.</td><td>Unpublish the demo team, layout and testimonial pages, and remove them from the sitemap. Keep the real Our Team page.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">4</td><td><b>Homepage buttons go to the wrong place</b></td><td>“PayPal Donation” opens the Give page, which has no PayPal option (gifts go through Givebutter). “Ongoing Donation Needs” also opens the Give page rather than In-Kind Giving.</td><td>Rename “PayPal Donation” and point “Ongoing Donation Needs” at the In-Kind Giving page.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">5</td><td><b>Broken partner links</b></td><td>On the homepage partner carousel, the Spice Kitchen Incubator and Utah Health and Human Rights cards open a “Page not found” page.</td><td>Link both cards to Local Providers, like the others.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">6</td><td><b>Slow on phones</b></td><td>Mobile speed scores: homepage 40, Serve 67, Give 67. On the homepage, the main photo takes 18.9 s to finish loading in Google’s mobile test.</td><td>Resize and compress the hero and carousel images, and load below-the-fold images later.</td><td class="e"><span class="pill">Medium</span></td></tr>
+<tr><td class="n">7</td><td><b>Accessibility</b></td><td>WAVE on the homepage: 41 errors (39 links with no text, 2 empty buttons) and 28 contrast errors. Serve page: 8 errors and 19 contrast errors. Give page: 12 errors and 5 contrast errors.</td><td>Add text labels to icon links and buttons, and darken text on colored backgrounds.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">8</td><td><b>SEO basics</b></td><td>The homepage meta description is just “Utah Refugee Support.” The homepage has 8 H1 headings and the Serve page has 6. Empty testimonial archive pages that say “No results” are in the sitemap.</td><td>A real description for the top pages, one H1 per page, and a cleaned-up sitemap.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">9</td><td><b>Your best proof isn’t on the site</b></td><td>Charity Navigator rates you a Four-Star Charity (90%), and the site doesn’t mention it. Google’s Ads Transparency Center shows no ads for the site, so Google Ad Grants (free search ads for eligible nonprofits) appear unused.</td><td>Add the rating near Donate, and apply for Ad Grants pointed at the volunteer and give pages.</td><td class="e"><span class="pill">Medium</span></td></tr>
+</tbody></table>
+</div>
+
+<div class="good"><b>What’s already working:</b> you’re #1 on Google for “donate to refugees Utah,” #2 for “volunteer with refugees Salt Lake” and #3 for “refugee donation drop off Salt Lake.” Instagram (@serverefugees) has more than 10,000 followers. utahrefugee.org forwards correctly to the main site. And the in-kind page’s specifics (sizes 4 to 7 diapers, 100 to 120 oz detergent, the General Kit contents) are exactly what group leaders need; the designs reuse them.</div>
+
+<h2 id="outline">The volunteer page we’d build</h2>
+<p>Most volunteers arrive as a family, a ward, a school or a Scout. The page should let each of them pick something real and be done in under a minute, without leaving the site.</p>
+<ol class="outline">
+<li><b>Homepage hero</b><p>“Create belonging for refugees in Utah” with one Volunteer button and a line showing the next Cultural Night and spots left.</p></li>
+<li><b>Volunteer page header</b><p>One sentence on what’s here, plus jump links: Cultural Nights, group projects, drop-offs, partner roles.</p></li>
+<li><b>Cultural Night</b><p>What happens, ages 8 and up, the Granite School District Board Room, and only upcoming dates with spots left.</p></li>
+<li><b>The sign-up form</b><p>What you’d like to do, the date, how many are coming, an optional group name, name and email. Names are only seen by your team.</p></li>
+<li><b>Confirmation</b><p>The date and place, directions, an add-to-calendar file, and a reminder email the day before.</p></li>
+<li><b>Group projects</b><p>General Kits, donation drives, Eagle Scout projects and event help, each with a Sign up button that preselects the form.</p></li>
+<li><b>Drop-offs</b><p>The Sharehouse at 3134 South 300 East, Mondays and Wednesdays 10 to 2, with directions.</p></li>
+<li><b>Partner roles</b><p>Youth mentoring, tutoring, English classes and more, clearly labeled as run by each partner.</p></li>
+</ol>
+<div class="cta"><b>The one clear next step</b><p>Every Volunteer button on the site opens this page, and every sign-up lands in one place your team can see, so new dates can be added in minutes and past ones disappear on their own.</p></div>
+
+<h2 id="details">Audit details</h2>
+<h3>Page speed (Google PageSpeed Insights)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Page</th><th>Mobile</th><th>Desktop</th><th>Mobile main content</th></tr></thead><tbody>
+<tr><td>Homepage</td><td>40</td><td>74</td><td>18.9 s</td></tr>
+<tr><td>/serve/</td><td>67</td><td>95</td><td>5.3 s</td></tr>
+<tr><td>/give/</td><td>67</td><td>98</td><td>4.4 s</td></tr>
+</tbody></table></div>
+<p class="note">Run November 30 between 11:35 and 11:40 AM MT. Lab scores move a few points between runs.</p>
+<h3>Accessibility (WAVE)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Page</th><th>Errors</th><th>Contrast errors</th><th>Alerts</th></tr></thead><tbody>
+<tr><td>Homepage</td><td>41</td><td>28</td><td>129</td></tr>
+<tr><td>/serve/</td><td>8</td><td>19</td><td>46</td></tr>
+<tr><td>/give/</td><td>12</td><td>5</td><td>17</td></tr>
+</tbody></table></div>
+<h3>Site crawl</h3>
+<p>The WordPress sitemap lists 85 addresses. The main pages all load and most have good descriptions. Theme leftovers in the sitemap include four layout pages (/layouts/…), the demo team pages (/team/, /team/david-green/, the Experts, Board and Memoriam archives), four testimonial archives and /newsletter-popup/. /portfolio/ and /team/ have no meta description.</p>
+<h3>Google search (signed-in browser, may be slightly personalized)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Search</th><th>serverefugees.org</th><th>Others on page one</th></tr></thead><tbody>
+<tr><td>donate to refugees Utah</td><td>#1 and #8</td><td>Utah Valley Refugees, LHI, Workforce Services, IRC</td></tr>
+<tr><td>volunteer with refugees Salt Lake</td><td>#2</td><td>IRC, Know Your Neighbor, Workforce Services, Catholic Community Services</td></tr>
+<tr><td>refugee donation drop off Salt Lake</td><td>#3 and #9</td><td>IRC, LHI, Granite School District</td></tr>
+<tr><td>refugee cultural night Salt Lake</td><td>#4 (homepage)</td><td>Your own Facebook and Instagram posts, userve.utah.gov</td></tr>
+</tbody></table></div>
+<h3>Public profiles and reach</h3>
+<p>Charity Navigator: Four-Star Charity, 90%. Instagram: 10.2K+ followers, per Google’s listing. Google Ads Transparency Center: no ads for serverefugees.org.</p>
+<h3>How peers handle volunteer sign-up</h3>
+<p>The IRC in Salt Lake City lists its current volunteer roles on its own site, each with an “available until” date, and keeps an in-kind needs page with a priority item called out. Catholic Community Services lists volunteer roles on its own site, filtered by program. Neither sends volunteers to a third-party sign-up page.</p>
+
+<h2 id="sources">Sources and method</h2>
+<p class="note">All checks were read-only on November 30, 2026, using a normal browser. Nothing was submitted or signed up for, and every finding above is visible on screen to any visitor.</p>
+<ul class="src">
+<li><a href="https://serverefugees.org/">serverefugees.org homepage</a></li>
+<li><a href="https://serverefugees.org/serve/">Serve page</a></li>
+<li><a href="https://serverefugees.org/give/">Give page</a></li>
+<li><a href="https://serverefugees.org/in-kind-giving/">In-Kind Giving page</a></li>
+<li><a href="https://www.signupgenius.com/go/4090d4da4a82fa1fe3-refugee">Cultural Nights sign-up page</a></li>
+<li><a href="https://serverefugees.org/wp-sitemap.xml">Site sitemap</a></li>
+<li><a href="https://serverefugees.org/team/david-green/">Demo team page</a></li>
+<li><a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fserverefugees.org%2F&form_factor=mobile">PageSpeed Insights: homepage</a></li>
+<li><a href="https://wave.webaim.org/report#/https://serverefugees.org/">WAVE: homepage</a></li>
+<li><a href="https://adstransparency.google.com/?region=US&domain=serverefugees.org">Google Ads Transparency Center</a></li>
+<li><a href="https://www.charitynavigator.org/ein/263952217">Charity Navigator profile</a></li>
+<li><a href="https://www.instagram.com/serverefugees/">Instagram</a></li>
+<li><a href="https://www.rescue.org/volunteer-opportunities/salt-lake-city-ut">IRC Salt Lake City volunteer opportunities</a></li>
+<li><a href="https://www.rescue.org/announcement/items-needed-refugees-salt-lake-city">IRC items needed</a></li>
+<li><a href="https://www.ccsutah.org/get-involved/volunteer">Catholic Community Services volunteer page</a></li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap">Prepared by Impact Sidekick · impactsidekick.com · marc@impactsidekick.com</div></footer>
+</body>
+</html>
