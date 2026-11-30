@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camp Hobé · Direction 1: Trail Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Trail Map: the summer drawn as a camp trail map. Their logo's mountains and sun, a dashed trail through each program, handwritten labels. */
+:root{--green:#81BE41;--green-d:#4E8A1C;--blue:#054F7D;--orange:#DD890B;--paper:#FBFAF4;--ink:#17324A;--mute:#55697A;--line:#E3E0D2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}img{display:block;max-width:100%}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+header.bar{position:sticky;top:0;z-index:10;background:rgba(251,250,244,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;gap:20px;height:76px}
+.logo img{height:58px;width:auto}
+nav.main{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:500}
+nav.main a{text-decoration:none;color:var(--ink)}nav.main a:hover{color:var(--green-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--orange);color:#fff;font:600 15px Poppins,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 3px 0 #A86505}
+.btn:hover{background:#C77A06}
+.btn.blue{background:var(--blue);box-shadow:0 3px 0 #03324F}
+.btn.line{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px) 30px}
+.hero small{color:var(--green-d);font-weight:600}
+.hero h1{font:800 clamp(44px,6.4vw,84px)/.98 Poppins,sans-serif;margin:8px 0 16px;color:var(--blue);letter-spacing:-.02em}
+.hero h1 span{color:var(--green)}.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{font-size:clamp(17px,1.6vw,19px);max-width:46ch;margin:0 0 24px;color:#2C4559}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.map{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .stop{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid var(--blue);border-radius:14px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 4px 0 rgba(5,79,125,.15)}
+.map .stop b{display:block;font:700 19px Caveat,cursive;color:var(--orange);line-height:1}
+.map .stop:hover{background:var(--blue);color:#fff}
+.trail{stroke-dasharray:10 10;animation:walk 2.5s linear infinite}
+@keyframes walk{to{stroke-dashoffset:-40}}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.proof div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.proof b{display:block;font:800 clamp(30px,3.6vw,44px)/1 Poppins;color:var(--blue)}
+.proof span{font-size:14.5px;color:var(--mute)}
+.note{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+section{padding:clamp(56px,8vw,96px) 0}
+h2{font:800 clamp(32px,4.4vw,54px)/1.05 Poppins;margin:0 0 12px;color:var(--blue);letter-spacing:-.01em;text-wrap:balance}
+.lead{font-size:clamp(17px,1.7vw,20px);max-width:60ch;color:#2C4559;margin:0}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.door{border-radius:22px;padding:26px;color:#fff;display:flex;flex-direction:column;gap:10px}
+.door h3{margin:0;font:800 26px/1.1 Poppins}
+.door p{margin:0;flex:1}
+.door a{color:#fff;font-weight:600}
+.d1{background:var(--green-d)}.d2{background:var(--blue)}.d3{background:var(--orange)}
+.programs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px}
+.prog{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.prog .ph{aspect-ratio:4/3;background:#ccd center/cover}
+.prog .tx{padding:14px}
+.prog .hand{color:var(--orange);font-size:22px;line-height:1}
+.prog h3{margin:2px 0 6px;font-size:18px;line-height:1.2}
+.prog p{margin:0;font-size:14.5px;color:#41586B}
+.gift{background:var(--blue);color:#fff}
+.gift h2{color:#fff}.gift .lead{color:#D5E6F2}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+.ladder div{background:rgba(255,255,255,.08);border-radius:16px;padding:16px;border-top:4px solid var(--green)}
+.ladder b{display:block;font:800 30px Poppins;color:#fff}
+.ladder span{font-size:14.5px;color:#D5E6F2}
+.campsite{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,48px);align-items:center}
+.campsite .ph{aspect-ratio:16/11;border-radius:22px;background:#ccd url(img/pool.jpg) center/cover}
+.campsite ul{padding-left:20px;margin:14px 0}
+.safe{background:#EAF4DD;border-radius:16px;padding:16px 18px;margin-top:14px;font-size:15.5px}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.quotes figure{margin:0;background:#fff;border:2px dashed var(--green);border-radius:20px;padding:22px}
+.quotes blockquote{margin:0;font:700 30px/1.15 Caveat,cursive;color:var(--blue)}
+.quotes figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+.partners{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.partners span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px}
+footer{background:var(--ink);color:#DCE6EE}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding-block:52px}
+footer h4{margin:0 0 10px;font:700 24px Caveat,cursive;color:var(--green)}
+footer a{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.signup{display:flex;gap:8px;margin-top:12px;max-width:440px}
+.signup input{flex:1;min-height:48px;border-radius:999px;border:0;padding:0 18px;font:16px Poppins,sans-serif}
+.legal{border-top:1px solid #2C4A63;padding:16px 0;font-size:13.5px;color:#9FB3C4}
+/* Give page */
+.gp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);padding-block:clamp(30px,5vw,64px)}
+.gp h1{font:800 clamp(40px,5.6vw,72px)/1 Poppins;color:var(--blue);margin:8px 0 14px}
+.gp h1 span{color:var(--orange)}
+.card{background:#fff;border-radius:26px;padding:28px;box-shadow:0 16px 40px rgba(5,79,125,.12);border:1px solid var(--line)}
+.freq{display:grid;grid-template-columns:1fr 1fr;background:#EEF2F5;border-radius:999px;padding:4px;margin-bottom:16px}
+.freq button{min-height:44px;border:0;border-radius:999px;background:transparent;font:600 15px Poppins;color:var(--ink);cursor:pointer}
+.freq button[aria-pressed=true]{background:var(--blue);color:#fff}
+.amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.amt{min-height:54px;border-radius:14px;border:2px solid var(--line);background:#fff;font:700 18px Poppins;color:var(--ink);cursor:pointer}
+.amt[aria-pressed=true]{border-color:var(--orange);background:#FFF4E3}
+.other{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:14px;font-weight:600}
+.other input{min-height:48px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font:16px Poppins}
+.impact{background:#EAF4DD;border-radius:14px;padding:12px 14px;margin:14px 0;font-weight:500;min-height:3.2em}
+.givebtn{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--orange);color:#fff;font:700 17px Poppins;cursor:pointer;box-shadow:0 3px 0 #A86505}
+.demo{font-size:13px;color:var(--mute);margin:10px 0 0;text-align:center}
+.give-ok h3{font:800 32px Poppins;color:var(--blue);margin:0 0 8px}
+.more{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.more li{display:grid;grid-template-columns:90px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.more b{color:var(--orange)}
+.ways{columns:2 220px;padding-left:18px}
+@media(max-width:1000px){nav.main{display:none}.programs{grid-template-columns:repeat(3,minmax(0,1fr))}.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.hero,.campsite,.gp{grid-template-columns:1fr}.doors,.quotes{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.programs,.ladder{grid-template-columns:1fr 1fr}.map .stop{font-size:11px;padding:4px 8px}.map .stop b{font-size:15px}.logo img{height:46px}header.bar .btn{padding:0 14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.trail{animation:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<a class="logo" href="#top"><img src="img/logo.png" alt="Camp Hobé: Kids. Cancer. Camp."></a>
+<nav class="main" aria-label="Main"><a href="#programs">Our camps</a><a href="#families">For families</a><a href="#families">Volunteer</a><a href="#camp">About camp</a></nav>
+<a class="btn" href="#give">Send a kid to camp</a>
+</div></header>
+
+<main data-view="home" id="top">
+<div class="wrap">
+<div class="hero">
+<div>
+<small>Since 1985 · Utah and the Intermountain West</small>
+<h1><span>Kids.</span> Cancer. <em>Camp.</em></h1>
+<p>A week where kids being treated for cancer, and their brothers and sisters, get to just be kids. Camp Hobé is almost free for families, because donors cover the rest.</p>
+<div class="ctas"><a class="btn" href="#give">Send a kid to camp</a><a class="btn line" href="#families">For families</a></div>
+</div>
+<div class="map" aria-label="A trail map of the Camp Hobé year">
+<svg viewBox="0 0 500 500" aria-hidden="true">
+<circle cx="415" cy="78" r="34" fill="#F7C531"/><g stroke="#F7C531" stroke-width="5" stroke-linecap="round"><path d="M415 22v-14M415 148v-14M359 78h-14M485 78h-14M375 38l-10-10M465 128l-10-10M455 38l10-10M365 118l-10 10"/></g>
+<path d="M0 300 L110 170 L170 230 L250 120 L340 240 L400 190 L500 290 V500 H0Z" fill="#054F7D" opacity=".9"/>
+<path d="M250 120 L280 160 L262 156 L250 172 L238 154 L222 158Z" fill="#fff"/>
+<path d="M110 170 L128 192 L112 190 L100 200 L94 186Z" fill="#fff"/>
+<path d="M0 360 Q120 300 250 340 T500 330 V500 H0Z" fill="#81BE41"/>
+<path d="M0 420 Q140 380 260 410 T500 400 V500 H0Z" fill="#5E9E2A"/>
+<path class="trail" d="M60 470 C 120 430, 60 380, 140 360 S 260 400, 300 350 S 360 300, 420 330 S 470 400, 430 440" fill="none" stroke="#DD890B" stroke-width="6" stroke-linecap="round"/>
+<g fill="#17324A"><path d="M180 455l10-24 10 24z"/><path d="M196 455l8-18 8 18z"/></g>
+</svg>
+<a class="stop" href="#programs" style="left:14%;top:93%"><b>June</b>Day Camp</a>
+<a class="stop" href="#programs" style="left:28%;top:72%"><b>Week 1</b>Kids Week</a>
+<a class="stop" href="#programs" style="left:60%;top:70%"><b>Week 2</b>Teen Week</a>
+<a class="stop" href="#programs" style="left:84%;top:63%"><b>Online</b>Virtual Camp</a>
+<a class="stop" href="#programs" style="left:84%;top:88%"><b>All year</b>Family outings</a>
+</div>
+</div>
+<div class="proof" id="proof"></div>
+<p class="note" id="proofnote"></p>
+</div>
+
+<section id="families"><div class="wrap">
+<h2>Three ways onto the trail.</h2>
+<div class="doors">
+<div class="door d1"><h3>Families</h3><p>Is your child being treated for cancer or a similarly-treated disorder? Ask for a camp invitation and our staff will reach out about eligibility.</p><a href="#families">Request an invitation →</a></div>
+<div class="door d2"><h3>Volunteers</h3><p>Counselors, nurses, cooks, lifeguards and photographers make camp happen. Every volunteer reapplies each year.</p><a href="#families">See volunteer roles →</a></div>
+<div class="door d3"><h3>Donors</h3><p>Funding comes almost entirely from grants and donations. $1,000 sends one camper to a full week.</p><a href="#give">Send a kid to camp →</a></div>
+</div>
+</div></section>
+
+<section id="programs" style="padding-top:0"><div class="wrap">
+<h2>Every stop on the summer.</h2>
+<p class="lead">Camp happens every June at Camp Wapiti, with Virtual Camp online and free family outings through the year.</p>
+<div class="programs" id="progs"></div>
+</div></section>
+
+<section class="gift"><div class="wrap">
+<h2>What your gift does.</h2>
+<p class="lead" id="cost"></p>
+<div class="ladder" id="ladder"></div>
+<p style="margin-top:26px"><a class="btn" href="#give">Send a kid to camp</a></p>
+</div></section>
+
+<section id="camp"><div class="wrap campsite">
+<div class="ph" role="img" aria-label="Campers jumping into the pool at Camp Wapiti"></div>
+<div>
+<h2>A real camp, with real medical care.</h2>
+<p class="lead" id="place"></p>
+<ul id="feat"></ul>
+<div class="safe" id="medical"></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>Spirit Stick thoughts.</h2>
+<div class="quotes" id="quotes"></div>
+<p style="margin:34px 0 0;font-weight:600">In good company</p>
+<div class="partners" id="partners"></div>
+</div></section>
+</main>
+
+<main data-view="give" hidden>
+<div class="wrap gp">
+<div>
+<small class="hand" style="font-size:26px;color:var(--green-d)">Send a kid to camp</small>
+<h1>A week of being <span>just a kid.</span></h1>
+<p class="lead" id="gcost"></p>
+<ul class="more" id="more"></ul>
+<h3 style="margin:28px 0 6px">Other ways to give</h3>
+<ul class="ways" id="ways"></ul>
+</div>
+<div class="card" id="giveCard"></div>
+</div>
+</main>
+
+<footer><div class="wrap">
+<div><img src="img/logo.png" alt="" style="height:70px;background:#fff;border-radius:14px;padding:6px">
+<h4 style="margin-top:20px">Stay close to camp</h4><p style="margin:0;font-size:15px">News from camp, volunteer calls and family outings.</p>
+<form class="signup"><input type="email" placeholder="Email address" aria-label="Email address" required><button class="btn" type="submit">Sign up</button></form></div>
+<div><h4>Camp Hobé</h4><ul><li><a href="#give">Send a kid to camp</a></li><li><a href="#families">For families</a></li><li><a href="#families">Volunteer</a></li><li><a href="#camp">About camp</a></li></ul></div>
+<div><h4>Write to us</h4><p style="margin:0" id="addr"></p><ul style="margin-top:12px" id="soc"></ul></div>
+</div><div class="wrap legal">© <span data-year></span> Camp Hobé, Inc. A 501(c)(3) nonprofit.</div></footer>
+
+<script src="shared.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+$('proof').innerHTML=CH.proof.map(p=>`<div><b>${p.n}</b><span>${p.l}</span></div>`).join('');
+$('proofnote').textContent=CH.proofNote;
+$('progs').innerHTML=CH.programs.map(p=>`<article class="prog"><div class="ph" style="background-image:url(img/${p.img}.jpg)" role="img" aria-label="${p.t}"></div><div class="tx"><span class="hand">${p.a}</span><h3>${p.t}</h3><p>${p.d}</p></div></article>`).join('');
+$('cost').textContent=CH.cost;
+$('ladder').innerHTML=CH.amounts.map(a=>`<div><b>${CH.money(a.v)}</b><span>${a.t}</span></div>`).join('');
+$('place').textContent=CH.camp.place+'. '+CH.camp.drive+'.';
+$('feat').innerHTML=CH.camp.features.map(f=>`<li>${f}</li>`).join('');
+$('medical').textContent=CH.camp.medical;
+$('quotes').innerHTML=CH.quotes.map(q=>`<figure><blockquote>“${q.q}”</blockquote><figcaption>${q.a}, Spirit Stick Thoughts</figcaption></figure>`).join('');
+$('partners').innerHTML=CH.partners.map(p=>`<span>${p}</span>`).join('');
+$('gcost').textContent=CH.cost;
+$('more').innerHTML=CH.moreAmounts.map(a=>`<li><b>${CH.money(a.v)}</b><span>${a.t}</span></li>`).join('');
+$('ways').innerHTML=CH.otherWays.map(w=>`<li>${w}</li>`).join('');
+$('giveCard').innerHTML='<h2 style="font-size:28px;margin:0 0 16px">Choose your gift</h2>'+CH.giveForm();
+$('addr').innerHTML=CH.address.join('<br>');
+$('soc').innerHTML=CH.social.map(s=>`<li><a href="${s.u}">${s.n}</a></li>`).join('');
+CH.boot();
+}
+</script>
+</body>
+</html>
