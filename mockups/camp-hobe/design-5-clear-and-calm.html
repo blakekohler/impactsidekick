@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camp Hobé · Direction 5: Clear and Calm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Clear and Calm: written for a worried parent first. Plain answers, an eligibility check, the medical care up front, then the ask. */
+:root{--blue:#054F7D;--blue-l:#E7F0F6;--green:#81BE41;--green-l:#EEF6E4;--orange:#DD890B;--ink:#13293B;--mute:#53687A;--line:#DCE4EA}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}img{display:block;max-width:100%}
+h1,h2,h3{font-family:Poppins,sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,18px)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+header.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;gap:20px;height:74px}
+.logo img{height:54px;width:auto}
+nav.main{display:flex;gap:24px;margin-left:auto;font:600 15px Poppins}
+nav.main a{text-decoration:none;color:var(--ink)}nav.main a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;background:var(--blue);color:#fff;font:600 15px Poppins;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#03324F}
+.btn.o{background:var(--orange)}.btn.o:hover{background:#B87207}
+.btn.line{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(34px,5vw,64px) 0}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.06;margin:0 0 16px;color:var(--blue)}
+.hero p{font-size:clamp(18px,1.7vw,20px);color:#2E465A;margin:0 0 22px;max-width:48ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ph{aspect-ratio:4/5;border-radius:20px;background:#ccd url(img/railing.jpg) 40% center/cover;position:relative}
+.badge{position:absolute;left:-18px;bottom:24px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px rgba(19,41,59,.16);max-width:260px;font-size:15px}
+.badge b{display:block;font:600 16px Poppins;color:var(--blue)}
+.answers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.answers div{padding:20px;border-right:1px solid var(--line)}
+.answers div:last-child{border:0}
+.answers small{display:block;font:600 13px Poppins;color:var(--mute);margin-bottom:6px}
+.answers b{display:block;font:700 19px/1.25 Poppins}
+section{padding:clamp(56px,8vw,92px) 0}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:0 0 12px;color:var(--blue)}
+.lead{font-size:clamp(18px,1.7vw,20px);color:#2E465A;max-width:60ch;margin:0}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start;background:var(--blue-l);border-radius:24px;padding:clamp(24px,4vw,44px)}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font:600 17px Poppins;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid var(--line);cursor:pointer;font-size:16px}
+.opts input{accent-color:var(--blue);width:18px;height:18px}
+.opts label:has(input:checked){border-color:var(--blue);background:#fff;box-shadow:0 0 0 2px var(--blue) inset}
+.result{background:#fff;border-radius:18px;padding:24px;min-height:100%}
+.result h3{margin:0 0 8px;font-size:22px}
+.result.ok{border-left:6px solid var(--green)}.result.maybe{border-left:6px solid var(--orange)}
+.programs{margin-top:26px;border-top:1px solid var(--line)}
+.prog{display:grid;grid-template-columns:120px 200px 1fr;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.prog .ph{aspect-ratio:4/3;border-radius:12px;background:#ccd center/cover}
+.prog h3{margin:0;font-size:19px}
+.prog small{display:block;color:var(--orange);font:600 14px Poppins}
+.prog p{margin:0;color:#2E465A}
+.care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.care div{border:1px solid var(--line);border-radius:18px;padding:22px}
+.care h3{margin:0 0 8px;font-size:19px;color:var(--blue)}
+.care p,.care ul{margin:0;font-size:16.5px;color:#2E465A}
+.care ul{padding-left:18px}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.voices figure{margin:0;padding:22px;border-radius:18px;background:var(--green-l)}
+.voices blockquote{margin:0;font:600 20px/1.35 Poppins}
+.voices figcaption{margin-top:10px;color:var(--mute);font-size:15px}
+.support{background:var(--blue);color:#fff;border-radius:24px;padding:clamp(26px,4vw,46px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center}
+.support h2{color:#fff}.support p{color:#D7E6F1}
+.support ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.support li{display:grid;grid-template-columns:96px 1fr;gap:12px;background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px}
+.support li b{font:700 22px Poppins}
+.partners{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:24px;color:var(--mute);font-size:16px}
+footer{background:#F5F8FA;border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding-block:50px}
+footer h4{margin:0 0 10px;font:600 15px Poppins;color:var(--blue)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.signup{display:flex;gap:8px;margin-top:12px;max-width:440px}
+.signup input{flex:1;min-height:50px;border-radius:10px;border:1px solid var(--line);padding:0 14px;font:16px "Atkinson Hyperlegible"}
+.legal{border-top:1px solid var(--line);padding:16px 0;font-size:14px;color:var(--mute)}
+/* Give page */
+.gp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);padding:clamp(34px,5vw,64px) 0}
+.gp h1{font-size:clamp(36px,5vw,58px);line-height:1.06;color:var(--blue);margin:0 0 14px}
+.card{border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 14px 40px rgba(19,41,59,.08)}
+.freq{display:grid;grid-template-columns:1fr 1fr;background:var(--blue-l);border-radius:12px;padding:4px;margin-bottom:16px}
+.freq button{min-height:46px;border:0;border-radius:10px;background:transparent;font:600 15px Poppins;color:var(--ink);cursor:pointer}
+.freq button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 2px 6px rgba(19,41,59,.12)}
+.amts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.amt{min-height:56px;border-radius:12px;border:2px solid var(--line);background:#fff;font:700 18px Poppins;color:var(--ink);cursor:pointer}
+.amt[aria-pressed=true]{border-color:var(--blue);background:var(--blue-l)}
+.other{display:flex;flex-direction:column;gap:6px;margin-top:12px;font:600 14px Poppins}
+.other input{min-height:50px;border-radius:12px;border:2px solid var(--line);padding:0 14px;font:16px "Atkinson Hyperlegible"}
+.impact{margin:14px 0;padding:14px;border-radius:12px;background:var(--green-l);min-height:3.4em}
+.givebtn{width:100%;min-height:56px;border:0;border-radius:12px;background:var(--orange);color:#fff;font:600 17px Poppins;cursor:pointer}
+.demo{font-size:14px;text-align:center;color:var(--mute);margin:10px 0 0}
+.give-ok h3{font-size:28px;color:var(--blue);margin:0 0 8px}
+.trust{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.trust li{padding-left:28px;position:relative}
+.trust li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.ways{padding-left:18px;color:#2E465A}
+@media(max-width:960px){nav.main{display:none}.hero,.check,.support,.gp{grid-template-columns:1fr}.hero .ph{aspect-ratio:16/10}.badge{left:12px}.care,.voices{grid-template-columns:1fr}.answers{grid-template-columns:repeat(2,minmax(0,1fr))}.answers div:nth-child(2){border-right:0}.answers div:nth-child(-n+2){border-bottom:1px solid var(--line)}footer .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.prog{grid-template-columns:90px 1fr}.prog p{grid-column:1/-1}.logo img{height:44px}header.bar .btn{padding:0 14px;font-size:14px}.answers{grid-template-columns:1fr}.answers div{border-right:0;border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<a class="logo" href="#top"><img src="img/logo.png" alt="Camp Hobé: Kids. Cancer. Camp."></a>
+<nav class="main" aria-label="Main"><a href="#eligible">Is my child eligible?</a><a href="#programs">Camps</a><a href="#care">Medical care</a><a href="#volunteer">Volunteer</a></nav>
+<a class="btn o" href="#give">Send a kid to camp</a>
+</div></header>
+
+<main data-view="home" id="top">
+<div class="wrap hero">
+<div>
+<h1>Summer camp for kids being treated for cancer, with doctors and nurses on site.</h1>
+<p>Camp Hobé has run camp for Utah and Intermountain families since 1985. Brothers and sisters can come too, and families pay only a small fee.</p>
+<div class="ctas"><a class="btn" href="#eligible">Check if your child can come</a><a class="btn o" href="#give">Send a kid to camp</a></div>
+</div>
+<div class="ph" role="img" aria-label="Teen Week campers on a cabin railing"><div class="badge"><b>Every June at Camp Wapiti</b>Near Tooele, about 45 minutes from Salt Lake City</div></div>
+</div>
+<div class="wrap"><div class="answers" id="answers"></div></div>
+
+<section id="eligible"><div class="wrap">
+<div class="check">
+<div>
+<h2>Can my child come to camp?</h2>
+<p class="lead" style="margin-bottom:22px">Three quick questions. Our staff always makes the final call, so if you’re unsure, ask us.</p>
+<form id="elig" onsubmit="event.preventDefault()">
+<fieldset><legend>Has your child been diagnosed with cancer or a similarly-treated disorder?</legend><div class="opts"><label><input type="radio" name="dx" value="yes">Yes</label><label><input type="radio" name="dx" value="sib">I’m asking for a sibling</label><label><input type="radio" name="dx" value="no">No</label></div></fieldset>
+<fieldset><legend>Where is your child in treatment?</legend><div class="opts"><label><input type="radio" name="tx" value="now">In treatment now</label><label><input type="radio" name="tx" value="recent">Finished in the last 3 camp seasons</label><label><input type="radio" name="tx" value="older">Finished longer ago</label></div></fieldset>
+<fieldset><legend>Where do you live or get care?</legend><div class="opts"><label><input type="radio" name="loc" value="in">Utah, Idaho, Montana, Nevada or Wyoming</label><label><input type="radio" name="loc" value="pch">Treated at Primary Children’s</label><label><input type="radio" name="loc" value="out">Somewhere else</label></div></fieldset>
+</form>
+</div>
+<div class="result" id="result" aria-live="polite"><h3>Answer the three questions</h3><p>We’ll tell you the next step for your family.</p></div>
+</div>
+</div></section>
+
+<section id="programs" style="padding-top:0"><div class="wrap">
+<h2>The camps, by age.</h2>
+<p class="lead">In-person camp runs every June. Virtual Camp is online, and family outings are free all year.</p>
+<div class="programs" id="progs"></div>
+</div></section>
+
+<section id="care" style="padding-top:0"><div class="wrap">
+<h2>What parents ask about most.</h2>
+<div class="care">
+<div><h3>Medical care</h3><p id="medical"></p></div>
+<div><h3>The campsite</h3><ul id="feat"></ul></div>
+<div><h3>Cost</h3><p id="cost"></p></div>
+</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>In campers’ words.</h2>
+<div class="voices" id="quotes"></div>
+</div></section>
+
+<section id="volunteer" style="padding-top:0"><div class="wrap">
+<div class="support">
+<div><h2>Camp is almost free for families. Donors make that possible.</h2><p>Funding comes almost entirely from grants and donations. Counselors, nurses, cooks and lifeguards volunteer their week.</p><div class="ctas" style="margin-top:18px"><a class="btn o" href="#give">Send a kid to camp</a><a class="btn line" href="#volunteer" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff">Volunteer</a></div></div>
+<ul id="ladder"></ul>
+</div>
+<div class="partners" id="partners"></div>
+</div></section>
+</main>
+
+<main data-view="give" hidden>
+<div class="wrap gp">
+<div>
+<h1>Send a kid to camp.</h1>
+<p class="lead">Families pay only a small fee, and no child is turned away for money. Your gift covers the rest of a week at camp.</p>
+<ul class="trust"><li>Camp Hobé, Inc. is a 501(c)(3) nonprofit. Gifts are tax deductible to the extent allowed by law.</li><li>Rated a Four-Star Charity by Charity Navigator.</li><li>Every camp session has a doctor, PA or nurse practitioner on site.</li></ul>
+<h3 style="margin:28px 0 6px;font-size:20px">Other ways to give</h3>
+<ul class="ways" id="ways"></ul>
+</div>
+<div class="card" id="giveCard"></div>
+</div>
+</main>
+
+<footer><div class="wrap">
+<div><img src="img/logo.png" alt="" style="height:66px">
+<h4 style="margin-top:18px">Stay close to camp</h4><p style="margin:0;font-size:16px;color:#2E465A">News from camp, volunteer calls and family outings.</p>
+<form class="signup"><input type="email" placeholder="Email address" aria-label="Email address" required><button class="btn" type="submit">Sign up</button></form></div>
+<div><h4>Camp Hobé</h4><ul><li><a href="#eligible">Is my child eligible?</a></li><li><a href="#programs">Camps</a></li><li><a href="#care">Medical care</a></li><li><a href="#give">Send a kid to camp</a></li></ul></div>
+<div><h4>Write to us</h4><p style="margin:0" id="addr"></p><ul style="margin-top:12px" id="soc"></ul></div>
+</div><div class="wrap legal">© <span data-year></span> Camp Hobé, Inc. A 501(c)(3) nonprofit.</div></footer>
+
+<script src="shared.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+$('answers').innerHTML=[['Who it’s for','Kids in cancer treatment, and their siblings'],['Ages','4 to 19, by session'],['When','Every June, plus Virtual Camp'],['Cost to families','$10 to $35, with fee waivers']].map(a=>`<div><small>${a[0]}</small><b>${a[1]}</b></div>`).join('');
+$('progs').innerHTML=CH.programs.map(p=>`<div class="prog"><div class="ph" style="background-image:url(img/${p.img}.jpg)" role="img" aria-label="${p.t}"></div><div><small>${p.a}</small><h3>${p.t}</h3></div><p>${p.d}</p></div>`).join('');
+$('medical').textContent=CH.camp.medical;
+$('feat').innerHTML=[CH.camp.place,CH.camp.drive,...CH.camp.features.slice(0,3)].map(f=>`<li>${f}</li>`).join('');
+$('cost').textContent=CH.cost;
+$('quotes').innerHTML=CH.quotes.map(q=>`<figure><blockquote>“${q.q}”</blockquote><figcaption>${q.a}</figcaption></figure>`).join('');
+$('ladder').innerHTML=CH.amounts.slice(0,4).map(a=>`<li><b>${CH.money(a.v)}</b><span>${a.t}</span></li>`).join('');
+$('partners').innerHTML='<span>Working with</span>'+CH.partners.map(p=>`<span>${p}</span>`).join('');
+$('ways').innerHTML=CH.otherWays.map(w=>`<li>${w}</li>`).join('');
+$('giveCard').innerHTML='<h2 style="font-size:26px;margin:0 0 16px">Choose your gift</h2>'+CH.giveForm();
+$('addr').innerHTML=CH.address.join('<br>');
+$('soc').innerHTML=CH.social.map(s=>`<li><a href="${s.u}">${s.n}</a></li>`).join('');
+const f=$('elig'),r=$('result');
+f.addEventListener('change',()=>{const v=n=>(f.querySelector(`[name=${n}]:checked`)||{}).value;const dx=v('dx'),tx=v('tx'),loc=v('loc');
+ if(!dx||!tx||!loc){r.className='result';r.innerHTML='<h3>Answer the three questions</h3><p>We’ll tell you the next step for your family.</p>';return}
+ const good=(dx==='yes'||dx==='sib')&&(tx==='now'||tx==='recent')&&(loc==='in'||loc==='pch');
+ if(good){r.className='result ok';r.innerHTML='<h3>Your family looks like a fit.</h3><p>Request a registration invitation. Our staff will confirm eligibility and send camp details each spring.</p><p><a class="btn" href="#eligible">Request an invitation</a></p><p style="font-size:15px;color:#53687A">Mock-up: this button would open Camp Hobé’s invitation request.</p>'}
+ else{r.className='result maybe';r.innerHTML='<h3>Let’s talk it through.</h3><p>Camp Hobé serves kids during treatment and for three camp seasons after, from the Intermountain area or treated at Primary Children’s. Every family is different, so reach out and our staff will help.</p><p><a class="btn line" href="#eligible">Contact our staff</a></p>'}
+});
+CH.boot();
+}
+</script>
+</body>
+</html>

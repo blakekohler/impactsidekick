@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camp Hobé — Site audit, homepage outline and five design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio's audit memo — calm, specific, every number sourced.
+   IDEA: a camp trail of findings, numbered stops.
+   PICTURE: four headline figures as trail markers, then the five design cards.
+   COLOUR and TYPE: Camp Hobé green, blue and orange on white; Poppins titles, Atkinson body.
+   LAYOUT: single column to 1080px, tables stack on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0E1A24);--ink:light-dark(#14293A,#E8EFF4);--muted:light-dark(#526779,#A8BAC8);
+--line:light-dark(#DCE4EA,#26394A);--wash:light-dark(#F0F6EA,#152634);--blue:light-dark(#054F7D,#7DBDE6);--green:light-dark(#4E8A1C,#9AD162);--orange:light-dark(#B86E00,#F2A33A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{border-bottom:6px solid transparent;border-image:linear-gradient(90deg,#81BE41 33%,#054F7D 33% 66%,#DD890B 66%) 1}
+header.top .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px;font-size:15px;color:var(--muted)}
+header.top b{color:var(--ink)}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:800;margin-top:44px;max-width:24ch;color:var(--blue)}
+h2{font-size:clamp(23px,2.8vw,30px);font-weight:800;margin:60px 0 14px}
+h3{font-size:19px;font-weight:600;margin:26px 0 6px}
+.lede{font-size:clamp(18px,2vw,21px);max-width:64ch;margin:18px 0 0}
+.note{color:var(--muted);font-size:15px}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:34px 0 0}
+.marks div{border-radius:14px;padding:18px;background:var(--wash);border-top:5px solid var(--green)}
+.marks div:nth-child(2){border-color:#054F7D}.marks div:nth-child(3){border-color:#DD890B}.marks div:nth-child(4){border-color:var(--ink)}
+.marks b{display:block;font:800 clamp(28px,3.6vw,40px)/1 Poppins,sans-serif;color:var(--blue)}
+.marks span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+nav.toc{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;margin-top:30px}
+nav.toc .wrap{display:flex;gap:22px;overflow-x:auto;padding-block:12px;font-size:15px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink)}
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.dir{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dir:hover{border-color:var(--blue)}
+.dir i{display:block;aspect-ratio:16/9;background:#ccd center/cover}
+.dir div{padding:14px 16px 16px}
+.dir b{display:block;font:800 19px Poppins,sans-serif;color:var(--blue)}
+.dir span{font-size:15px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:700}
+td.n{font:800 18px Poppins,sans-serif;color:var(--green);width:2.2em}
+td.e{white-space:nowrap}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700;background:var(--wash)}
+.scroll{overflow-x:auto}
+.outline{counter-reset:s;list-style:none;padding:0;margin:18px 0 0}
+.outline li{counter-increment:s;position:relative;padding:16px 0 16px 64px;border-bottom:1px solid var(--line)}
+.outline li::before{content:counter(s);position:absolute;left:0;top:14px;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:800 18px Poppins,sans-serif}
+.outline b{display:block;font-size:18px}
+.outline p{margin:4px 0 0}
+.cta{background:var(--wash);border-left:5px solid var(--orange);padding:18px 22px;margin:24px 0 0;border-radius:4px}
+.cta p{margin:6px 0 0}
+.good{background:var(--wash);padding:16px 20px;border-radius:10px;margin-top:16px}
+ul.src{columns:2 280px;padding-left:18px;font-size:15px}
+footer{margin-top:72px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media(max-width:760px){.marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--muted);font-size:13px}.stack td:empty{display:none}.outline li{padding-left:56px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><span><b>Impact Sidekick</b> · prepared for Alex Davenport, Camp Hobé</span><span>Checked read-only on November 30, 2026</span></div></header>
+
+<main>
+<div class="wrap">
+<h1>Camp Hobé: a 41-year story, and a website that makes giving hard</h1>
+<p class="lead lede">Giving Tuesday is December 1, and camphobekids.org doesn’t mention it. A donor who clicks Donate gets a great list of what each gift does, then has to click again and choose from seven off-site options (PayPal, Network for Good, Facebook, Mightycause, Live PC Give PC, Venmo, Everloved). There is no single giving form on the site.</p>
+<p class="lede">Next comes housekeeping that a first-time visitor notices: three leftover theme demo pages full of placeholder text are live and listed for Google, the volunteer page still says applications are open for 2025, and no 2027 camp dates are posted yet.</p>
+
+<div class="marks">
+<div><b>7</b><span>off-site places to give, and no form on the site</span></div>
+<div><b>3</b><span>public demo pages with placeholder text</span></div>
+<div><b>0 of 209</b><span>pages with a meta description</span></div>
+<div><b>#1</b><span>on Google for “camp for kids with cancer Utah”</span></div>
+</div>
+</div>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+<a href="#designs">Design directions</a><a href="#gaps">Top gaps</a><a href="#outline">Homepage outline</a><a href="#details">Audit details</a><a href="#sources">Sources</a>
+</div></nav>
+
+<div class="wrap">
+<h2 id="designs">Five design directions</h2>
+<p>Five very different takes on the homepage outlined below. Each one has the full homepage and a “Send a kid to camp” giving page (use the orange button in its header), and each works on a phone. They use your logo, colors, font and photos from your site, and the giving pages use your own “what your gift does” amounts.</p>
+<div class="dirs">
+<a class="dir" href="design-1-trail-map.html"><i style="background-image:url(img/zipline.jpg)"></i><div><b>1. Trail Map</b><span>The summer drawn as a camp trail, with your logo’s mountains and sun and a stop for each session.</span></div></a>
+<a class="dir" href="design-2-campfire.html"><i style="background-image:url(img/hillside.jpg)"></i><div><b>2. Campfire</b><span>The last night of camp: a night sky over the canyon, a glowing fire and campers’ own words.</span></div></a>
+<a class="dir" href="design-3-spirit-stick.html"><i style="background-image:url(img/signs.jpg)"></i><div><b>3. Spirit Stick</b><span>Big, bold and loud like a camp cheer, with your three colors as blocks and sticker badges.</span></div></a>
+<a class="dir" href="design-4-yearbook.html"><i style="background-image:url(img/railing.jpg)"></i><div><b>4. Summer Yearbook</b><span>A camp scrapbook: taped snapshots, handwritten captions and a notebook page.</span></div></a>
+<a class="dir" href="design-5-clear-and-calm.html"><i style="background-image:url(img/pool.jpg)"></i><div><b>5. Clear and Calm</b><span>Written for a worried parent first, with a three-question eligibility check and the medical care up front.</span></div></a>
+</div>
+<p class="note">Mock-ups only: the forms don’t send or charge anything. Program, cost and medical details are taken from your site.</p>
+
+<h2 id="gaps">Top 9 gaps, ranked by impact on giving and reach</h2>
+<p class="note">Effort: small is under a day, medium is a few days, large is an ongoing program.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>#</th><th>Gap</th><th>What we found</th><th>Fix</th><th>Effort</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td><b>No direct way to give</b></td><td>Donate leads to a page of gift amounts ($35 covers a child’s camp fee, $1,000 adopts a camper for a week), then to a second page with seven off-site options. No one-step form, no monthly default.</td><td>One “Send a kid to camp” page with a single form: one-time or monthly, your amounts as buttons, and a line saying what each amount does.</td><td class="e"><span class="pill">Medium</span></td></tr>
+<tr><td class="n">2</td><td><b>Giving Tuesday isn’t on the homepage</b></td><td>The financial donations page mentions Mightycause for Giving Tuesday, but the homepage has no mention of it the day before.</td><td>A seasonal banner on the homepage for Giving Tuesday and year-end, pointing to the giving page.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">3</td><td><b>Placeholder pages are public</b></td><td>/our-impact/ and /about-foundation/ are theme demo pages full of “bacon ipsum” filler, and /mesmerize/ is lorem ipsum. All three are in the sitemap Google reads.</td><td>Unpublish them and remove them from the sitemap.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">4</td><td><b>The site is a season behind</b></td><td>The volunteer page still leads with an update dated 11/27/2024 saying applications are open for 2025. The camp dates page lists June 2026 sessions with Virtual Camp “September Dates TBD.” No 2027 dates yet. Okizu, a peer camp, already links a 2027 camper calendar.</td><td>A short “Summer 2027” status on the homepage and dates page, even if it only says when dates will be posted, and refresh the volunteer page.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">5</td><td><b>No email signup on the homepage</b></td><td>The e-newsletter is a VerticalResponse form on its own page. Kesem and Okizu both put a signup on the homepage.</td><td>An email field in the homepage footer, with a welcome email that tells the camp story.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">6</td><td><b>SEO basics</b></td><td>None of the 209 pages in the sitemap has a meta description. The homepage has 28 H1 headings (mostly testimonial titles). The sitemap also lists three login usernames.</td><td>Descriptions for the top pages, one H1 per page, and remove the user sitemap.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">7</td><td><b>Missing from donor searches</b></td><td>#1 for camp and volunteer searches, but not on page one for “donate to kids with cancer Utah.” Google’s Ads Transparency Center shows no ads pointing to the site, so Google Ad Grants (free search ads for eligible nonprofits) appear unused.</td><td>Apply for Ad Grants and point ads at the giving and volunteer pages.</td><td class="e"><span class="pill">Medium</span></td></tr>
+<tr><td class="n">8</td><td><b>Your best press isn’t on the site</b></td><td>KSL covered the 25th annual Catch a Cure fishing tournament (July 2025), but the homepage doesn’t mention it or link to coverage.</td><td>A short “In the news” strip and a Catch a Cure page for sponsors and anglers.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">9</td><td><b>Contrast and speed</b></td><td>WAVE on the homepage: 36 contrast errors, AIM score 4.7 of 10. Mobile speed scores: homepage 66, donate page 76, registration page 59, with about 2.3 to 2.7 s of render-blocking files flagged.</td><td>Darker text on the colored boxes and photos, defer non-critical scripts and fonts, set cache headers.</td><td class="e"><span class="pill">Medium</span></td></tr>
+</tbody></table>
+</div>
+
+<div class="good"><b>What’s already working:</b> you’re #1 on Google for “camp for kids with cancer Utah,” “childhood cancer summer camp Salt Lake City” and “volunteer at summer camp Utah.” Charity Navigator rates Camp Hobé a Four-Star Charity (94%). And your donate page’s list of what each amount does is better than most; the designs below are built around it.</div>
+
+<h2 id="outline">The homepage we’d build</h2>
+<p>Three audiences come to the site: families, volunteers and donors. The homepage should send each to the right door in one click, and make giving the obvious next step for everyone else.</p>
+<ol class="outline">
+<li><b>Header</b><p>Logo, then Our camps · For families · Volunteer · About camp. On the right, one orange button: <strong>Send a kid to camp</strong>.</p></li>
+<li><b>Hero</b><p>“Kids. Cancer. Camp.” with one line on what a week at camp means, and that families pay almost nothing because donors cover the rest. Buttons: Send a kid to camp, and For families.</p></li>
+<li><b>Proof strip</b><p>Since 1985 · almost 300 kids each summer · four summer sessions plus free family outings · $1,000 sends one camper to a full week.</p></li>
+<li><b>Three doors</b><p>Families (request a registration invitation), Volunteers (counselors, nurses, cooks, lifeguards, photographers), Donors (send a kid to camp).</p></li>
+<li><b>The camps</b><p>Day Camp &amp; Hobé Juniors, Kids Week, Teen Week, Virtual Camp and family outings, each with ages, a photo and one line.</p></li>
+<li><b>What your gift does</b><p>Your own amounts, from $35 for one child’s camp fee to $8,000 for a whole cabin, each linking to the giving page.</p></li>
+<li><b>Camp Wapiti and medical care</b><p>Where camp happens, what’s there, and the infirmary with oncology-trained nurses and a prescriber on site at all times.</p></li>
+<li><b>Campers’ words</b><p>Three short Spirit Stick Thoughts.</p></li>
+<li><b>Partners</b><p>Primary Children’s Hospital, Huntsman Cancer Institute, Utah Elks and Camp Wapiti, American Camp Association and others.</p></li>
+<li><b>Footer</b><p>Email signup, mailing address for checks, Facebook, Instagram and YouTube, and the current year.</p></li>
+</ol>
+<div class="cta"><b>The one clear next step</b><p>“Send a kid to camp” opens one page with one form: one-time or monthly, your gift amounts as buttons, a line that updates to say what the gift does, and other ways to give listed below it. Every section points back to it.</p></div>
+
+<h2 id="details">Audit details</h2>
+<h3>Page speed (Google PageSpeed Insights)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Page</th><th>Mobile</th><th>Desktop</th><th>Mobile main content</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Homepage</td><td>66</td><td>83</td><td>5.4 s</td><td>Render-blocking files about 2.3 s, cache savings 2,262 KiB</td></tr>
+<tr><td>/donate-now/</td><td>76</td><td>65</td><td>2.4 s</td><td>Render-blocking about 2.5 s; desktop blocking time 920 ms</td></tr>
+<tr><td>/registration/</td><td>59</td><td>68</td><td>9.1 s</td><td>Render-blocking about 2.7 s, cache savings 2,841 KiB</td></tr>
+</tbody></table></div>
+<p class="note">Run Nov 30 around 11 AM MT. Lab scores move a few points between runs; Google had too little real-visitor data to report field results.</p>
+<h3>Site crawl</h3>
+<p>The WordPress sitemap lists 209 posts and pages, plus 97 photo galleries and 15 albums. All 209 pages load. None has a meta description. Photo galleries run through 2024. The Alex Davenport staff page is blank.</p>
+<h3>Google search (signed-in browser, may be slightly personalized)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Search</th><th>Camp Hobé</th><th>Others on page one</th></tr></thead><tbody>
+<tr><td>camp for kids with cancer Utah</td><td>#1</td><td>Camp Kesem, JustServe, findhelp, Okizu</td></tr>
+<tr><td>childhood cancer summer camp Salt Lake City</td><td>#1 and #3</td><td>COCA, Camp Kesem, Alex’s Lemonade Stand</td></tr>
+<tr><td>volunteer at summer camp Utah</td><td>#1</td><td>Red Butte Garden, Wild Canyon, Utah State Parks</td></tr>
+<tr><td>donate to kids with cancer Utah</td><td>Not on page one</td><td>Huntsman Cancer Institute, Mac’s Gift, Intermountain Foundation, Make-A-Wish Utah</td></tr>
+</tbody></table></div>
+<h3>Public profiles and reach</h3>
+<p>Charity Navigator: Four-Star Charity, 94%. ProPublica (2025 Form 990): revenue $492,607, 90.6% from contributions. Facebook: 2K followers. YouTube: 79 subscribers. Google’s listing for Instagram shows 1.1K+ followers. Google Ads Transparency Center: no ads. News: KSL on the 25th Catch a Cure tournament (July 14, 2025) and KUTV on camp (June 29, 2022).</p>
+<h3>How peers handle the homepage</h3>
+<p>Camp Kesem’s homepage links Register Your Child, Donate, Join Our Newsletter and a text signup, and uses Classy for online giving. Camp Okizu links Camper Applications, a 2027 Camper Calendar and Donate from the homepage, with an email field. Camp Goodtimes links Donate and its camp newsletter from the homepage.</p>
+
+<h2 id="sources">Sources and method</h2>
+<p class="note">All checks were read-only on November 30, 2026. Nothing was submitted or signed up for.</p>
+<ul class="src">
+<li><a href="https://www.camphobekids.org/">camphobekids.org homepage</a></li>
+<li><a href="https://www.camphobekids.org/home/help-us-out/donate-now/">Donate page</a></li>
+<li><a href="https://www.camphobekids.org/home/help-us-out/donate-now/financial-donations/">Financial donations page</a></li>
+<li><a href="https://www.camphobekids.org/home/camp-hobe/registration/">Registration page</a></li>
+<li><a href="https://www.camphobekids.org/home/camp-hobe/camp-dates/">Camp dates page</a></li>
+<li><a href="https://www.camphobekids.org/home/volunteer/">Volunteer page</a></li>
+<li><a href="https://www.camphobekids.org/home/camp-hobe/camp-history/">Camp history</a></li>
+<li><a href="https://www.camphobekids.org/home/camp-hobe/where-is-camp-hobe/">Where is Camp Hobé</a></li>
+<li><a href="https://www.camphobekids.org/wp-sitemap.xml">Site sitemap</a></li>
+<li><a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwww.camphobekids.org%2F&form_factor=mobile">PageSpeed Insights: homepage</a></li>
+<li><a href="https://wave.webaim.org/report#/https://www.camphobekids.org/">WAVE: homepage</a></li>
+<li><a href="https://adstransparency.google.com/?region=anywhere&domain=camphobekids.org">Google Ads Transparency Center</a></li>
+<li><a href="https://www.charitynavigator.org/ein/571149391">Charity Navigator profile</a></li>
+<li><a href="https://projects.propublica.org/nonprofits/organizations/571149391">ProPublica Nonprofit Explorer</a></li>
+<li><a href="https://www.facebook.com/CampHobe/">Facebook page</a></li>
+<li><a href="https://www.youtube.com/user/CampHobeVideos">YouTube channel</a></li>
+<li><a href="https://www.google.com/search?q=%22Camp+Hobe%22&amp;tbm=nws">Google News search for Camp Hobé</a></li>
+<li><a href="https://www.kesem.org/">Camp Kesem</a></li>
+<li><a href="https://okizu.org/">Camp Okizu</a></li>
+<li><a href="https://www.campgoodtimes.org/">Camp Goodtimes</a></li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap">Prepared by Impact Sidekick · impactsidekick.com · marc@impactsidekick.com</div></footer>
+</body>
+</html>
