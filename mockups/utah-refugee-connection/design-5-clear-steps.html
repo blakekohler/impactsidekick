@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utah Refugee Connection · Direction 5: Clear Steps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="form.css">
+<style>
+/* Clear Steps: for the busy parent, the youth leader and the first-time volunteer. Plain words, big targets,
+   three steps, and a helper that answers "what can we do?" before anyone has to ask. */
+:root{--p:#5A4A86;--p-l:#F1EEF8;--o:#C9561A;--o-b:#F27A29;--g:#00805A;--ink:#141A24;--mute:#4F5866;--line:#DDE1E8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:19px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--p)}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,18px)}
+:focus-visible{outline:4px solid var(--o-b);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:12px;background:var(--p);color:#fff;font:700 18px Outfit,sans-serif;text-decoration:none}
+.btn:hover{background:#463870}
+.btn.line{background:#fff;color:var(--p);box-shadow:inset 0 0 0 2px var(--p)}
+.demo-strip{background:var(--ink);color:#eee;font-size:14px;text-align:center;padding:7px 12px}.demo-strip a{color:#FFD27A}
+header.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;gap:22px;height:78px}
+.logo img{height:52px;width:auto}
+nav.main{display:flex;gap:26px;margin-left:auto;font:600 17px Outfit,sans-serif}
+nav.main a{color:var(--ink);text-decoration:none}nav.main a:hover{text-decoration:underline}
+.hero{padding:clamp(36px,5vw,64px) 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(26px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,4.8vw,60px);color:var(--p);margin:0 0 16px}
+.hero p{font-size:21px;color:#2D3442;margin:0 0 26px;max-width:42ch}
+.ph{border-radius:20px;background:#ddd center/cover}
+.hero .ph{aspect-ratio:1.05;background-image:url(img/hero.jpg);background-position:46% center}
+.choose{display:grid;gap:12px}
+.choose a{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;padding:16px 18px;border:2px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:#fff}
+.choose a:hover{border-color:var(--p);background:var(--p-l)}
+.choose i{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font:700 22px Outfit,sans-serif;color:#fff;font-style:normal}
+.choose b{display:block;font:700 20px Outfit,sans-serif}
+.choose span{font-size:16px;color:var(--mute)}
+.choose em{font-style:normal;font-weight:700;color:var(--p)}
+.facts{background:var(--p-l)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-block:26px}
+.facts b{display:block;font:700 34px/1 Outfit,sans-serif;color:var(--p)}
+.facts span{font-size:16px;color:var(--mute)}
+section{padding:clamp(52px,7vw,84px) 0}
+h2.s{font-size:clamp(30px,3.4vw,42px);margin-bottom:10px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.steps li{counter-increment:s;padding:24px;border-radius:16px;border:1px solid var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--p);color:#fff;font:700 20px Outfit,sans-serif;margin-bottom:14px}
+.steps b{display:block;font:700 21px Outfit,sans-serif;margin-bottom:4px}
+.steps p{margin:0;color:var(--mute);font-size:17px}
+footer{border-top:1px solid var(--line);padding:50px 0 30px;font-size:17px;background:#FAFAFC}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{font:700 17px Outfit,sans-serif;margin:0 0 10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+/* volunteer */
+.vtop{background:var(--p-l)}
+.vtop .wrap{padding-block:clamp(36px,5vw,60px)}
+.vtop h1{font-size:clamp(36px,4.6vw,56px);color:var(--p);margin-bottom:12px}
+.vtop p{margin:0;max-width:56ch;font-size:20px}
+.who{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.who button{font:700 18px Outfit,sans-serif;padding:14px 20px;border-radius:12px;border:2px solid var(--p);background:#fff;color:var(--p);cursor:pointer;min-height:56px}
+.who button[aria-pressed=true]{background:var(--p);color:#fff}
+.rec{margin-top:18px;padding:18px 20px;border-radius:14px;background:#fff;border-left:6px solid var(--g);max-width:760px}
+.rec b{font-family:Outfit,sans-serif}
+.vgrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,52px);align-items:start}
+.vinfo h2{font-size:32px;margin-bottom:10px}
+.vinfo dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:18px 0}
+.vinfo dt{font-weight:700}
+.vinfo dd{margin:0}
+.vinfo .ph{aspect-ratio:4/3;background-image:url(img/womens-day.jpg);background-position:center 30%;margin-top:10px}
+.su{--su-accent:#5A4A86;--su-head:Outfit,sans-serif;--su-line:#CFD4DD;--su-radius:16px;font-size:18px}
+.su-f input{font-size:18px;padding:14px}
+.su-what span{font-size:17px;padding:11px 16px}
+.ways{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.way{display:grid;grid-template-columns:170px 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.way img{width:100%;height:100%;object-fit:cover}
+.way div{padding:18px 20px}
+.way h3{font-size:23px}
+.way small{display:block;font-weight:700;color:var(--g);margin:2px 0 6px;font-size:16px}
+.way p{margin:0 0 10px;font-size:17px;color:#2D3442}
+.way a{font-weight:700}
+.drop{margin-top:20px;padding:22px 24px;border-radius:16px;background:#EAF5F0;display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.drop h3{font-size:24px}.drop p{margin:4px 0 0}
+.partners{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
+.partners li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.partners b{font:700 20px Outfit,sans-serif}.partners small{color:var(--p);font-weight:700;font-size:16px}.partners span{font-size:17px;color:#2D3442}
+@media(max-width:960px){nav.main{display:none}}
+@media(max-width:820px){.hero .wrap,.vgrid,.ways,.partners,.steps{grid-template-columns:1fr}.hero .ph{order:-1;aspect-ratio:16/11}footer .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){header.bar .wrap{height:66px}.logo img{height:42px}.facts .wrap{grid-template-columns:1fr;gap:12px}.way{grid-template-columns:1fr}.way img{aspect-ratio:16/9}.choose a{grid-template-columns:44px 1fr}.choose em{display:none}.choose i{width:44px;height:44px}.btn{padding:0 18px}}
+</style>
+</head>
+<body>
+<div class="demo-strip">Mock-up by Impact Sidekick for Utah Refugee Connection · <a href="index.html">Back to the audit</a></div>
+<header class="bar"><div class="wrap">
+<a class="logo" href="#top"><img src="img/logo.png" alt="Utah Refugee Connection" width="392" height="140"></a>
+<nav class="main" aria-label="Main"><a href="#top">Learn</a><a href="#volunteer">Serve</a><a href="#top">Give</a><a href="#top">About</a></nav>
+<a class="btn" href="#volunteer">Volunteer</a>
+</div></header>
+
+<main data-view="home" id="top">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Create belonging for refugees in Utah</h1>
+<p>Supporting refugees is easier than you think. Choose what you’d like to do and we’ll show you the next step.</p>
+<div class="choose">
+<a href="#volunteer"><i style="background:#5A4A86">1</i><div><b>Volunteer</b><span>Next Cultural Night: <span data-next></span></span></div><em>Pick a date</em></a>
+<a href="#volunteer" data-pick="drive"><i style="background:#00805A">2</i><div><b>Donate items</b><span>Sharehouse drop-off, Mon and Wed, 10 to 2</span></div><em>See needs</em></a>
+<a href="#top"><i style="background:#C9561A">3</i><div><b>Give money</b><span>Once or monthly, for kits, diapers and school supplies</span></div><em>Donate</em></a>
+</div>
+</div>
+<div class="ph" role="img" aria-label="Two women smiling together at a Utah Refugee Connection event"></div>
+</div></section>
+
+<div class="facts"><div class="wrap" id="proof"></div></div>
+
+<section><div class="wrap">
+<h2 class="s">Volunteering takes three steps</h2>
+<p class="sub">No account, no outside website, and your name stays private.</p>
+<ol class="steps"><li><b>Pick a date or project</b><p>Only upcoming dates are shown, with the spots left.</p></li><li><b>Tell us who’s coming</b><p>Just you, your family or your whole group.</p></li><li><b>Get a confirmation</b><p>With directions and a reminder the day before.</p></li></ol>
+<p style="margin-top:26px"><a class="btn" href="#volunteer">Start now</a></p>
+</div></section>
+</main>
+
+<main data-view="volunteer" hidden>
+<div class="vtop"><div class="wrap">
+<h1>Volunteer with refugees in Utah</h1>
+<p>Who’s coming? We’ll suggest the best fit.</p>
+<div class="who" role="group" aria-label="Who’s coming">
+<button type="button" data-who="me">Just me</button><button type="button" data-who="family">My family</button><button type="button" data-who="group">A group</button><button type="button" data-who="scout">A Scout</button>
+</div>
+<div class="rec" id="rec" aria-live="polite"><b>Tip:</b> pick who’s coming and we’ll point you to the right sign-up.</div>
+</div></div>
+
+<section id="v-form"><div class="wrap vgrid">
+<div class="vinfo">
+<h2>Refugee Cultural Night</h2>
+<p id="nwhat" style="margin:0"></p>
+<dl id="ndl"></dl>
+<div class="ph" role="img" aria-label="Women embracing at International Women’s Day"></div>
+</div>
+<div data-signup-slot></div>
+</div></section>
+
+<section id="v-ways" style="padding-top:0"><div class="wrap">
+<h2 class="s">Projects for groups and families</h2>
+<p class="sub">Choose one and we’ll send the current needs list.</p>
+<div class="ways" data-ways="img"></div>
+<div class="drop"><div><h3>Drop off at the Sharehouse</h3><p id="dropline"></p></div><a class="btn line" href="https://www.google.com/maps/search/?api=1&query=3134+South+300+East+South+Salt+Lake+UT" target="_blank" rel="noopener">Directions</a></div>
+</div></section>
+
+<section id="v-partners" style="padding-top:0"><div class="wrap">
+<h2 class="s">Ongoing roles with partners</h2>
+<p class="sub">Run by partner organizations. Each sign-up goes to them.</p>
+<ul class="partners" data-partners></ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><img src="img/logo.png" alt="Utah Refugee Connection" style="height:56px;width:auto;margin-bottom:12px"><p style="margin:0">Four-star rated on Charity Navigator.</p></div>
+<div><h4>The Sharehouse</h4><p style="margin:0">3134 South 300 East<br>South Salt Lake<br>Mon and Wed, 10 to 2</p></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+18018715903">801-871-5903</a></li><li><a href="mailto:info@utahrefugee.org">info@utahrefugee.org</a></li></ul></div>
+<div><h4>Follow</h4><ul id="soc"></ul></div>
+</div>
+<p style="margin-top:34px;color:var(--mute)">© <span data-year></span> Utah Refugee Connection</p>
+</div></footer>
+
+<script src="shared.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+$('proof').innerHTML=URC.proof.map(p=>`<div><b>${p.n}</b><span>${p.l}</span></div>`).join('');
+$('nwhat').textContent=URC.night.what;
+const nx=URC.upcoming().map(n=>URC.fmt(n.d,{month:'long',day:'numeric'})).join(' and ');
+$('ndl').innerHTML=[['When',`${nx||'New dates soon'}, ${URC.night.time}`],['Where',`${URC.night.place}, ${URC.night.addr}`],['Who',URC.night.ages],['Bring','Nothing needed. '+URC.night.gift]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+$('dropline').textContent=`${URC.dropoff.addr} · ${URC.dropoff.hours}`;
+$('soc').innerHTML=URC.social.map(s=>`<li><a href="${s.u}">${s.n}</a></li>`).join('');
+URC.boot();
+const recs={
+ me:['night','<b>Start with a Cultural Night.</b> It’s an easy first evening. For something weekly, see the partner roles below, like English tutoring or youth mentoring.'],
+ family:['night','<b>A Cultural Night works well for families</b> with children 8 and up. Assembling General Kits together is another good family project.'],
+ group:['kits','<b>Assemble General Kits or run a donation drive.</b> We’ve set the form to kits; tell us your group size and we’ll send the list.'],
+ scout:['eagle','<b>Plan an Eagle Scout project.</b> Review the one-page requirements, then the Scout calls 801-871-5903 with a parent or leader present. You can also send the details below.']};
+document.querySelectorAll('[data-who]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-who]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const r=recs[b.dataset.who];$('rec').innerHTML=r[1]+' <a href="#v-form">Go to the form</a>';const s=document.querySelector('[data-signup]');s&&s.select&&s.select(r[0]);}));
+}
+</script>
+</body>
+</html>

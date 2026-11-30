@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utah Refugee Connection · Direction 3: Community Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="form.css">
+<style>
+/* Community Board: the neighbourhood notice board. Paper flyers pinned with your logo's coloured stones,
+   tear-off tabs for dates, a clipboard sign-up that never shows anyone's name. */
+:root{--board:#E9DCC6;--paper:#FFFDF8;--ink:#1D1A16;--mute:#6A6257;--o:#F27A29;--o-d:#C4561B;--p:#685890;--y:#F8B23A;--r:#C83858;--g:#00805A;--line:#DCCFB9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;background:var(--board) radial-gradient(circle at 1px 1px,rgba(0,0,0,.06) 1px,transparent 1.5px) 0 0/14px 14px}
+img{display:block;max-width:100%}
+a{color:var(--o-d)}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:10px;background:var(--ink);color:#fff;font:700 16px Outfit,sans-serif;text-decoration:none;box-shadow:3px 3px 0 var(--o)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--o)}
+.btn.o{background:var(--o);box-shadow:3px 3px 0 var(--ink)}
+.demo-strip{background:var(--ink);color:#eee;font-size:13px;text-align:center;padding:7px 12px}.demo-strip a{color:var(--y)}
+header.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px solid var(--ink)}
+header.bar .wrap{display:flex;align-items:center;gap:22px;height:74px}
+.logo img{height:50px;width:auto}
+nav.main{display:flex;gap:22px;margin-left:auto;font:600 15px Outfit,sans-serif}
+nav.main a{color:var(--ink);text-decoration:none}nav.main a:hover{color:var(--o-d)}
+/* pinned things */
+.pin{position:relative;background:var(--paper);box-shadow:0 2px 0 rgba(0,0,0,.05),0 14px 28px rgba(60,40,10,.16)}
+.pin::before{content:"";position:absolute;top:-11px;left:50%;width:22px;height:20px;margin-left:-11px;border-radius:46% 54% 40% 60%/55% 45% 55% 45%;background:var(--c,var(--o));box-shadow:0 3px 4px rgba(0,0,0,.25);z-index:2}
+.tape::after{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(248,178,58,.55);transform:rotate(-3deg)}
+.hero{padding:clamp(40px,6vw,76px) 0 clamp(30px,5vw,60px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,4vw,56px);align-items:center}
+.poster{padding:clamp(26px,4vw,46px);transform:rotate(-1.2deg)}
+.poster .hand{font-size:30px;color:var(--o-d);display:block;margin-bottom:4px}
+.poster h1{font-size:clamp(42px,5.6vw,74px);font-weight:800;letter-spacing:-.02em}
+.poster h1 span{background:linear-gradient(transparent 62%,var(--y) 62%)}
+.poster p{font-size:19px;color:#3E3830;margin:18px 0 24px;max-width:42ch}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.polaroid{padding:14px 14px 54px;transform:rotate(2.2deg);--c:var(--p)}
+.polaroid .ph{aspect-ratio:1.15;background:#ccc url(img/hero.jpg) 46% center/cover}
+.polaroid .hand{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:26px;color:#4B443A}
+.note{position:absolute;right:-14px;top:30px;width:200px;padding:16px;transform:rotate(5deg);background:#FFF3C7;--c:var(--r);text-decoration:none;color:var(--ink)}
+.note b{display:block;font:800 13px Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--r)}
+.note span{display:block;font:700 22px/1.1 Caveat,cursive;margin-top:4px}
+section{padding:clamp(48px,7vw,84px) 0}
+.title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.title h2{font-size:clamp(32px,4vw,50px);font-weight:800}
+.title .hand{font-size:28px;color:var(--p)}
+.flyers{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.flyer{padding:22px 22px 0;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.flyer:nth-child(1){transform:rotate(-1.5deg);--c:var(--o)}.flyer:nth-child(2){transform:rotate(1deg);--c:var(--g)}.flyer:nth-child(3){transform:rotate(-.6deg);--c:var(--p)}
+.flyer .ph{aspect-ratio:4/3;background:#ccc center/cover;margin-bottom:14px}
+.flyer h3{font-size:28px;font-weight:800}
+.flyer p{margin:6px 0 16px;color:#4A433A}
+.tabs{display:flex;border-top:2px dashed #BFB29C;margin:0 -22px}
+.tabs span{flex:1;text-align:center;padding:10px 4px;font:700 18px Caveat,cursive;border-right:2px dashed #BFB29C;writing-mode:horizontal-tb}
+.tabs span:last-child{border:0}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.quotes figure{margin:0;padding:28px;background:#FFF3C7}
+.quotes figure:nth-child(2){background:#EAF4EF;transform:rotate(1deg);--c:var(--g)}
+.quotes figure:nth-child(1){transform:rotate(-1deg);--c:var(--r)}
+.quotes blockquote{margin:0 0 12px;font:700 clamp(24px,2.4vw,30px)/1.2 Caveat,cursive}
+footer{background:var(--ink);color:#E8E1D4;padding:54px 0 30px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{font:700 15px Outfit,sans-serif;margin:0 0 10px;color:var(--y)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:#fff}
+/* volunteer page */
+.vtop{padding:clamp(40px,6vw,70px) 0 10px}
+.vtop .head{padding:clamp(22px,3vw,34px) clamp(22px,3vw,40px);transform:rotate(-.6deg);max-width:820px}
+.vtop h1{font-size:clamp(38px,5vw,64px);font-weight:800}
+.vtop p{font-size:19px;margin:12px 0 0;color:#3E3830}
+.vgrid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(26px,4vw,56px);align-items:start}
+.event{padding:26px;--c:var(--p)}
+.event .ph{aspect-ratio:16/10;background:#ccc url(img/womens-day.jpg) center 30%/cover;margin-bottom:16px}
+.event h2{font-size:32px;font-weight:800;margin-bottom:8px}
+.event ul{padding-left:20px;margin:12px 0}
+.event .hand{font-size:24px;color:var(--o-d)}
+.clip{position:relative;background:#7A5A3A;border-radius:18px;padding:46px 14px 14px;box-shadow:0 16px 30px rgba(60,40,10,.25)}
+.clip::before{content:"";position:absolute;top:-14px;left:50%;width:150px;height:40px;margin-left:-75px;border-radius:10px;background:linear-gradient(#C9CDD3,#8D939C);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.clip .lbl{position:absolute;top:12px;left:20px;color:#F4E7D4;font:700 22px Caveat,cursive}
+.su{--su-accent:#F27A29;--su-head:Outfit,sans-serif;--su-card:#FFFDF8 repeating-linear-gradient(transparent 0 31px,#E7EEF6 31px 32px);--su-line:#D8CCB8;--su-radius:6px}
+.su form,.su-ok{background:#FFFDF8 repeating-linear-gradient(transparent 0 31px,#E9EEF5 31px 32px)}
+.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.way{position:relative;background:var(--paper);box-shadow:0 14px 28px rgba(60,40,10,.16);padding:16px 16px 18px;display:flex;flex-direction:column}
+.way::before{content:"";position:absolute;top:-10px;left:50%;width:20px;height:18px;margin-left:-10px;border-radius:46% 54% 40% 60%/55% 45% 55% 45%;box-shadow:0 3px 4px rgba(0,0,0,.25)}
+.way:nth-child(1){transform:rotate(-1.2deg)}.way:nth-child(1)::before{background:var(--o)}
+.way:nth-child(2){transform:rotate(.8deg)}.way:nth-child(2)::before{background:var(--g)}
+.way:nth-child(3){transform:rotate(-.4deg)}.way:nth-child(3)::before{background:var(--p)}
+.way:nth-child(4){transform:rotate(1.2deg)}.way:nth-child(4)::before{background:var(--r)}
+.way img{aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:12px}
+.way h3{font-size:21px;font-weight:800}
+.way small{color:var(--p);font-weight:700;font-size:13px;margin:4px 0 6px}
+.way p{margin:0 0 12px;font-size:15px;color:#4A433A;flex:1}
+.way a{font:700 20px Caveat,cursive;color:var(--o-d)}
+.drop{margin-top:34px;padding:22px 26px;background:#EAF4EF;transform:rotate(-.4deg);--c:var(--g);display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.drop h3{font-size:26px;font-weight:800}.drop p{margin:4px 0 0}
+.partners{list-style:none;padding:24px 26px;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 30px;background:var(--paper);box-shadow:0 14px 28px rgba(60,40,10,.12)}
+.partners li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.partners b{font:800 18px Outfit,sans-serif}.partners small{color:var(--o-d);font-weight:700}.partners span{font-size:15px;color:#4A433A}
+@media(max-width:980px){nav.main{display:none}.ways{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.hero .wrap,.vgrid,.flyers,.quotes{grid-template-columns:1fr}.note{right:8px}.partners{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr 1fr}.poster,.polaroid,.flyer,.quotes figure{transform:none!important}}
+@media(max-width:560px){header.bar .wrap{height:64px}.logo img{height:40px}.ways{grid-template-columns:1fr}.way{transform:none!important}.note{position:static;transform:none;margin:22px auto 0;width:auto}.btn{padding:0 18px}}
+</style>
+</head>
+<body>
+<div class="demo-strip">Mock-up by Impact Sidekick for Utah Refugee Connection · <a href="index.html">Back to the audit</a></div>
+<header class="bar"><div class="wrap">
+<a class="logo" href="#top"><img src="img/logo.png" alt="Utah Refugee Connection" width="392" height="140"></a>
+<nav class="main" aria-label="Main"><a href="#top">Learn</a><a href="#volunteer">Serve</a><a href="#top">Give</a><a href="#stories">Real Stories</a><a href="#top">About</a></nav>
+<a class="btn o" href="#volunteer">Volunteer</a>
+</div></header>
+
+<main data-view="home" id="top">
+<section class="hero"><div class="wrap">
+<div class="pin poster" style="--c:var(--o)">
+<span class="hand">Neighbors wanted</span>
+<h1>Create <span>belonging</span> for refugees in Utah</h1>
+<p>Bring your family, your ward or your office. There’s a project on the board for every size of group, and every one of them helps a family settle in.</p>
+<div class="ctas"><a class="btn o" href="#volunteer">See what’s on the board</a><a class="btn" href="#top">Give</a></div>
+</div>
+<div style="position:relative">
+<div class="pin polaroid"><div class="ph" role="img" aria-label="Two women smiling together at a Utah Refugee Connection event"></div><span class="hand">Together, we thrive</span></div>
+<a class="pin note" href="#volunteer"><b>Next Cultural Night</b><span data-next></span><span data-next-left style="font-size:18px;color:#6A6257"></span></a>
+</div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+<div class="title"><h2>On the board this season</h2><span class="hand">tear off a tab</span></div>
+<div class="flyers">
+<a class="pin flyer" href="#volunteer"><div class="ph" style="background-image:url(img/womens-day.jpg);background-position:center 30%"></div><h3>Refugee Cultural Night</h3><p>Hear from Utah’s refugee communities. Ages 8 and up.</p><div class="tabs" id="tabs"></div></a>
+<a class="pin flyer" href="#volunteer" data-pick="kits"><div class="ph" style="background-image:url(img/craft.jpg)"></div><h3>Assemble General Kits</h3><p>Up to 400 go out in a month at the busiest times.</p><div class="tabs"><span>Families</span><span>Wards</span><span>Offices</span></div></a>
+<a class="pin flyer" href="#volunteer" data-pick="eagle"><div class="ph" style="background-image:url(img/hallway.jpg)"></div><h3>Eagle Scout projects</h3><p>Diaper drives and kit projects, planned with our team.</p><div class="tabs"><span>Scouts</span><span>Leaders</span><span>Parents</span></div></a>
+</div>
+</div></section>
+
+<section id="stories"><div class="wrap">
+<div class="title"><h2>Real stories</h2><span class="hand">from real people</span></div>
+<div class="quotes" id="quotes"></div>
+</div></section>
+</main>
+
+<main data-view="volunteer" hidden>
+<div class="vtop"><div class="wrap"><div class="pin head tape" style="--c:transparent">
+<h1>Volunteer with refugees in Utah</h1>
+<p>Every opportunity, in one place. Upcoming dates only, sign up in under a minute, and no names posted for the world to see.</p>
+</div></div></div>
+
+<section id="v-form"><div class="wrap vgrid">
+<div class="pin event">
+<div class="ph" role="img" aria-label="Women embracing at International Women’s Day"></div>
+<h2>Refugee Cultural Night</h2>
+<p id="nwhat" style="margin:0"></p>
+<ul id="nfacts"></ul>
+<p class="hand" id="ngift" style="margin:0"></p>
+</div>
+<div class="clip"><span class="lbl">Sign-up sheet</span><div data-signup-slot></div></div>
+</div></section>
+
+<section id="v-ways" style="padding-top:10px"><div class="wrap">
+<div class="title"><h2>Group projects</h2><span class="hand">pick one, we’ll send the list</span></div>
+<div class="ways" data-ways="img"></div>
+<div class="pin drop"><div><h3>Drop off at the Sharehouse</h3><p id="dropline"></p></div><a class="btn" href="https://www.google.com/maps/search/?api=1&query=3134+South+300+East+South+Salt+Lake+UT" target="_blank" rel="noopener">Directions</a></div>
+</div></section>
+
+<section id="v-partners" style="padding-top:10px"><div class="wrap">
+<div class="title"><h2>Ongoing roles with partners</h2><span class="hand">sign-ups go to them</span></div>
+<ul class="partners" data-partners></ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><img src="img/logo-white.png" alt="Utah Refugee Connection" style="height:54px;width:auto;margin-bottom:12px"><p style="margin:0">Four-star rated on Charity Navigator.</p></div>
+<div><h4>The Sharehouse</h4><p style="margin:0">3134 South 300 East<br>South Salt Lake<br>Mon and Wed, 10 to 2</p></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+18018715903">801-871-5903</a></li><li><a href="mailto:info@utahrefugee.org">info@utahrefugee.org</a></li></ul></div>
+<div><h4>Follow</h4><ul id="soc"></ul></div>
+</div>
+<p style="margin-top:34px;color:#B8AE9E">© <span data-year></span> Utah Refugee Connection</p>
+</div></footer>
+
+<script src="shared.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+$('tabs').innerHTML=URC.upcoming().map(n=>`<span>${URC.fmt(n.d,{month:'short',day:'numeric'})}</span>`).join('')||'<span>New dates soon</span>';
+$('quotes').innerHTML=URC.stories.map(s=>`<figure class="pin"><blockquote>“${s.q}”</blockquote><figcaption><b>${s.a}</b> · ${s.c}</figcaption></figure>`).join('');
+$('nwhat').textContent=URC.night.what;
+$('nfacts').innerHTML=[`Wednesdays at ${URC.night.time}`,`${URC.night.place}, ${URC.night.addr}`,URC.night.ages,URC.night.cosponsor].map(f=>`<li>${f}</li>`).join('');
+$('ngift').textContent='Gift cards for gas or groceries are always appreciated.';
+$('dropline').textContent=`${URC.dropoff.addr} · ${URC.dropoff.hours}`;
+$('soc').innerHTML=URC.social.map(s=>`<li><a href="${s.u}">${s.n}</a></li>`).join('');
+URC.boot();
+}
+</script>
+</body>
+</html>
