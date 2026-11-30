@@ -36,7 +36,7 @@ nav.main a{color:var(--text);text-decoration:none;opacity:.9}nav.main a:hover{op
 .flame{transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
 .flame.b{animation-duration:.8s}
 @keyframes flick{to{transform:scaleY(1.08) skewX(3deg)}}
-.sky .inner{position:relative;z-index:2;text-align:center;padding:140px 0 270px}
+.sky .inner{position:relative;z-index:2;text-align:center;padding-block:140px 270px}
 .sky small{letter-spacing:.24em;font-size:13px;color:var(--mute)}
 .sky h1{font:800 clamp(52px,9vw,124px)/.95 Poppins;margin:12px 0 18px;letter-spacing:-.02em}
 .sky h1 span{color:var(--ember)}
@@ -87,7 +87,7 @@ footer a{color:var(--text)}
 .signup input{flex:1;min-height:48px;border-radius:999px;border:1px solid #2A4A66;background:#0B2740;color:#fff;padding:0 18px;font:16px Poppins}
 .legal{border-top:1px solid #1D3A55;padding:16px 0;font-size:13.5px;color:var(--mute)}
 /* Give page */
-.gp{min-height:100vh;padding:130px 0 70px;background:radial-gradient(ellipse at 50% 110%,#4A2A0E 0,#0B2740 45%,var(--night) 80%)}
+.gp{min-height:100vh;padding-block:130px 70px;background:radial-gradient(ellipse at 50% 110%,#4A2A0E 0,#0B2740 45%,var(--night) 80%)}
 .gp .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);align-items:start}
 .gp h1{font:800 clamp(42px,6vw,80px)/1 Poppins;margin:0 0 16px}
 .gp h1 span{color:var(--ember)}
@@ -111,7 +111,7 @@ footer a{color:var(--text)}
 .ways{padding-left:18px;color:#D6E2EB}
 @media(max-width:1000px){nav.main{display:none}.sessions,.gifts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.circle,.doors,.split,.gp .grid{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr}.embers{grid-template-columns:repeat(2,minmax(0,1fr))}.embers div:nth-child(2){border-right:0}.embers div:nth-child(-n+2){border-bottom:1px solid #1D3A55}}
-@media(max-width:600px){.sessions,.gifts{grid-template-columns:1fr 1fr}.sess{min-height:300px}.logo img{height:42px}header.bar .btn{padding:0 14px;font-size:14px}.fire{width:140px;height:140px}.sky .inner{padding-bottom:220px}}
+@media(max-width:600px){.sessions,.gifts{grid-template-columns:1fr 1fr}.sess{min-height:300px}.logo img{height:42px}header.bar .btn{padding:0 14px;font-size:14px}.fire{width:140px;height:140px}.sky .inner{padding-block-end:220px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stars i,.fire .glow,.flame{animation:none}}
 </style>
 </head>

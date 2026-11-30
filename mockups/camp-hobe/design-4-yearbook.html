@@ -28,13 +28,13 @@ nav.main a:hover{color:var(--orange)}
 .btn.line{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 .page{position:relative}
 .page::before{content:"";position:absolute;top:0;bottom:0;left:max(3vw,10px);border-left:2px solid var(--margin);opacity:.7}
-.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(34px,5vw,70px) 0 40px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(34px,5vw,70px) 40px}
 .hero .hand{font-size:clamp(26px,3vw,34px);color:var(--orange);transform:rotate(-2deg);display:inline-block}
 .hero h1{font:800 clamp(44px,6.6vw,88px)/.98 Poppins;margin:6px 0 16px;color:var(--blue);letter-spacing:-.02em}
 .hero h1 u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(129,190,65,.55) 62%)}
 .hero p{font-size:clamp(17px,1.6vw,19px);max-width:46ch;margin:0 0 24px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
-.board{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
+.board{position:relative;overflow:visible;margin-inline:auto;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
 .snap{position:absolute;background:#fff;padding:12px 12px 46px;box-shadow:0 10px 24px rgba(27,46,62,.18);transition:transform .3s}
 .snap:hover{transform:rotate(0) scale(1.03)!important;z-index:5}
 .snap .ph{width:100%;height:100%;background:#ccd center/cover}
@@ -89,7 +89,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .signup input{flex:1;min-height:48px;border-radius:12px;border:0;padding:0 14px;font:16px Poppins}
 .legal{border-top:1px solid #2B6B95;padding:16px 0;font-size:13.5px;color:#BCD3E3}
 /* Give page */
-.gp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);padding:clamp(34px,5vw,70px) 0}
+.gp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px);padding-block:clamp(34px,5vw,70px)}
 .gp h1{font:800 clamp(40px,5.8vw,76px)/1 Poppins;color:var(--blue);margin:6px 0 16px}
 .card{position:relative;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:30px 28px;box-shadow:10px 10px 0 rgba(5,79,125,.12)}
 .card::before{content:"";position:absolute;top:-13px;left:40px;width:110px;height:28px;background:var(--tape);transform:rotate(-3deg)}
