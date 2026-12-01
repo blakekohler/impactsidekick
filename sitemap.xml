@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://impactsidekick.com/</loc>
-    <lastmod>2026-08-31</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://impactsidekick.com/intake-form</loc>
@@ -23,5 +23,17 @@
   <url>
     <loc>https://impactsidekick.com/academy/privacy/</loc>
     <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://impactsidekick.com/compare/nonprofit-web-and-ai-help/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://impactsidekick.com/ai-info/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://impactsidekick.com/llms.txt</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

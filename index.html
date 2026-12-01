@@ -34,6 +34,8 @@
         "url": "https://impactsidekick.com",
         "sameAs": ["https://www.linkedin.com/company/impact-sidekick/"],
         "slogan": "Your mission. Our support.",
+        "areaServed": "United States",
+        "audience": { "@type": "Audience", "audienceType": "Nonprofits and mission-driven organizations" },
         "description": "AI modernization for mission-driven organizations: web design, AI process consulting, staff training, and custom software.",
         "parentOrganization": {
             "@type": "Organization",
@@ -1209,6 +1211,8 @@
         <input name="email">
         <input name="organization">
         <input name="service">
+        <input name="heard_about">
+        <input name="ai_prompt">
         <textarea name="message"></textarea>
     </form>
 
@@ -1674,6 +1678,36 @@
                     </div>
                 </div>
 
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="heard_about">How did you hear about us?</label>
+                        <select id="heard_about" name="heard_about">
+                            <option value="">Select one...</option>
+                            <option value="ai-assistant">AI assistant (ChatGPT, Claude...)</option>
+                            <option value="google">Google search</option>
+                            <option value="email">An email from us</option>
+                            <option value="sidekick-brief">The Sidekick Brief</option>
+                            <option value="linkedin">LinkedIn</option>
+                            <option value="referral">A friend or colleague</option>
+                            <option value="event">An event or workshop</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="ai-prompt-group" style="display: none;">
+                        <label for="ai_prompt">Which AI, and what did you ask it?</label>
+                        <input type="text" id="ai_prompt" name="ai_prompt" placeholder="e.g. ChatGPT: who builds websites for small nonprofits?">
+                    </div>
+                </div>
+                <script>
+                    (function () {
+                        var sel = document.getElementById('heard_about');
+                        var grp = document.getElementById('ai-prompt-group');
+                        if (sel && grp) sel.addEventListener('change', function () {
+                            grp.style.display = sel.value === 'ai-assistant' ? '' : 'none';
+                        });
+                    })();
+                </script>
+
                 <div class="form-group">
                     <label for="message">How can we help? *</label>
                     <textarea id="message" name="message" placeholder="Tell us about your organization and what you're looking to accomplish..." required></textarea>
@@ -1748,6 +1782,8 @@
                         <li><a href="#process">How It Works</a></li>
                         <li><a href="#pricing">Pricing</a></li>
                         <li><a href="#faq">FAQ</a></li>
+                        <li><a href="/compare/nonprofit-web-and-ai-help/">Compare your options</a></li>
+                        <li><a href="/ai-info/">Facts for AI assistants</a></li>
                         <li><a href="https://pulseforgood.com" target="_blank">Pulse For Good</a></li>
                     </ul>
                 </div>
