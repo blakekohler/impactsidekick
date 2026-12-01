@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impact Sidekick | Your Mission. Our Support.</title>
-    <meta name="description" content="AI modernization for mission-driven organizations. Professional websites for $1,500, zero-upfront AI consulting, staff training, and custom software—built for nonprofit budgets.">
+    <meta name="description" content="Web + AI studio for nonprofits, based in Logan, Utah. Websites for $1,500 + $20/month, zero-upfront AI consulting, staff AI training, and custom software, built for nonprofit budgets.">
     <link rel="canonical" href="https://impactsidekick.com/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
@@ -13,7 +13,7 @@
     <meta property="og:url" content="https://impactsidekick.com/">
     <meta property="og:site_name" content="Impact Sidekick">
     <meta property="og:title" content="Impact Sidekick | Your Mission. Our Support.">
-    <meta property="og:description" content="AI modernization for mission-driven organizations. Professional websites for $1,500, zero-upfront AI consulting, staff training, and custom software—built for nonprofit budgets.">
+    <meta property="og:description" content="Web + AI studio for nonprofits, based in Logan, Utah. Websites for $1,500 + $20/month, zero-upfront AI consulting, staff AI training, and custom software, built for nonprofit budgets.">
     <meta property="og:image" content="https://impactsidekick.com/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -27,26 +27,94 @@
 
     <!-- Structured Data -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://impactsidekick.com/#org",
+  "name": "Impact Sidekick",
+  "legalName": "Impact Sidekick LLC",
+  "url": "https://impactsidekick.com",
+  "logo": "https://impactsidekick.com/favicon.svg",
+  "image": "https://impactsidekick.com/og-image.png",
+  "slogan": "Your mission. Our support.",
+  "description": "Web and AI studio for nonprofits: websites, AI process consulting, staff AI training, and custom software, priced for nonprofit budgets.",
+  "foundingDate": "2025",
+  "email": "marc@impactsidekick.com",
+  "founder": [
     {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Impact Sidekick",
-        "url": "https://impactsidekick.com",
-        "sameAs": ["https://www.linkedin.com/company/impact-sidekick/"],
-        "slogan": "Your mission. Our support.",
-        "description": "AI modernization for mission-driven organizations: web design, AI process consulting, staff training, and custom software.",
-        "parentOrganization": {
-            "@type": "Organization",
-            "name": "Pulse For Good",
-            "url": "https://pulseforgood.com"
-        },
-        "makesOffer": [
-            { "@type": "Offer", "name": "AI-Powered Web Design", "price": "1500", "priceCurrency": "USD" },
-            { "@type": "Offer", "name": "AI Process Consulting" },
-            { "@type": "Offer", "name": "AI Staff Training", "price": "2500", "priceCurrency": "USD" },
-            { "@type": "Offer", "name": "Custom Software Development" }
-        ]
+      "@type": "Person",
+      "name": "Marc Weaver"
+    },
+    {
+      "@type": "Person",
+      "name": "Rem Rainey"
+    },
+    {
+      "@type": "Person",
+      "name": "Blake Kohler"
     }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Logan",
+    "addressRegion": "UT",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {
+      "@type": "State",
+      "name": "Utah"
+    },
+    {
+      "@type": "Country",
+      "name": "United States"
+    }
+  ],
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "Nonprofits and mission-driven organizations"
+  },
+  "knowsAbout": [
+    "Nonprofit website design",
+    "AI for nonprofits",
+    "AI staff training",
+    "Nonprofit software cost reduction"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/impact-sidekick/",
+    "https://impactsidekick.beehiiv.com/"
+  ],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "Nonprofit website (up to 10 pages)",
+      "price": "1500",
+      "priceCurrency": "USD",
+      "description": "One-time build, plus $20/month hosting and support; optional $100/month maintenance plan.",
+      "url": "https://impactsidekick.com/nonprofit-website-pricing/"
+    },
+    {
+      "@type": "Offer",
+      "name": "AI process consulting",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "$0 upfront; fee is 20% of verified savings over 5 years.",
+      "url": "https://impactsidekick.com/ai-consulting-no-upfront-cost/"
+    },
+    {
+      "@type": "Offer",
+      "name": "AI staff training",
+      "price": "2500",
+      "priceCurrency": "USD",
+      "description": "Per day, up to 25 participants, in person or online."
+    },
+    {
+      "@type": "Offer",
+      "name": "Custom software",
+      "description": "Scoped and quoted per project."
+    }
+  ]
+}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1209,6 +1277,8 @@
         <input name="email">
         <input name="organization">
         <input name="service">
+        <input name="heard_about">
+        <input name="ai_prompt">
         <textarea name="message"></textarea>
     </form>
 
@@ -1310,15 +1380,15 @@
             <div class="hero-visual">
                 <div class="hero-card" id="heroCard">
                     <div class="hero-stat">
-                        <div class="hero-stat-value" data-count="1500" data-prefix="$">$0</div>
-                        <div class="hero-stat-label">Professional website, no hidden fees</div>
+                        <div class="hero-stat-value" data-count="1500" data-prefix="$">$1,500</div>
+                        <div class="hero-stat-label">Professional website, one-time + $20/mo hosting</div>
                     </div>
                     <div class="hero-stat">
                         <div class="hero-stat-value">$0</div>
                         <div class="hero-stat-label">Upfront cost for AI consulting</div>
                     </div>
                     <div class="hero-stat">
-                        <div class="hero-stat-value" data-count="100" data-suffix="%">0%</div>
+                        <div class="hero-stat-value" data-count="100" data-suffix="%">100%</div>
                         <div class="hero-stat-label">Focused on your success</div>
                     </div>
                 </div>
@@ -1342,7 +1412,7 @@
                 Pulse For Good
                 <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
             </a>
-            <p>— helping nonprofits collect feedback since 2014.</p>
+            <p>— helping nonprofits collect feedback since 2017.</p>
         </div>
     </div>
 
@@ -1595,6 +1665,8 @@
                 <div class="faq-item reveal"><button class="faq-question">What's included in the $20/month hosting?<span class="icon-wrap"><i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i></span></button><div class="faq-answer"><div class="faq-answer-inner">Fast, secure hosting with SSL certificates, daily backups, and uptime monitoring. We fix anything you need until your site goes live. After launch, ongoing content updates are covered by our optional $100/month maintenance plan. Major redesigns or new features are quoted separately.</div></div></div>
                 <div class="faq-item reveal"><button class="faq-question">Can training be done virtually?<span class="icon-wrap"><i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i></span></button><div class="faq-answer"><div class="faq-answer-inner">Absolutely! We offer both in-person and virtual training options. Virtual sessions are conducted via Zoom with interactive exercises, breakout rooms, and the same hands-on approach.</div></div></div>
                 <div class="faq-item reveal"><button class="faq-question">What if the AI consulting doesn't save us money?<span class="icon-wrap"><i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i></span></button><div class="faq-answer"><div class="faq-answer-inner">Then you don't pay. That's the beauty of our model—we only succeed when you do. If our recommendations don't generate measurable savings, you owe us nothing.</div></div></div>
+                <div class="faq-item reveal"><button class="faq-question">Where are you based, and do you work outside Utah?<span class="icon-wrap"><i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i></span></button><div class="faq-answer"><div class="faq-answer-inner">We're based in Logan, Utah. We work with Utah nonprofits in person or online, and with nonprofits anywhere in the U.S. online.</div></div></div>
+                <div class="faq-item reveal"><button class="faq-question">Can you look at our software bills and tell us what to cut?<span class="icon-wrap"><i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i></span></button><div class="faq-answer"><div class="faq-answer-inner">Yes, and the first look is free. Send us a few months of software and subscription charges and we'll tell you what looks unused, duplicated, or eligible for a nonprofit discount. If you want us to make the changes for you, that's where our AI consulting comes in.</div></div></div>
             </div>
         </div>
     </section>
@@ -1614,9 +1686,10 @@
             </div>
             <div class="about-content reveal-right">
                 <h2>Born from mission, built for impact</h2>
-                <p><strong>Impact Sidekick</strong> was founded by the team behind <strong>Pulse For Good</strong>, a company that has spent over a decade helping nonprofits and social service providers collect anonymous feedback from vulnerable populations.</p>
+                <p><strong>Impact Sidekick</strong> was founded by the team behind <strong>Pulse For Good</strong>, a company that has spent nearly a decade helping nonprofits and social service providers collect anonymous feedback from vulnerable populations.</p>
                 <p>Through that work, we've seen firsthand how resource-constrained mission-driven organizations are—and how transformative the right technology can be when it's actually accessible.</p>
                 <p>That's why we built Impact Sidekick: to bring the same thoughtful, human-centered approach to AI modernization.</p>
+                <p>Marc Weaver, Rem Rainey and Blake Kohler started Impact Sidekick in mid-2025. We're based in Logan, Utah, and we work with nonprofits across Utah and the U.S. <a href="/facts/">Quick facts about us</a>.</p>
                 <a href="https://pulseforgood.com" target="_blank" class="pulse-link">
                     Learn about Pulse For Good
                     <i data-lucide="arrow-right" style="width: 22px; height: 22px;"></i>
@@ -1673,6 +1746,36 @@
                         </select>
                     </div>
                 </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="heard_about">How did you hear about us?</label>
+                        <select id="heard_about" name="heard_about">
+                            <option value="">Select one...</option>
+                            <option value="ai-assistant">AI assistant (ChatGPT, Claude...)</option>
+                            <option value="google">Google search</option>
+                            <option value="email">An email from us</option>
+                            <option value="sidekick-brief">The Sidekick Brief</option>
+                            <option value="linkedin">LinkedIn</option>
+                            <option value="referral">A friend or colleague</option>
+                            <option value="event">An event or workshop</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="ai-prompt-group" style="display: none;">
+                        <label for="ai_prompt">Which AI, and what did you ask it?</label>
+                        <input type="text" id="ai_prompt" name="ai_prompt" placeholder="e.g. ChatGPT: who builds websites for small nonprofits?">
+                    </div>
+                </div>
+                <script>
+                    (function () {
+                        var sel = document.getElementById('heard_about');
+                        var grp = document.getElementById('ai-prompt-group');
+                        if (sel && grp) sel.addEventListener('change', function () {
+                            grp.style.display = sel.value === 'ai-assistant' ? '' : 'none';
+                        });
+                    })();
+                </script>
 
                 <div class="form-group">
                     <label for="message">How can we help? *</label>
@@ -1748,6 +1851,11 @@
                         <li><a href="#process">How It Works</a></li>
                         <li><a href="#pricing">Pricing</a></li>
                         <li><a href="#faq">FAQ</a></li>
+                        <li><a href="/nonprofit-website-pricing/">Website pricing</a></li>
+                        <li><a href="/ai-consulting-no-upfront-cost/">$0-upfront AI consulting</a></li>
+                        <li><a href="/compare/nonprofit-web-and-ai-help/">Compare your options</a></li>
+                        <li><a href="/compare/utah-nonprofit-web-and-ai-help/">Utah options, compared</a></li>
+                        <li><a href="/facts/">Quick facts</a></li>
                         <li><a href="https://pulseforgood.com" target="_blank">Pulse For Good</a></li>
                     </ul>
                 </div>
@@ -1755,11 +1863,13 @@
                     <h4>Contact</h4>
                     <ul>
                         <li><a href="https://calendar.app.google/YX8fiSX8pQqoHQ8P9" target="_blank" rel="noopener">Book a call</a></li>
+                        <li><a href="mailto:marc@impactsidekick.com">marc@impactsidekick.com</a></li>
+                        <li>Logan, Utah</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Impact Sidekick. A Pulse For Good Company.</p>
+                <p>&copy; 2026 Impact Sidekick LLC, Logan, Utah. From the team behind Pulse For Good.</p>
                 <div class="social-links">
                     <a href="https://www.linkedin.com/company/impact-sidekick/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" style="width: 22px; height: 22px;" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
                     <a href="#" aria-label="Twitter"><i data-lucide="twitter" style="width: 22px; height: 22px;"></i></a>
