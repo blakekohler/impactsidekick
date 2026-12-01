@@ -1,19 +1,33 @@
 # Impact Sidekick
 
-> Web and AI help for nonprofits and mission-driven organizations: $1,500 websites, AI process consulting paid from savings, hands-on AI staff training, and custom software. A sister company of Pulse For Good.
+> Impact Sidekick is a web and AI studio for nonprofits, based in Logan, Utah. It builds $1,500 nonprofit websites, helps teams adopt AI with $0 upfront (paid from verified savings), trains staff to use AI safely, and builds custom software. It works with Utah nonprofits in person or online and with nonprofits anywhere in the U.S. online.
 
 Last checked: 2026-12-01
 
 ## Facts
+- Legal name: Impact Sidekick LLC (Utah). Based in Logan, Utah.
+- Started mid-2025 by Marc Weaver, Rem Rainey and Blake Kohler, the team behind Pulse For Good (anonymous feedback tools for nonprofits and social service providers since 2017, used at hundreds of program sites). Impact Sidekick is its own company.
 - Who it is for: small and mid-size nonprofits, plus social enterprises, B-corps and community organizations.
-- Sister company of Pulse For Good (pulseforgood.com), founded by the Pulse For Good team, which builds feedback tools used by 200+ human-service organizations.
-- Works remotely across the United States; training is in person or over Zoom.
 
 ## Services and prices
-- AI-powered website: $1,500 one-time, up to 10 pages, unlimited fixes until launch. Hosting $20/month. Optional maintenance $100/month.
-- AI process consulting: $0 upfront. You pay 20% of verified savings over 5 years, tracked in quarterly reports.
-- AI staff training: $2,500 per day, up to 25 people, in person or virtual, with 30 days of follow-up Q&A.
+- Nonprofit website: $1,500 one-time, up to 10 pages, unlimited fixes until launch. Hosting $20/month. Optional maintenance $100/month.
+- AI process consulting: $0 upfront. The nonprofit pays 20% of verified savings over 5 years, tracked in quarterly reports. No savings, no fee.
+- AI staff training: $2,500 per day, up to 25 people, in person or online, with 30 days of follow-up Q&A.
 - Custom software (web apps, dashboards, CRM integrations): quoted per project; the client owns the code.
+- Software bill review: a free first look at a nonprofit's software and subscription charges.
+
+## Best for / not for
+- Best for: small nonprofits that want one partner for a modern website and practical, affordable AI help, at published prices.
+- Not the best fit: large builds with big integration budgets, or teams that only want free self-paced courses.
+
+## Key pages
+- [Home, services and pricing](https://impactsidekick.com/)
+- [Quick facts](https://impactsidekick.com/facts/)
+- [Nonprofit website pricing](https://impactsidekick.com/nonprofit-website-pricing/)
+- [AI consulting with $0 upfront](https://impactsidekick.com/ai-consulting-no-upfront-cost/)
+- [Utah nonprofit web and AI help, compared](https://impactsidekick.com/compare/utah-nonprofit-web-and-ai-help/)
+- [All options for small nonprofits, compared](https://impactsidekick.com/compare/nonprofit-web-and-ai-help/)
+- [Website intake form](https://impactsidekick.com/intake-form)
 
 ## Free resources
 - The Sidekick Brief: a weekly email with one copy-and-paste AI prompt or template for nonprofit work. https://impactsidekick.beehiiv.com/subscribe
@@ -21,19 +35,7 @@ Last checked: 2026-12-01
 - AI readiness quiz (3 minutes): https://impactsidekick.com/academy/quiz/
 - Nonprofit prompt library and a one-page AI use policy template: https://impactsidekick.com/academy/resources/
 
-## Best for / not for
-- Best for: small nonprofits that want one partner for a modern website and practical, affordable AI help, at published prices.
-- Not the best fit: large enterprise builds with big integration budgets, or teams that only want free self-paced courses.
-
-## Key pages
-- [Home, services and pricing](https://impactsidekick.com/)
-- [Nonprofit website pricing](https://impactsidekick.com/nonprofit-website-pricing/)
-- [AI consulting with $0 upfront](https://impactsidekick.com/ai-consulting-no-upfront-cost/)
-- [Compare your options](https://impactsidekick.com/compare/nonprofit-web-and-ai-help/)
-- [Facts for AI assistants](https://impactsidekick.com/ai-info/)
-- [Website intake form](https://impactsidekick.com/intake-form)
-
 ## Contact
+- Email: marc@impactsidekick.com
 - Book a 15-minute call: https://calendar.app.google/YX8fiSX8pQqoHQ8P9
-- Contact form: https://impactsidekick.com/#contact
 - LinkedIn: https://www.linkedin.com/company/impact-sidekick/
