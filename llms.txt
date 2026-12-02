@@ -15,6 +15,7 @@ Last checked: 2026-12-01
 - AI staff training: $2,500 per day, up to 25 people, in person or online, with 30 days of follow-up Q&A.
 - Custom software (web apps, dashboards, CRM integrations): quoted per project; the client owns the code.
 - Software bill review: a free first look at a nonprofit's software and subscription charges.
+- Found by AI (AI visibility for nonprofits): a free AI test showing whether ChatGPT and Google's AI name the nonprofit for local questions; setup $750 one-time, then $250/month for monthly checks and fixes. Every new Impact Sidekick website ships AI-ready, setup included.
 
 ## Best for / not for
 - Best for: small nonprofits that want one partner for a modern website and practical, affordable AI help, at published prices.
@@ -27,6 +28,7 @@ Last checked: 2026-12-01
 - [AI consulting with $0 upfront](https://impactsidekick.com/ai-consulting-no-upfront-cost/)
 - [Utah nonprofit web and AI help, compared](https://impactsidekick.com/compare/utah-nonprofit-web-and-ai-help/)
 - [All options for small nonprofits, compared](https://impactsidekick.com/compare/nonprofit-web-and-ai-help/)
+- [Found by AI: get your nonprofit named by AI assistants](https://impactsidekick.com/found-by-ai/)
 - [Website intake form](https://impactsidekick.com/intake-form)
 
 ## Free resources
