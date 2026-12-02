@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USA Skimo — Website, AI search and AI writing audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a short, concrete working memo for a busy governing body.
+   IDEA: the season's story, and where it gets lost between the race and the reader.
+   COLOUR and TYPE: USA Skimo navy and red; League Spartan titles (their heading font), Roboto body (their body font).
+   LAYOUT: single column, numbered parts, tables stack on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0D1426);--ink:light-dark(#141C33,#E9EDF6);--muted:light-dark(#525B70,#A8B1C6);
+--line:light-dark(#DDE2EC,#26304A);--wash:light-dark(#F2F4F9,#151E36);--navy:light-dark(#1F2D5C,#9DB2F2);--red:light-dark(#C8202F,#FF7A84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--navy);text-underline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{border-bottom:6px solid transparent;border-image:linear-gradient(90deg,#1F2D5C 60%,#C8202F 60%) 1}
+header.top .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px;font-size:15px;color:var(--muted)}
+header.top b{color:var(--ink)}
+h1,h2,h3{font-family:"League Spartan",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:800;margin-top:44px;max-width:24ch;color:var(--navy)}
+h2{font-size:clamp(25px,3vw,33px);font-weight:800;margin:62px 0 14px}
+h3{font-size:21px;font-weight:600;margin:26px 0 6px}
+.lede{font-size:clamp(18px,2vw,21px);max-width:66ch;margin:18px 0 0}
+.note{color:var(--muted);font-size:15px}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:32px 0 0}
+.counts div{background:var(--wash);border-radius:8px;padding:18px;border-top:5px solid var(--navy)}
+.counts div:nth-child(2),.counts div:nth-child(3){border-color:var(--red)}
+.counts b{display:block;font:800 clamp(28px,3.6vw,42px)/1 "League Spartan",sans-serif;color:var(--navy)}
+.counts span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+nav.toc{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;margin-top:30px}
+nav.toc .wrap{display:flex;gap:22px;overflow-x:auto;padding-block:12px;font-size:15px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink)}
+.idea{border-top:1px solid var(--line);padding:22px 0}
+.idea h3{margin:0 0 8px;display:flex;gap:12px;align-items:baseline}
+.idea h3 i{font-style:normal;color:var(--red);font-size:23px}
+.idea dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 16px;margin:10px 0 0}
+.idea dt{font-weight:700;color:var(--muted);font-size:15px}
+.idea dd{margin:0}
+.urgent{border-left:5px solid var(--red);background:var(--wash);padding:16px 20px;border-radius:4px;margin-top:16px}
+.urgent h3{margin:0 0 6px}
+.urgent p{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:700}
+td.n{font:800 18px "League Spartan",sans-serif;color:var(--red);width:2.2em}
+td.e{white-space:nowrap}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700;background:var(--wash)}
+.yes{color:light-dark(#1C7C45,#6BD69A);font-weight:700}.no{color:var(--red);font-weight:700}
+.scroll{overflow-x:auto}
+.good{background:var(--wash);padding:16px 20px;border-radius:6px;margin-top:16px}
+.rule{border-left:5px solid var(--navy);padding:12px 18px;margin:18px 0 0;background:var(--wash);border-radius:4px}
+ul.src{columns:2 280px;padding-left:18px;font-size:15px}
+footer{margin-top:72px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media(max-width:760px){.counts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--muted);font-size:13px}.stack td:empty{display:none}.idea dl{grid-template-columns:1fr}.idea dt{margin-top:6px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><span><b>Impact Sidekick</b> · prepared for Alyssa Erickson, USA Skimo</span><span>Based on usaskimo.org, checked read-only on December 2, 2026</span></div></header>
+
+<main>
+<div class="wrap">
+<h1>USA Skimo: a big season to tell, and a website that has stopped telling it</h1>
+<p class="lede">Ski mountaineering made its Olympic debut in February, and Team USA finished fourth in the first-ever mixed relay. usaskimo.org doesn’t tell that story. Every news story on your Newsletter page now opens a “Page not found” page, the newest one is from December 2025, and the Milano-Cortina page is a photo gallery with no words. So when someone asks Google how the US did, the answer comes from Team USA, Olympics.com and NBC.</p>
+<p class="lede">The good news: Google already trusts you. Its AI answers cite usaskimo.org for the 2027 National Championships and for how to get into skimo racing, and you’re #1 for “donate to US ski mountaineering team.” The fixes below put your own voice back at the center of the story, and the AI ideas in Part 2 make keeping it current a small job instead of a big one.</p>
+
+<div class="counts">
+<div><b>10 of 10</b><span>news stories on your Newsletter page that lead to “Page not found”</span></div>
+<div><b>Dec 19, 2025</b><span>date of the newest story, two months before the Olympic debut</span></div>
+<div><b>47 of 84</b><span>pages in your sitemap with no search description</span></div>
+<div><b>#1</b><span>on Google for “donate to US ski mountaineering team”</span></div>
+</div>
+<p class="note">Counts come from your site’s Newsletter page, sitemap and Google, all checked December 2.</p>
+</div>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+<a href="#first">Fix first</a><a href="#ai-search">Get found by AI</a><a href="#ai">AI for routine writing</a><a href="#site">Other site fixes</a><a href="#takes">What each takes</a><a href="#details">Details</a><a href="#sources">Sources</a>
+</div></nav>
+
+<div class="wrap">
+<h2 id="first">Fix first: four things a visitor can see today</h2>
+<div class="urgent"><h3>Your bank account details are public</h3><p>The Donate page lists the full account number, routing number and SWIFT code for wires, readable by anyone and by search engines. Many organizations share wire details only on request, because a public account number makes check and payment fraud easier. Replace it with “Email us for wire instructions” (you already list supportskimo@ussma.org), and ask your bank whether to watch the account.</p></div>
+<div class="urgent"><h3>Your news stories are gone</h3><p>The Newsletter page lists 10 stories, from the Solitude World Cup gold (December 2025) back to the 2024 Project Podium launch. All 10 links open “Page not found.” The homepage’s USA Skimo logo in the sponsor strip links to another missing story about the Olympic preparations. These are likely posts that were deleted or moved in the site rebuild, so they may still be in your WordPress trash or the old site.</p></div>
+<div class="urgent"><h3>An old copy of your site is live and on Google</h3><p>dev.usaskimo.org is a full older version of the site under the USSMA name. Its Donate page asks for help with “a Skimo World Cup 2023 race in the U.S.” and the 2026 Olympics, and Google lists it second for “donate to US ski mountaineering team.” Put it behind a password or take it down.</p></div>
+<div class="urgent"><h3>The newsletter sign-up may not work</h3><p>The footer’s “Newsletter Sign-Up” and “Subscribe” buttons are links to “#” rather than a working form, and the Donate page’s sign-up link does the same. Worth a quick test with your own email: if nothing arrives, new fans have no way to hear from you.</p></div>
+
+<h2 id="ai-search">Part 1. Get found, and quoted, by AI search</h2>
+<p>More people now ask ChatGPT, Google’s AI answers or Perplexity instead of clicking through search results. Those tools quote sites that state facts plainly, keep them current, and make clear who they are. You start from a strong place, since Google’s AI already cites you for the national championships schedule and for beginners. Here is where you’re missing out, and what would change it.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Question someone asks</th><th>Who Google’s AI answer quotes today</th><th>Opportunity</th></tr></thead>
+<tbody>
+<tr><td>How did the US ski mountaineering team do at the 2026 Olympics?</td><td>Team USA and Olympics.com (fourth in the mixed relay, both sprinters to the semifinals). usaskimo.org’s top result is the 2026/27 National Team page.</td><td>An Olympic recap page in your words, with results, quotes and what’s next for 2030.</td></tr>
+<tr><td>How do I get into skimo racing?</td><td class="yes">usaskimo.org (Race Formats) alongside Voile and others</td><td>Keep it: add a plain “Start racing” page that links formats, citizen races, gear and membership.</td></tr>
+<tr><td>Skimo races in Utah</td><td>Mostly Utah Ski Mountaineering; your events calendar is #5</td><td>Event pages with real descriptions. Today each lists a date, a category and a link, and the only description text is “View More,” so AI tools have little to read.</td></tr>
+<tr><td>2027 US ski mountaineering national championships</td><td class="yes">usaskimo.org, first in the results and in the AI answer</td><td>Keep your National Championships page current; it’s working.</td></tr>
+</tbody></table></div>
+<div class="idea"><h3><i>1</i>Bring the news back, then keep it coming</h3><p>Restore the 10 missing stories (or redirect them), then add short recaps after each National Cup weekend and each World Cup with US athletes. Recent, dated, factual posts are what AI tools pick up and repeat. Part 3 shows how AI can draft these from results in minutes.</p></div>
+<div class="idea"><h3><i>2</i>Say clearly who you are, in a way machines read</h3><p>Your homepage tells search engines it’s a “WebPage” and a “WebSite,” but not that USA Skimo is the national governing body for ski mountaineering. Adding organization details (name, governing-body role, EIN, address, social profiles) helps Google and AI tools connect usaskimo.org, ussma.org, your Instagram and your Team USA mentions as one organization.</p></div>
+<div class="idea"><h3><i>3</i>Clean up what AI tools are reading</h3><p>Point your robots.txt sitemap at usaskimo.org (it still points at ussma.org), retire the dev site, fill the 47 missing page descriptions, and remove the five near-blank duplicate pages in your sitemap (/resources/, /shop/, /get-involved/, /memberships-2/, /mandatory-gear-2/). Optionally add a short llms.txt file that lists your key pages for AI tools.</p></div>
+<div class="idea"><h3><i>4</i>Answer the questions people actually ask</h3><p>A plain-language FAQ built from your own rules and pages: what age division am I in (your “December 31, N+1” rule trips people up), what gear is mandatory, what a license covers, how national team selection works. Clear question-and-answer pages are the format AI answers quote most.</p></div>
+<p class="rule">We’d promise the work and a monthly check of what AI tools say about USA Skimo, never a ranking. No fake reviews, hidden text or tricks.</p>
+
+<h2 id="ai">Part 2. AI for your routine writing</h2>
+<p>Each of these produces a draft in your voice that someone on your team reads, edits if needed and sends. Nothing goes out on its own, and it runs on tools you likely already use.</p>
+<div class="idea"><h3><i>5</i>Race recaps and results stories</h3><p>Your calendar has National Cup weekends at El Lobo Loco, the Wasatch Powderkeg and Fireball Rando, plus World Cups in Bormio, Courchevel and Arinsal, all before the end of January. After each one, results and a few notes from whoever was there become a recap for the website, a newsletter section and social captions, with athlete names and placings checked against the results.</p>
+<dl><dt>Uses</dt><dd>Results links or sheets, a few photos and notes, and five or so past posts for voice.</dd><dt>Setup</dt><dd>About a week (our estimate).</dd></dl></div>
+<div class="idea"><h3><i>6</i>Donor thank-yous and Project Podium updates</h3><p>Gifts arrive through PayPal, Zelle, checks, stock, workplace giving and donor-advised funds. Each gift would produce a personal thank-you with your 501(c)(3) language and EIN, and a short quarterly update for donors on how the team is doing on the road to 2030.</p>
+<dl><dt>Uses</dt><dd>Gift lists or exports from PayPal and your bank, and a few past thank-yous.</dd><dt>Setup</dt><dd>1 to 2 weeks (our estimate).</dd></dl></div>
+<div class="idea"><h3><i>7</i>Sponsor reports</h3><p>La Sportiva, Pomoca, Training Peaks, Julbo and your other partners each get an end-of-season recap: where their logo appeared, athlete results in their gear, and social reach. A consistent report makes renewals easier.</p>
+<dl><dt>Uses</dt><dd>Sponsor list and benefits, results, and your social post stats.</dd><dt>Setup</dt><dd>About 2 weeks (our estimate).</dd></dl></div>
+<div class="idea"><h3><i>8</i>Member emails and questions</h3><p>License reminders before race season, “which division am I in” answers, mandatory-gear reminders before each race, and a first draft for common emails to your support inbox.</p>
+<dl><dt>Uses</dt><dd>Your membership, gear and rules pages, plus sample questions you get.</dd><dt>Setup</dt><dd>About a week (our estimate).</dd></dl></div>
+<div class="idea"><h3><i>9</i>Board and committee meeting notes</h3><p>A recording or rough notes become a clean summary with decisions, owners and dates, sent to the right people the same day.</p>
+<dl><dt>Uses</dt><dd>Zoom, Meet or Teams access for the meetings you choose.</dd><dt>Setup</dt><dd>A few days (our estimate).</dd></dl></div>
+
+<h2 id="site">Part 3. Other website fixes, ranked by impact on giving and reach</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>#</th><th>Gap</th><th>What we found</th><th>Fix</th><th>Effort</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td><b>Giving is one PayPal button</b></td><td>The Donate page’s only online option is a PayPal button, with no suggested amounts, no monthly option and no mention of Project Podium or the 2030 goal near the button. Giving Tuesday (December 1) isn’t mentioned.</td><td>A short giving form with amounts tied to what they fund (a race entry, a World Cup trip), monthly giving, and the other ways to give below it.</td><td class="e"><span class="pill">Medium</span></td></tr>
+<tr><td class="n">2</td><td><b>Slow on phones</b></td><td>Homepage mobile speed score 65; the main image takes 21.2 s to finish loading in Google’s mobile test. The page weighs about 4.5 MB, with about 1.9 MB of image savings available.</td><td>Resize and compress the hero and sponsor images, and load the events calendar after the page.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">3</td><td><b>Dead sponsor links</b></td><td>On the homepage sponsor strip, ENCORE and Caffeinated link nowhere (“#”).</td><td>Link every sponsor logo to the sponsor’s site, which sponsors notice.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">4</td><td><b>Stories are mostly old</b></td><td>The Stories (training library) posts are from 2010, 2014 and 2021, apart from two short November 2026 posts on recruitment clinics.</td><td>Keep the evergreen tips, add dates and updated gear notes, and mix in the new race recaps.</td><td class="e"><span class="pill">Medium</span></td></tr>
+<tr><td class="n">5</td><td><b>Two recruitment booklets</b></td><td>The homepage “Join Us” button and the menu’s “Athlete recruitment” link open two different versions of the booklet PDF.</td><td>Point both at the current one.</td><td class="e"><span class="pill">Small</span></td></tr>
+</tbody></table></div>
+<div class="good"><b>What’s already working:</b> accessibility is in good shape (WAVE found only 2 errors on the homepage and 2 on the Donate page). Your National Championships and events pages rank first for their searches, Google’s AI answers already quote you, Charity Navigator and Candid listings are linked from the Donate page, and the Donate page lists more ways to give than most.</div>
+
+<h2 id="takes">What each would take</h2>
+<p class="note">Setup times are our estimates. “From you” is what we’d need from your team.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Item</th><th>Setup</th><th>From you</th></tr></thead>
+<tbody>
+<tr><td>Bank details, dev site, sign-up test</td><td>Under a day</td><td>WordPress and hosting access</td></tr>
+<tr><td>Restore or redirect the 10 news stories</td><td>1 to 2 days</td><td>WordPress access, the old site if it still exists</td></tr>
+<tr><td>AI search setup (organization details, descriptions, sitemap, FAQ)</td><td>About 1 week, then a monthly check</td><td>WordPress access, your answers to common questions</td></tr>
+<tr><td>Olympic recap page</td><td>A few days</td><td>Photos and a few quotes</td></tr>
+<tr><td>Race recaps</td><td>About 1 week</td><td>Results links, past posts</td></tr>
+<tr><td>Donor thank-yous and updates</td><td>1 to 2 weeks</td><td>Gift exports, past thank-yous</td></tr>
+<tr><td>Sponsor reports</td><td>About 2 weeks</td><td>Sponsor list and benefits</td></tr>
+<tr><td>Member emails and FAQ</td><td>About 1 week</td><td>Common questions you get</td></tr>
+<tr><td>Giving form and phone speed</td><td>A few days</td><td>WordPress access, your giving platform choice</td></tr>
+</tbody></table></div>
+
+<h2 id="details">Details</h2>
+<h3>Page speed (Google PageSpeed Insights, homepage)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Device</th><th>Performance</th><th>First content</th><th>Main content</th><th>Page weight</th></tr></thead><tbody>
+<tr><td>Mobile</td><td>65</td><td>2.5 s</td><td>21.2 s</td><td>About 4.5 MB</td></tr>
+<tr><td>Desktop</td><td></td><td>0.5 s</td><td>2.0 s</td><td></td></tr>
+</tbody></table></div>
+<p class="note">Run December 2 around 12:15 PM MT. Lab scores move a few points between runs.</p>
+<h3>Accessibility (WAVE)</h3>
+<p>Homepage: 2 errors, 1 contrast error, AIM score 8.9 of 10. Donate page: 2 errors, 1 contrast error, AIM score 9.1 of 10.</p>
+<h3>Site crawl</h3>
+<p>Your sitemap lists 84 posts and pages (plus events, venues and team pages). All 84 load. 47 have no meta description. Five are near-blank duplicates: /resources/, /shop/, /get-involved/, /memberships-2/ and /mandatory-gear-2/. The Olympics, Andorra, Pierra Menta and World Champs gallery pages have a title and photos but no text. robots.txt allows all search and AI crawlers, and lists sitemaps on ussma.org. There is no llms.txt file.</p>
+<h3>Google search (signed-in browser, may be slightly personalized)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Search</th><th>usaskimo.org</th><th>Others on page one</th></tr></thead><tbody>
+<tr><td>donate to US ski mountaineering team</td><td>#1 (Donate), and dev.usaskimo.org #2</td><td>U.S. Ski &amp; Snowboard Foundation, Team USA, an old Kindful donation page</td></tr>
+<tr><td>US ski mountaineering national championships 2027</td><td>#1, #3 and #4</td><td>SkiMo Stats, Instagram</td></tr>
+<tr><td>how to get into skimo racing</td><td>#3 (Race Formats)</td><td>Voile, Reddit, Outside, Uphill Athlete</td></tr>
+<tr><td>US ski mountaineering team Olympics 2026 results</td><td>#1 (2026/27 National Team page)</td><td>Team USA, Olympics.com, NBC, Wikipedia, ESPN</td></tr>
+<tr><td>skimo races Utah</td><td>#5 (events calendar)</td><td>Utah Ski Mountaineering, SLC Skimo World Cup, Park City Ski &amp; Snowboard</td></tr>
+</tbody></table></div>
+<h3>How a peer handles giving</h3>
+<p>USA Climbing, another Olympic-sport governing body, has its own Donate page with an embedded giving form, plus a separate Ways to Give page, both linked from its homepage.</p>
+
+<h2 id="sources">Sources and method</h2>
+<p class="note">All checks were read-only on December 2, 2026, using a normal browser. Nothing was submitted or signed up for, and every finding above is visible to any visitor.</p>
+<ul class="src">
+<li><a href="https://usaskimo.org/">usaskimo.org homepage</a></li>
+<li><a href="https://usaskimo.org/donate/">Donate page</a></li>
+<li><a href="https://usaskimo.org/usa-skimo-newsletter/">Newsletter page</a></li>
+<li><a href="https://usaskimo.org/memberships/">Memberships page</a></li>
+<li><a href="https://usaskimo.org/blog/">Stories page</a></li>
+<li><a href="https://usaskimo.org/milano-cortina-olympics/">Milano-Cortina Olympics gallery</a></li>
+<li><a href="https://usaskimo.org/robots.txt">robots.txt</a></li>
+<li><a href="https://usaskimo.org/wp-sitemap.xml">Site sitemap</a></li>
+<li><a href="https://dev.usaskimo.org/donate/">dev.usaskimo.org Donate page</a></li>
+<li><a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fusaskimo.org%2F&amp;form_factor=mobile">PageSpeed Insights: homepage</a></li>
+<li><a href="https://wave.webaim.org/report#/https://usaskimo.org/">WAVE: homepage</a></li>
+<li><a href="https://www.teamusa.com/">Team USA</a></li>
+<li><a href="https://usaclimbing.org/donate/">USA Climbing Donate page</a></li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap">Prepared by Impact Sidekick · impactsidekick.com · marc@impactsidekick.com</div></footer>
+</body>
+</html>
