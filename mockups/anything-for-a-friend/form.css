@@ -1,0 +1,24 @@
+/* Shared form styling; each design sets the --f-* variables. */
+.af-form{display:grid;gap:14px;font-size:16px}
+.af-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.af-form label{display:grid;gap:5px}
+.af-form label>span,.af-form legend{font-weight:700;font-size:14px;color:var(--f-label,inherit)}
+.af-form label i{font-weight:400;font-style:normal;opacity:.75}
+.af-form input:not([type=radio]),.af-form textarea,.af-form select{width:100%;font:inherit;padding:12px 13px;border:1.5px solid var(--f-line,#bbb);border-radius:var(--f-radius,8px);background:var(--f-field,#fff);color:var(--f-ink,#222)}
+.af-form input:focus,.af-form textarea:focus,.af-form select:focus{outline:3px solid var(--f-focus,#981949);outline-offset:1px}
+.af-form fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+.af-chk{display:flex!important;align-items:center;gap:10px;font-weight:400}
+.af-chk input{accent-color:var(--f-accent,#981949);width:18px;height:18px}
+.af-freq{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--f-line,#bbb);border-radius:var(--f-radius,8px);overflow:hidden}
+.af-freq button{font:inherit;font-weight:700;padding:11px;border:0;background:var(--f-field,#fff);color:var(--f-ink,#222);cursor:pointer}
+.af-freq button[aria-pressed=true]{background:var(--f-accent,#981949);color:var(--f-on,#fff)}
+.af-amts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.af-amts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.af-amt{font:inherit;font-weight:700;padding:12px 4px;border:1.5px solid var(--f-line,#bbb);border-radius:var(--f-radius,8px);background:var(--f-field,#fff);color:var(--f-ink,#222);cursor:pointer}
+.af-amt[aria-pressed=true]{background:var(--f-accent,#981949);border-color:var(--f-accent,#981949);color:var(--f-on,#fff)}
+.af-btn{font:inherit;font-weight:800;font-size:18px;padding:15px 20px;border:0;border-radius:var(--f-btn-radius,var(--f-radius,8px));background:var(--f-btn,var(--f-accent,#981949));color:var(--f-on,#fff);cursor:pointer}
+.af-btn:hover{filter:brightness(1.08)}
+.af-demo{margin:0;font-size:13px;opacity:.75}
+.af-ok{padding:8px 0}
+.af-ok h3{margin:0 0 6px}
+.af-ok:focus{outline:none}

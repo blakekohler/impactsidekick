@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anything for a Friend — Site audit, homepage outline and five design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio's audit memo — warm, specific, every number sourced.
+   IDEA: the help-a-friend path, fixed first.
+   COLOUR and TYPE: AFAF maroon and blush on cream; Fraunces titles, Atkinson body. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFDFB,#160A0F);--ink:light-dark(#2A1018,#F3E6EA);--muted:light-dark(#6B5560,#C1A9B3);
+--line:light-dark(#EBDDE2,#3A2028);--wash:light-dark(#F8ECF0,#24121A);--maroon:light-dark(#580C28,#F2A9C2);--rose:light-dark(#981949,#F07AA5)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose);text-underline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{border-bottom:6px solid #580C28}
+header.top .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px;font-size:15px;color:var(--muted)}
+header.top b{color:var(--ink)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:800;margin-top:44px;max-width:26ch;color:var(--maroon)}
+h2{font-size:clamp(23px,2.8vw,30px);font-weight:800;margin:60px 0 14px;color:var(--maroon)}
+h3{font-size:19px;font-weight:700;margin:26px 0 6px}
+.lede{font-size:clamp(18px,2vw,21px);max-width:64ch;margin:18px 0 0}
+.note{color:var(--muted);font-size:15px}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:34px 0 0}
+.marks div{border-radius:14px;padding:18px;background:var(--wash);border-top:5px solid #981949}
+.marks b{display:block;font:800 clamp(28px,3.6vw,40px)/1 Fraunces,serif;color:var(--maroon)}
+.marks span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+nav.toc{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;margin-top:30px}
+nav.toc .wrap{display:flex;gap:22px;overflow-x:auto;padding-block:12px;font-size:15px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink)}
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.dir{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dir:hover{border-color:var(--rose)}
+.dir i{display:block;aspect-ratio:16/9;background:#ccd center/cover}
+.dir div{padding:14px 16px 16px}
+.dir b{display:block;font:800 19px Fraunces,serif;color:var(--maroon)}
+.dir span{font-size:15px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:700}
+td.n{font:800 18px Fraunces,serif;color:var(--rose);width:2.2em}
+td.e{white-space:nowrap}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700;background:var(--wash)}
+.scroll{overflow-x:auto}
+.outline{counter-reset:s;list-style:none;padding:0;margin:18px 0 0}
+.outline li{counter-increment:s;position:relative;padding:16px 0 16px 64px;border-bottom:1px solid var(--line)}
+.outline li::before{content:counter(s);position:absolute;left:0;top:14px;width:44px;height:44px;border-radius:50%;background:#981949;color:#fff;display:grid;place-items:center;font:800 18px Fraunces,serif}
+.outline b{display:block;font-size:18px}
+.outline p{margin:4px 0 0}
+.cta{background:var(--wash);border-left:5px solid #981949;padding:18px 22px;margin:24px 0 0;border-radius:4px}
+.cta p{margin:6px 0 0}
+.good{background:var(--wash);padding:16px 20px;border-radius:10px;margin-top:16px}
+ul.src{columns:2 280px;padding-left:18px;font-size:15px}
+footer{margin-top:72px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media(max-width:760px){.marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--muted);font-size:13px}.stack td:empty{display:none}.outline li{padding-left:56px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><span><b>Impact Sidekick</b> · prepared for Becky Anderson, Anything for a Friend</span><span>Checked read-only on December 4, 2026</span></div></header>
+
+<main>
+<div class="wrap">
+<h1>Anything for a Friend: $2 million raised, and a website that makes it hard to start the next fundraiser</h1>
+<p class="lede">The most important button on the site is “I want to organize a fundraiser for my friend.” Right now it leads to “Page Not Found.” The site also doesn’t resize for phones, and typing the address without “www” shows an error in most browsers.</p>
+<p class="lede">The good news is that the story is already there: more than 80 friends with their own pages, the Giving Tree, eleven 5Ks, and a mission people instantly understand. It just needs a front door that works.</p>
+
+<div class="marks">
+<div><b>1 of 1</b><span>paths to start a fundraiser that end in “Page Not Found”</span></div>
+<div><b>52</b><span>Google’s mobile speed score for the homepage, out of 100</span></div>
+<div><b>0</b><span>mobile layout settings: phones get the desktop page shrunk down</span></div>
+<div><b>#3</b><span>on Google for “help raise money for a friend with cancer Utah”</span></div>
+</div>
+</div>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+<a href="#designs">Design directions</a><a href="#gaps">Top gaps</a><a href="#outline">Homepage outline</a><a href="#details">Audit details</a><a href="#sources">Sources</a>
+</div></nav>
+
+<div class="wrap">
+<h2 id="designs">Five design directions</h2>
+<p>Five very different takes on the homepage outlined below. Each has the full homepage and a “Help a friend” page (the button in its header) with a short request form and a giving form, and each works on a phone. They use your logo, colors, story and photos from your site.</p>
+<div class="dirs">
+<a class="dir" href="design-1-the-circle.html"><i style="background-image:url(img/race-crowd.jpg)"></i><div><b>1. The Circle</b><span>Warm maroon and cream, built around the circle of people that forms around one friend.</span></div></a>
+<a class="dir" href="design-2-race-day.html"><i style="background-image:url(img/arch.jpg)"></i><div><b>2. Race Day</b><span>Loud and bright like the 5K start line: team colors, race bibs and big type.</span></div></a>
+<a class="dir" href="design-3-giving-tree.html"><i style="background-image:url(img/balloons.jpg)"></i><div><b>3. The Giving Tree</b><span>Your own symbol of passing hope on, drawn as a tree with hanging tags.</span></div></a>
+<a class="dir" href="design-4-notes.html"><i style="background-image:url(img/marriott-family.jpg)"></i><div><b>4. Notes from Friends</b><span>A bulletin board of photos and sticky notes, the way a circle of friends really shows up.</span></div></a>
+<a class="dir" href="design-5-clear-steps.html"><i style="background-image:url(img/marriott-mountains.jpg)"></i><div><b>5. Clear Steps</b><span>Written for the worried friend at 11 PM: plain words, three choices and common questions answered.</span></div></a>
+</div>
+<p class="note">Mock-ups only: the forms don’t send or charge anything. Facts and photos are taken from your site; the Marriott family appears because Clay’s page is on your homepage now.</p>
+
+<h2 id="gaps">Top 9 gaps, ranked by impact on fundraisers and gifts</h2>
+<p class="note">Effort: small is under a day, medium is a few days, large is an ongoing program.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>#</th><th>Gap</th><th>What we found</th><th>Fix</th><th>Effort</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td><b>The “help my friend” path is broken</b></td><td>On the Help Your Friend page, “I want to organize a fundraiser for my friend through Anything for a Friend” goes to /help-your-friend/request, which shows “Page Not Found.” Contact Us says “This page is still under construction.” The only way in is to find Becky’s email on the Donate page.</td><td>One “Help a friend” page with a short form (your name, your friend, what they’re facing, what would help) that goes straight to Becky, linked from every page.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">2</td><td><b>Not built for phones</b></td><td>The pages have no mobile viewport setting, so phones show the full desktop layout shrunk down (PageSpeed flags this). Mobile performance score 52, desktop 77.</td><td>A responsive rebuild; all five designs work on a phone.</td><td class="e"><span class="pill">Medium</span></td></tr>
+<tr><td class="n">3</td><td><b>The address without “www” doesn’t load</b></td><td>http://anythingforafriend.com redirects to https://anythingforafriend.com, which fails to connect. Only www.anythingforafriend.com works, so anyone who types the short address gets an error.</td><td>Add the bare domain to the security certificate and redirect it to the main site.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">4</td><td><b>Giving takes too many steps</b></td><td>The Donate page’s card option is a link to an older payment page on secure.itransact.com, next to a long form for non-cash items. Friend pages ask donors to use a Venmo QR code and put the friend’s name in parentheses; 5K sign-ups also go through Venmo. There’s no way to give monthly.</td><td>One giving form with a “give to” choice (a specific friend, the Giving Tree, a legacy fund or wherever needed), card and wallet payments, monthly option and an automatic receipt.</td><td class="e"><span class="pill">Medium</span></td></tr>
+<tr><td class="n">5</td><td><b>The homepage is out of date</b></td><td>Upcoming Events still lists “Coming Together for Clay, June 8th.” The homepage also links an AmazonSmile page for your EIN; Amazon ended AmazonSmile in 2023.</td><td>A “Friends we’re helping now” section that’s easy to update, with past events moving to the friend’s page.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">6</td><td><b>Donor names and amounts are public</b></td><td>The homepage lists individual donors by name with the dollar amount each gave, many “in memory of” a loved one. It’s a heartfelt thank-you, but it’s long, it pushes the mission down the page, and some donors may not expect their amount to be public.</td><td>A thank-you wall of names (no amounts) on its own page, with an opt-in on the giving form.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">7</td><td><b>Broken links and unfinished pages</b></td><td>Links in the homepage’s Giving Tree section contain a leftover template code ({CCM:BASE_URL}) and land on “Page Not Found.” Shop says “Coming Soon!” Resources lists only “Counseling.” The newest dated blog post we found is from 2012.</td><td>Fix or remove the links, hide empty pages, and fold the blog into friend stories.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">8</td><td><b>Search and AI answers</b></td><td>#3 on Google for “help raise money for a friend with cancer Utah,” but GoFundMe and SupportNow run paid ads above you, and Google’s AI answer doesn’t mention you. Not on page one for “benefit fundraiser for family with cancer Ogden Utah.” The homepage has no meta description and there is no sitemap.</td><td>Page titles and descriptions, a sitemap, a clear “how it works” page that AI tools can quote, and Google Ad Grants (free search ads for eligible nonprofits).</td><td class="e"><span class="pill">Medium</span></td></tr>
+<tr><td class="n">9</td><td><b>Accessibility</b></td><td>WAVE on the homepage: 21 errors and 3 contrast errors, AIM score 5.5 of 10. PageSpeed accessibility score 62: images without alt text, links with no readable name, and a frame without a title.</td><td>Alt text, labeled links and buttons, and stronger contrast, built into the new design.</td><td class="e"><span class="pill">Small</span></td></tr>
+</tbody></table>
+</div>
+
+<div class="good"><b>What’s already working:</b> you’re #1 on Google for “Anything for a Friend Utah nonprofit,” with your Facebook page (3K+ followers) and Instagram right behind it. Clay Marriott’s page shows up on that first page too. Your story is unusually strong: three friends and a spaghetti dinner in 2010, and more than $2 million raised since. The Giving Tree is a beautiful, repeatable program that most nonprofits would love to have. The designs are built around all three.</div>
+
+<h2 id="outline">The homepage we’d build</h2>
+<p>Three kinds of people come to the site: a friend who wants to help someone, a donor who wants to give to a friend, and a sponsor. The homepage should send each to the right place in one click, and make “Help a friend” the obvious first step.</p>
+<ol class="outline">
+<li><b>Header</b><p>Logo, then How it works · Ways to help · Our story · Give. On the right, one button: <strong>Help a friend</strong>.</p></li>
+<li><b>Hero</b><p>One sentence for the person who just got hard news about someone they love, and two buttons: Start a fundraiser for a friend, and Give.</p></li>
+<li><b>Proof strip</b><p>Over $2 million raised · 87 friend and family pages · since 2010 · eleven annual 5Ks.</p></li>
+<li><b>How it works</b><p>Three steps: tell us about your friend, gather your circle, everyone shows up.</p></li>
+<li><b>A friend we’re helping now</b><p>Photo, a short story, a quote from someone who loves them, and a button to give to that friend.</p></li>
+<li><b>Ways to help</b><p>A community fundraiser, the Giving Tree, the annual 5K, and the legacy funds (Lindsay’s Light, Lesa Pace Math Scholarship).</p></li>
+<li><b>Our story</b><p>Becky, Brenda and Denise, and the dinner in 2010 that started it.</p></li>
+<li><b>Sponsors</b><p>Whole Heart, Loving Heart and Giving Heart tiers, with sponsor names.</p></li>
+<li><b>Footer</b><p>Email signup, Becky’s phone and email, Facebook and Instagram, EIN, and the current year.</p></li>
+</ol>
+<div class="cta"><b>The one clear next step</b><p>“Help a friend” opens one page with a five-minute form that goes straight to Becky, and a giving form right beside it where donors pick which friend their gift is for. Every section points back to it.</p></div>
+
+<h2 id="details">Audit details</h2>
+<h3>Page speed (Google PageSpeed Insights, homepage)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Category</th><th>Mobile</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Performance</td><td>52</td><td>Main content shows at 4.6 s; total blocking time 1,680 ms. Desktop performance: 77.</td></tr>
+<tr><td>Accessibility</td><td>62</td><td>Missing alt text, unnamed links, untitled frame</td></tr>
+<tr><td>Best practices</td><td>62</td><td>The performance section also flags the missing mobile viewport</td></tr>
+<tr><td>SEO</td><td>85</td><td>No meta description</td></tr>
+</tbody></table></div>
+<p class="note">Run Dec 4 around 9 AM MT. Lab scores move a few points between runs; Google had too little real-visitor data to report field results.</p>
+<h3>Site check</h3>
+<p>The site runs on Concrete CMS. The friend list links 87 friend and family pages plus 15 event and program pages (5Ks, a benefit concert, a taco truck rally, the Giving Tree). /sitemap.xml returns “Page Not Found.” The 11th annual 5K page (August 9, 2025, Weber State University) takes registration by Venmo with names and shirt sizes typed into the payment note.</p>
+<h3>Google search (signed-in browser, may be slightly personalized)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Search</th><th>Anything for a Friend</th><th>Others on page one</th></tr></thead><tbody>
+<tr><td>help raise money for a friend with cancer Utah</td><td>#3 (ads from SupportNow and GoFundMe above)</td><td>Huntsman Cancer Institute, American Cancer Society, Ink Against Cancer</td></tr>
+<tr><td>benefit fundraiser for family with cancer Ogden Utah</td><td>Not on page one</td><td>Needs Beyond Medicine, ABC4, Huntsman, GoFundMe</td></tr>
+<tr><td>Anything for a Friend Utah nonprofit</td><td>#1, plus Facebook, Instagram and Clay Marriott’s page</td><td>Cause IQ, Utah Nonprofits Association</td></tr>
+</tbody></table></div>
+<h3>Public profiles</h3>
+<p>ProPublica Nonprofit Explorer (Form 990s): revenue $51,568 in 2024, $78,817 in 2023 and $101,784 in 2022, down from a peak of $446,744 in 2015. Net assets $180,899 at the end of 2024, with no salaries reported. Facebook: 3K+ followers. Instagram (@afaffoundation): 280+ followers.</p>
+
+<h2 id="sources">Sources and method</h2>
+<p class="note">All checks were read-only on December 4, 2026. Nothing was submitted or signed up for.</p>
+<ul class="src">
+<li><a href="https://www.anythingforafriend.com/">anythingforafriend.com homepage</a></li>
+<li><a href="https://www.anythingforafriend.com/help-your-friend">Help Your Friend page</a></li>
+<li><a href="https://www.anythingforafriend.com/help-your-friend/request">The “organize a fundraiser” link (Page Not Found)</a></li>
+<li><a href="https://www.anythingforafriend.com/donate">Donate page</a></li>
+<li><a href="https://www.anythingforafriend.com/contact-us">Contact Us page</a></li>
+<li><a href="https://www.anythingforafriend.com/about-us">About Us page</a></li>
+<li><a href="https://www.anythingforafriend.com/help-your-friend/list">Friend list</a></li>
+<li><a href="https://www.anythingforafriend.com/help-your-friend/list/giving-tree-legacy">Giving Tree Legacy</a></li>
+<li><a href="https://www.anythingforafriend.com/help-your-friend/list/clay-marriott">Clay Marriott’s page</a></li>
+<li><a href="https://www.anythingforafriend.com/help-your-friend/list/10th-annual-afaf-f2tf-5k">11th annual 5K page</a></li>
+<li><a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwww.anythingforafriend.com%2F&form_factor=mobile">PageSpeed Insights: homepage</a></li>
+<li><a href="https://wave.webaim.org/report#/https://www.anythingforafriend.com/">WAVE: homepage</a></li>
+<li><a href="https://projects.propublica.org/nonprofits/organizations/273718732">ProPublica Nonprofit Explorer</a></li>
+<li><a href="https://www.facebook.com/p/Anything-for-a-Friend-100064727194570/">Facebook page</a></li>
+<li><a href="https://www.instagram.com/afaffoundation/">Instagram</a></li>
+<li><a href="https://www.google.com/search?q=help+raise+money+for+a+friend+with+cancer+Utah">Google: help raise money for a friend with cancer Utah</a></li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap">Prepared by Impact Sidekick · impactsidekick.com · marc@impactsidekick.com</div></footer>
+</body>
+</html>

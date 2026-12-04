@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anything for a Friend · Design 4: Notes from Friends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Work+Sans:wght@400;600&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="form.css">
+<style>
+/* IDEA: a bulletin board of notes, photos and cards, the way a circle of friends actually shows up. */
+:root{--maroon:#580C28;--wine:#8C1C42;--cork:#E8D8C0;--paper:#FFFDF8;--ink:#2B2320;--muted:#6B5E57;--yellow:#FFF3B8;--pink:#FFE1EA;--blue:#DDEEFF;
+--f-accent:#8C1C42;--f-line:#D9CDBF;--f-ink:#2B2320;--f-radius:4px;--f-field:#FFFDF8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--wine)}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:max(5vw,18px)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0;color:var(--maroon);text-wrap:balance}
+.hand{font-family:"Gochi Hand",cursive}
+header{border-bottom:1px solid #eadfd2;background:var(--paper)}
+header .wrap{display:flex;align-items:center;gap:22px;padding-block:12px}
+header nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+header nav a{color:var(--ink);text-decoration:none}
+.logo img{height:54px;width:auto}
+.btn{display:inline-block;background:var(--maroon);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:3px;white-space:nowrap;box-shadow:0 3px 0 #2e0614}
+.btn.line{background:transparent;color:var(--maroon);box-shadow:inset 0 0 0 2px var(--maroon)}
+@media(max-width:820px){header nav{display:none}header .btn{margin-left:auto}}
+.board{background:var(--cork) radial-gradient(#d4bf9f 1px,transparent 1.5px) 0 0/14px 14px;padding:60px 0 70px}
+.board .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.card{background:#fff;padding:40px;box-shadow:0 12px 30px #5a3e2333;transform:rotate(-1deg);position:relative}
+.card::before{content:"";position:absolute;top:-12px;left:46%;width:90px;height:26px;background:#ffffffaa;transform:rotate(3deg);box-shadow:0 1px 3px #0001}
+.card h1{font-size:clamp(36px,4.8vw,58px)}
+.card p{font-size:19px;color:var(--muted);margin:16px 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.pins{position:relative;min-height:470px}
+.polaroid{position:absolute;background:#fff;padding:12px 12px 40px;box-shadow:0 12px 26px #5a3e2340;width:62%}
+.polaroid img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.polaroid span{position:absolute;bottom:8px;left:14px;font:22px "Gochi Hand",cursive;color:var(--ink)}
+.p1{top:0;left:0;transform:rotate(-4deg)}
+.p2{top:170px;right:0;transform:rotate(5deg)}
+.sticky{position:absolute;width:190px;padding:18px 18px 22px;font:22px/1.2 "Gochi Hand",cursive;box-shadow:0 8px 18px #5a3e2333}
+.s1{background:var(--yellow);bottom:0;left:6%;transform:rotate(3deg)}
+@media(max-width:860px){.board .wrap{grid-template-columns:1fr}.pins{min-height:420px}.polaroid{width:72%}}
+.strip{background:var(--maroon);color:#fff;padding:26px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.strip b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Playfair Display",serif}
+.strip span{font-size:15px;opacity:.85}
+@media(max-width:700px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+section{padding:80px 0}
+.small-cap{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--wine);margin:0 0 10px}
+h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
+.lead{font-size:19px;max-width:60ch;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:36px}
+.note{padding:26px 24px 30px;box-shadow:0 8px 20px #5a3e2322;position:relative}
+.note:nth-child(1){background:var(--yellow);transform:rotate(-1.5deg)}
+.note:nth-child(2){background:var(--pink);transform:rotate(1deg)}
+.note:nth-child(3){background:var(--blue);transform:rotate(-.5deg)}
+.note b{display:block;font:28px "Gochi Hand",cursive;color:var(--maroon)}
+.note h3{font-size:22px;margin:4px 0 8px}
+.note p{margin:0}
+@media(max-width:800px){.notes{grid-template-columns:1fr}.note{transform:none!important}}
+.letter{background:#fff;border:1px solid #eadfd2;padding:50px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;box-shadow:0 14px 40px #5a3e2318}
+.letter img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.letter blockquote{margin:18px 0;font:26px/1.3 "Gochi Hand",cursive;color:var(--maroon)}
+.letter cite{display:block;font:400 14px "Work Sans",sans-serif;color:var(--muted);font-style:normal}
+@media(max-width:800px){.letter{grid-template-columns:1fr;padding:24px}}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}
+.ways article{background:#fff;padding:12px 12px 20px;box-shadow:0 8px 20px #5a3e2322}
+.ways article:nth-child(odd){transform:rotate(-1deg)}.ways article:nth-child(even){transform:rotate(1deg)}
+.ways img{width:100%;aspect-ratio:1;object-fit:cover}
+.ways img[src*=giving-tree]{object-fit:contain}
+.ways h3{font-size:19px;margin:12px 4px 4px}
+.ways p{margin:0 4px;font-size:15px;color:var(--muted)}
+@media(max-width:980px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ways{grid-template-columns:1fr}.ways article{transform:none!important}}
+.story{background:var(--cork) radial-gradient(#d4bf9f 1px,transparent 1.5px) 0 0/14px 14px}
+.story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.story .ph{background:#fff;padding:12px 12px 44px;transform:rotate(-2deg);box-shadow:0 12px 26px #5a3e2340;position:relative}
+.story .ph span{position:absolute;bottom:10px;left:14px;font:22px "Gochi Hand",cursive}
+.story .txt{background:var(--paper);padding:34px;box-shadow:0 12px 26px #5a3e2322}
+@media(max-width:800px){.story .wrap{grid-template-columns:1fr}}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.tiers div{border:1px solid #eadfd2;background:#fff;padding:20px}
+.tiers b{display:block;font:700 22px "Playfair Display",serif;color:var(--maroon)}
+@media(max-width:700px){.tiers{grid-template-columns:1fr}}
+footer{background:var(--maroon);color:#F2DCE3;padding:50px 0 30px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+footer a{color:#fff}
+footer h3{color:#fff;font-size:20px;margin-bottom:10px}
+footer .signup{display:flex;gap:8px}
+footer input{flex:1;padding:12px;border:0;border-radius:3px;font:inherit}
+footer button{padding:12px 16px;border:0;border-radius:3px;background:var(--yellow);font:inherit;font-weight:600}
+footer .small{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:16px;opacity:.8}
+@media(max-width:800px){footer .wrap{grid-template-columns:1fr}}
+/* help page */
+.phead{background:var(--cork) radial-gradient(#d4bf9f 1px,transparent 1.5px) 0 0/14px 14px;padding:50px 0}
+.cols{display:grid;grid-template-columns:1.25fr .95fr;gap:30px;align-items:start}
+.sheet{background:#fff;padding:34px;box-shadow:0 12px 30px #5a3e2333}
+.sheet h1,.sheet h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.side{display:grid;gap:22px}
+.side .sticky{position:static;width:auto;transform:rotate(1deg)}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top"><img src="img/logo.png" alt="Anything for a Friend"></a>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#ways">Ways to help</a><a href="#story">Our story</a><a href="#give">Give</a></nav>
+<a class="btn" href="#help">Help a friend</a>
+</div></header>
+
+<main data-view="home" id="top">
+<div class="board"><div class="wrap">
+<div class="card">
+<p class="small-cap">Help a Friend. Heal a Heart.</p>
+<h1>Your friend got hard news. Here’s something you can actually do.</h1>
+<p>We help the people who love someone facing a life-threatening illness come together, raise money for the bills, and say “we’re here” in a way they’ll never forget.</p>
+<div class="btns"><a class="btn" href="#help">Start a fundraiser for a friend</a><a class="btn line" href="#give">Give</a></div>
+</div>
+<div class="pins">
+<div class="polaroid p1"><img src="img/balloons.jpg" alt="Friends holding balloons in a circle before a balloon launch"><span>balloon launch</span></div>
+<div class="polaroid p2"><img src="img/race-crowd.jpg" alt="Runners in team shirts at the 5K"><span>Team shirts!</span></div>
+<div class="sticky s1">Dinner, auction, bake sale… the whole town came.</div>
+</div>
+</div></div>
+<div class="strip"><div class="wrap" id="strip"></div></div>
+
+<section id="how"><div class="wrap">
+<p class="small-cap">How it works</p>
+<h2>It starts with one person who says “I’ll do it”</h2>
+<div class="notes" id="notes"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="letter" id="now"></div></div></section>
+
+<section id="ways" style="padding-top:0"><div class="wrap">
+<p class="small-cap">Ways to help</p>
+<h2>What friends have done</h2>
+<div class="ways" id="waysList"></div>
+</div></section>
+
+<section class="story" id="story"><div class="wrap">
+<div class="ph"><img src="img/first-5k.jpg" alt="Runners under a Kambri Kicks Cancer banner at an early race"><span>one of the early races</span></div>
+<div class="txt"><p class="small-cap">Our story</p><h2>Three friends, one dinner, 2010</h2><p class="lead" id="storyText"></p>
+<p class="small-cap" style="margin-top:22px">Sponsor the year</p>
+<div class="tiers" id="tiers"></div></div>
+</div></section>
+</main>
+
+<main data-view="help" hidden>
+<div class="phead"><div class="wrap"><div class="cols">
+<div class="sheet" id="start"><h1>Help a friend</h1><p class="lead" style="margin:0 0 22px">Tell us who you want to help. Becky will reach out to plan the next step with you.</p><div data-start-slot></div></div>
+<div class="side">
+<div class="sheet" id="give-card"><h2>Give now</h2><div data-give-slot></div></div>
+<div class="sticky" style="background:var(--yellow)">Questions? Call Becky at 801-913-0690 or email becky@anythingforafriend.com</div>
+</div>
+</div></div></div>
+</main>
+
+<footer><div class="wrap">
+<div><img src="img/logo-white.png" alt="Anything for a Friend" style="height:56px;width:auto;margin-bottom:12px"><p>A 501(c)(3) nonprofit in Layton, Utah. EIN 27-3718732.</p></div>
+<div><h3>Hear when a friend needs help</h3><form class="signup"><input type="email" aria-label="Email" placeholder="Your email"><button>Join</button></form></div>
+<div><h3>Contact</h3><p>Becky Anderson · <a href="tel:8019130690">801-913-0690</a><br><a href="mailto:becky@anythingforafriend.com">becky@anythingforafriend.com</a></p><p id="social"></p></div>
+<p class="small">© <span data-year></span> Anything for a Friend · Mock-up by Impact Sidekick</p>
+</div></footer>
+
+<script src="shared.js"></script>
+<script>
+document.getElementById('strip').innerHTML=AF.proof.map(p=>`<div><b>${p.n}</b><span>${p.l}</span></div>`).join('');
+document.getElementById('notes').innerHTML=AF.steps.map((s,i)=>`<div class="note"><b>${i+1}.</b><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+const c=AF.current;
+document.getElementById('now').innerHTML=`<img src="img/${c.img}.jpg" alt="The Marriott family"><div><p class="small-cap">A friend we’re helping now</p><h2>${c.name}</h2><p class="lead">${c.blurb}</p><blockquote>“${c.quote}”<cite>${c.quoteBy}</cite></blockquote><a class="btn" href="#give">Give to Clay’s family</a></div>`;
+document.getElementById('waysList').innerHTML=AF.ways.map(w=>`<article><img src="img/${w.img}.${w.img==='giving-tree'?'png':'jpg'}" alt=""><h3>${w.t}</h3><p>${w.d}</p></article>`).join('');
+document.getElementById('storyText').textContent=AF.story;
+document.getElementById('tiers').innerHTML=AF.sponsors.map(s=>`<div><b>${s.t}</b>${s.r}</div>`).join('');
+document.getElementById('social').innerHTML=AF.social.map(s=>`<a href="${s.u}">${s.n}</a>`).join(' · ');
+AF.boot();
+</script>
+</body>
+</html>
