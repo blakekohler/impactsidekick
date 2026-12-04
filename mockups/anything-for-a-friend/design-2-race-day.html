@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anything for a Friend · Design 2: Race Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="form.css">
+<style>
+/* IDEA: the energy of the 5K start line. Team-shirt colors, race bibs, big type. */
+:root{--maroon:#580C28;--rose:#B0174F;--lime:#8BD234;--sky:#1E9BE0;--sun:#FFC83D;--pink:#F0559A;--ink:#141414;--paper:#FFFFFF;--soft:#F3F1EE;
+--f-accent:#B0174F;--f-line:#cfcfcf;--f-radius:6px;--f-btn:#141414}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;line-height:.98;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+.stripe{height:10px;background:linear-gradient(90deg,var(--pink) 0 20%,var(--sun) 20% 40%,var(--lime) 40% 60%,var(--sky) 60% 80%,var(--rose) 80%)}
+header{background:#fff;position:sticky;top:0;z-index:5;border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:20px;padding-block:10px}
+header nav{display:flex;gap:22px;margin-left:auto;font-weight:800;font-size:14px;text-transform:uppercase}
+header nav a{color:var(--ink);text-decoration:none}
+.logo img{height:50px;width:auto}
+.go{display:inline-block;background:var(--rose);color:#fff;text-decoration:none;font-weight:800;text-transform:uppercase;padding:13px 20px;border-radius:6px;letter-spacing:.02em;white-space:nowrap;box-shadow:4px 4px 0 var(--ink)}
+.go.alt{background:var(--sun);color:var(--ink)}
+.go:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+@media(max-width:860px){header nav{display:none}header .go{margin-left:auto}}
+.hero{position:relative;color:#fff;background:#111;min-height:min(80vh,720px);display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.hero .txt{position:relative;width:100%;padding:90px 0 76px}
+.hero h1{font-size:clamp(44px,7.4vw,104px);max-width:12ch;text-shadow:0 4px 30px #0008}
+.hero h1 span{color:var(--sun)}
+.hero p{font-size:clamp(18px,2vw,22px);max-width:42ch;margin:16px 0 24px;font-weight:600;text-shadow:0 2px 14px #000a}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+
+.bibs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-46px;position:relative;z-index:2}
+.bib{background:#fff;border:3px solid var(--ink);border-radius:10px;padding:16px 16px 14px;position:relative;text-align:center}
+.bib::before,.bib::after{content:"";position:absolute;top:8px;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+.bib::before{left:8px}.bib::after{right:8px}
+.bib b{display:block;font:400 clamp(34px,4.6vw,56px)/1 "Archivo Black",sans-serif}
+.bib:nth-child(1) b{color:var(--rose)}.bib:nth-child(2) b{color:var(--sky)}.bib:nth-child(3) b{color:#5C9A16}.bib:nth-child(4) b{color:#D38A00}
+.bib span{font-size:14px;font-weight:600}
+@media(max-width:800px){.bibs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+section{padding:80px 0}
+.kicker{display:inline-block;background:var(--ink);color:#fff;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.08em;padding:5px 10px;margin-bottom:14px}
+h2{font-size:clamp(34px,5.4vw,68px);margin-bottom:18px}
+.lead{font-size:19px;max-width:58ch}
+.legs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;border:3px solid var(--ink);border-radius:12px;overflow:hidden}
+.legs div{padding:28px;border-right:3px solid var(--ink)}
+.legs div:last-child{border-right:0}
+.legs i{display:block;font:normal 400 15px "Archivo Black",sans-serif;text-transform:uppercase;margin-bottom:10px}
+.legs div:nth-child(1){background:#FFE3EF}.legs div:nth-child(2){background:#E6F5FF}.legs div:nth-child(3){background:#EEF9E0}
+.legs h3{font-size:24px;margin-bottom:8px}
+@media(max-width:800px){.legs{grid-template-columns:1fr}.legs div{border-right:0;border-bottom:3px solid var(--ink)}.legs div:last-child{border-bottom:0}}
+.team{background:var(--ink);color:#fff}
+.team .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.team img{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover;border:4px solid var(--sun)}
+.team h2 span{color:var(--sun)}
+.team blockquote{margin:20px 0;padding-left:18px;border-left:6px solid var(--lime);font-size:21px;font-weight:600}
+.team cite{display:block;font-size:14px;opacity:.75;font-style:normal;margin-top:6px}
+@media(max-width:800px){.team .wrap{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.grid article{border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover}
+.grid img[src*=giving-tree]{object-fit:contain;padding:16px;background:#fff}
+.grid div{padding:16px 18px 20px}
+.grid h3{font-size:19px;margin-bottom:6px}
+.grid p{margin:0;font-size:15px}
+.grid article:nth-child(1){box-shadow:6px 6px 0 var(--pink)}.grid article:nth-child(2){box-shadow:6px 6px 0 var(--lime)}.grid article:nth-child(3){box-shadow:6px 6px 0 var(--sky)}.grid article:nth-child(4){box-shadow:6px 6px 0 var(--sun)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.race{background:var(--sun)}
+.race .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.race img{border:4px solid var(--ink);border-radius:12px;width:100%;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:800px){.race .wrap{grid-template-columns:1fr}}
+.spons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.spons div{border:3px solid var(--ink);border-radius:12px;padding:20px}
+.spons b{display:block;font:400 22px "Archivo Black",sans-serif;text-transform:uppercase}
+@media(max-width:700px){.spons{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#ddd;padding:50px 0 30px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+footer a{color:#fff}
+footer h3{color:#fff;font-size:18px;margin-bottom:10px}
+footer .signup{display:flex;gap:8px}
+footer input{flex:1;padding:12px;border:0;border-radius:6px;font:inherit}
+footer button{padding:12px 16px;border:0;border-radius:6px;background:var(--lime);font:inherit;font-weight:800}
+footer .small{grid-column:1/-1;border-top:1px solid #333;padding-top:16px;opacity:.7}
+@media(max-width:800px){footer .wrap{grid-template-columns:1fr}}
+/* help page */
+.phead{background:var(--rose);color:#fff;padding:56px 0 90px}
+.phead h1{font-size:clamp(40px,7vw,84px)}
+.phead p{font-size:19px;max-width:52ch;font-weight:600}
+.cols{display:grid;grid-template-columns:1.3fr .9fr;gap:26px;margin-top:-56px;padding-bottom:70px;align-items:start}
+.box{background:#fff;border:3px solid var(--ink);border-radius:12px;padding:30px;box-shadow:8px 8px 0 var(--ink)}
+.box h2{font-size:30px;margin-bottom:16px}
+.side{display:grid;gap:22px}
+.note{border:3px dashed var(--ink);border-radius:12px;padding:20px;background:var(--soft)}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header><div class="wrap">
+<a class="logo" href="#top"><img src="img/logo.png" alt="Anything for a Friend"></a>
+<nav aria-label="Main"><a href="#how">How it works</a><a href="#ways">Ways to help</a><a href="#race">The 5K</a><a href="#give">Give</a></nav>
+<a class="go" href="#help">Help a friend</a>
+</div></header>
+
+<main data-view="home" id="top">
+<div class="hero">
+<img src="img/race-crowd.jpg" alt="Hundreds of runners in bright team shirts at the Anything for a Friend 5K">
+<div class="txt"><div class="wrap">
+<h1>Your friend’s fight needs a <span>team.</span></h1>
+<p>Rally your people around one friend facing a life-threatening illness. We’ll help you raise real money and show up together.</p>
+<div class="btns"><a class="go" href="#help">Start a team for a friend</a><a class="go alt" href="#give">Give</a></div>
+</div></div>
+</div>
+<div class="wrap"><div class="bibs" id="bibs"></div></div>
+
+<section id="how"><div class="wrap">
+<span class="kicker">How it works</span>
+<h2>Three legs. One finish line.</h2>
+<div class="legs" id="legs"></div>
+</div></section>
+
+<section class="team"><div class="wrap" id="now"></div></section>
+
+<section id="ways"><div class="wrap">
+<span class="kicker">Ways to help</span>
+<h2>Pick your event</h2>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section class="race" id="race"><div class="wrap">
+<div><span class="kicker">Once a year</span><h2>The Anything for a Friend 5K</h2><p class="lead">A 5K run and one-mile walk with a balloon launch at the start. Teams of 25 or more get a shirt in their own color with their friend’s name on it. Eleven years and counting.</p><div class="btns"><a class="go" href="#help">Start a team</a></div></div>
+<img src="img/arch.jpg" alt="Runners gathered at a green and white balloon arch at the start line">
+</div></section>
+
+<section id="sponsor"><div class="wrap">
+<span class="kicker">Sponsors</span>
+<h2>Put your business on the start line</h2>
+<p class="lead">Sponsors fund the events that help every friend, all year.</p>
+<div class="spons" id="spons"></div>
+</div></section>
+</main>
+
+<main data-view="help" hidden>
+<div class="phead"><div class="wrap"><h1>Help a friend</h1><p>Every team starts with one person who says “I’ll do it.” Tell us about your friend and Becky will help you plan the rest.</p></div></div>
+<div class="wrap"><div class="cols">
+<div class="box" id="start"><h2>Start a fundraiser</h2><div data-start-slot></div></div>
+<div class="side">
+<div class="box" id="give-card"><h2>Give now</h2><div data-give-slot></div></div>
+<div class="note"><b>Questions?</b> Call Becky at 801-913-0690 or email <a href="mailto:becky@anythingforafriend.com">becky@anythingforafriend.com</a>.</div>
+</div>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+<div><img src="img/logo-white.png" alt="Anything for a Friend" style="height:54px;width:auto;margin-bottom:12px"><p>A 501(c)(3) nonprofit in Layton, Utah. EIN 27-3718732.</p></div>
+<div><h3>Get race-day news</h3><form class="signup"><input type="email" aria-label="Email" placeholder="Your email"><button>Join</button></form></div>
+<div><h3>Contact</h3><p>Becky Anderson · <a href="tel:8019130690">801-913-0690</a><br><a href="mailto:becky@anythingforafriend.com">becky@anythingforafriend.com</a></p><p id="social"></p></div>
+<p class="small">© <span data-year></span> Anything for a Friend · Mock-up by Impact Sidekick</p>
+</div></footer>
+
+<script src="shared.js"></script>
+<script>
+document.getElementById('bibs').innerHTML=AF.proof.map(p=>`<div class="bib"><b>${p.n}</b><span>${p.l}</span></div>`).join('');
+document.getElementById('legs').innerHTML=AF.steps.map((s,i)=>`<div><i>Leg ${i+1}</i><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+const c=AF.current;
+document.getElementById('now').innerHTML=`<img src="img/marriott-mountains.jpg" alt="The Marriott family in front of the mountains"><div><span class="kicker" style="background:var(--sun);color:var(--ink)">Team Clay</span><h2>Standing with <span>${c.name}</span></h2><p class="lead">${c.blurb}</p><blockquote>“${c.quote}”<cite>${c.quoteBy}</cite></blockquote><div class="btns"><a class="go" href="#give">Give to Clay’s family</a></div></div>`;
+document.getElementById('grid').innerHTML=AF.ways.map(w=>`<article><img src="img/${w.img}.${w.img==='giving-tree'?'png':'jpg'}" alt=""><div><h3>${w.t}</h3><p>${w.d}</p></div></article>`).join('');
+document.getElementById('spons').innerHTML=AF.sponsors.map(s=>`<div><b>${s.t}</b>${s.r}</div>`).join('');
+document.getElementById('social').innerHTML=AF.social.map(s=>`<a href="${s.u}">${s.n}</a>`).join(' · ');
+AF.boot();
+</script>
+</body>
+</html>
