@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Say Yes Foundation: site review and three homepage designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a studio's review memo: warm, specific, every number sourced.
+   IDEA: the story is ready; the front door doesn't show it's a foundation yet.
+   COLOUR and TYPE: Say Yes navy and gold on cream, petal colors as small accents; Instrument Serif titles, Atkinson body. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FCFAF5,#0E1626);--ink:light-dark(#1C2333,#E9ECF3);--muted:light-dark(#5D6577,#AAB3C5);
+--line:light-dark(#E7E1D4,#26334C);--wash:light-dark(#F3EEE2,#16223A);--navy:light-dark(#14284A,#E8C27A);--gold:light-dark(#A9781F,#E8C27A)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--navy);text-underline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,16px)}
+.rainbow{height:5px;background:linear-gradient(90deg,#6DBB2E 0 20%,#2F6FD6 20% 40%,#E5432E 40% 60%,#F08A1C 60% 80%,#F5BF16 80%)}
+header.top .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px;font-size:15px;color:var(--muted)}
+header.top b{color:var(--ink)}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,58px);margin-top:40px;max-width:22ch;color:var(--navy)}
+h1 em{color:var(--gold)}
+h2{font-size:clamp(30px,3.6vw,40px);margin:64px 0 14px;color:var(--navy)}
+h3{font-size:24px;margin:28px 0 6px}
+.lede{font-size:clamp(18px,2vw,20.5px);max-width:64ch;margin:18px 0 0}
+.note{color:var(--muted);font-size:15px}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:34px 0 0}
+.marks div{border-radius:14px;padding:18px;background:var(--wash);border-top:5px solid var(--c)}
+.marks b{display:block;font:400 clamp(34px,4vw,46px)/1 "Instrument Serif",serif;color:var(--navy)}
+.marks span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+nav.toc{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;margin-top:30px}
+nav.toc .wrap{display:flex;gap:22px;overflow-x:auto;padding-block:12px;font-size:15px;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink)}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.dir{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.dir:hover{border-color:var(--gold)}
+.dir i{display:block;aspect-ratio:4/3;background:#ccd top center/cover}
+.dir div{padding:16px 18px 18px}
+.dir b{display:block;font:400 25px "Instrument Serif",serif;color:var(--navy)}
+.dir span{font-size:15px;color:var(--muted)}
+@media(max-width:820px){.dirs{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--muted);font-weight:700}
+td.n{font:400 24px "Instrument Serif",serif;color:var(--gold);width:2.2em}
+td.e{white-space:nowrap}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:13px;font-weight:700;background:var(--wash)}
+.scroll{overflow-x:auto}
+.outline{counter-reset:s;list-style:none;padding:0;margin:18px 0 0}
+.outline li{counter-increment:s;position:relative;padding:16px 0 16px 64px;border-bottom:1px solid var(--line)}
+.outline li::before{content:counter(s);position:absolute;left:0;top:14px;width:44px;height:44px;border-radius:50%;background:#14284A;color:#E8C27A;display:grid;place-items:center;font:400 22px "Instrument Serif",serif}
+.outline b{display:block;font-size:18px}
+.outline p{margin:4px 0 0}
+.good{background:var(--wash);padding:18px 22px;border-radius:12px;margin-top:18px}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.ideas div{border:1px solid var(--line);border-radius:14px;padding:20px}
+.ideas b{display:block;font:400 22px/1.15 "Instrument Serif",serif;color:var(--navy);margin-bottom:6px}
+.ideas p{margin:0;font-size:15.5px;color:var(--muted)}
+@media(max-width:820px){.ideas{grid-template-columns:1fr}}
+ul.src{columns:2 280px;padding-left:18px;font-size:15px}
+footer{margin-top:72px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media(max-width:760px){.marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--muted);font-size:13px}.stack td:empty{display:none}.outline li{padding-left:56px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="rainbow"></div>
+<header class="top"><div class="wrap"><span><b>Impact Sidekick</b> · prepared for Mike Gifford, The Say Yes Foundation</span><span>Checked read-only on December 14, 2026</span></div></header>
+
+<main>
+<div class="wrap">
+<h1>Your story is strong. A few changes would make the Foundation <em>easier to find and easier to support.</em></h1>
+<p class="lede">sayyesfoundation.org is fast, clean and honestly written. “What if the problem was never you?” is a better opening line than most nonprofits ever find. The opportunities aren’t in the writing. They’re in what happens around it: when we searched for the Foundation by name, a different Say Yes nonprofit came up first, Google lists you as a life coach, and we couldn’t find a way to give.</p>
+<p class="lede">Below: three homepage concepts, two visitor journeys side by side, the gaps we found, and a five-bot team we’d set up so the Foundation runs with less of your time.</p>
+
+<div class="marks">
+<div style="--c:#2F6FD6"><b>1st</b><span>result on Google for “say yes foundation utah” is a different Say Yes nonprofit</span></div>
+<div style="--c:#E5432E"><b>No</b><span>giving link on the five pages we reviewed; /donate shows a 404 page</span></div>
+<div style="--c:#F08A1C"><b>“Life coach”</b><span>the category on your Google Maps listing, with no reviews</span></div>
+<div style="--c:#6DBB2E"><b>95</b><span>Google’s mobile speed score, out of 100. Speed is not the problem.</span></div>
+</div>
+</div>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+<a href="#designs">Three designs</a><a href="#journeys">Two journeys</a><a href="#bots">Five-bot team</a><a href="#gaps">Top gaps</a><a href="#outline">Homepage outline</a><a href="#details">Audit details</a><a href="#sources">Sources</a>
+</div></nav>
+
+<div class="wrap">
+<h2 id="designs">Three homepage designs</h2>
+<p>Three different takes on the same homepage, each built from your words, your photos and your logo. Each one also has a Give page (the Give link in its menu) and a working free-guide sign-up, and each works on a phone.</p>
+<div class="dirs">
+<a class="dir" href="design-3-since-1987.html"><i style="background-image:url(img/mike-stage.jpg)"></i><div><b>1. Since 1987</b><span>Foundation-first. Your logo’s five petal colors, Mike and Christine’s story as a timeline, and three clear ways in.</span></div></a>
+<a class="dir" href="design-1-the-portal.html"><i style="background-image:url(img/mike-portrait.jpg)"></i><div><b>2. The Portal</b><span>Program-first, in deep navy and gold. The four JOY steps drawn as doorways, with the free guide one click away.</span></div></a>
+<a class="dir" href="design-2-reps.html"><i style="background-image:url(img/insight-trap.jpg)"></i><div><b>3. Reps, Not Revelations</b><span>A practice journal: lined paper, handwritten notes and the ten-minute practice front and center.</span></div></a>
+</div>
+<p class="note">Concepts only: the forms don’t send or charge anything, and the Give page shows how giving could work, not a live checkout. Headlines, facts and body copy come from your own pages, lightly shortened; tell us anything that’s changed. We’d plan to build inside your current CoachMatic site rather than move you somewhere new.</p>
+
+<h2 id="journeys">Two visitor journeys, today and proposed</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Visitor</th><th>Today</th><th>With the new homepage</th></tr></thead>
+<tbody>
+<tr><td><b>Someone who heard Mike speak and searches “say yes foundation utah”</b></td><td>The first result is a different organization. Your site shows up through its Contact page; the Maps listing says “Life coach.” If they find the homepage, the main button says “Work with me.”</td><td>Your full name and city in the page titles, a nonprofit Google listing with the same phone as the site, and a homepage that says “A Utah nonprofit since 1987” before anything else. One click to the free guide.</td></tr>
+<tr><td><b>A friend or family member who wants to support the work</b></td><td>No Give link on the pages we reviewed. Typing /donate shows a 404 page. They can email gif@sayyesfoundation.org and ask.</td><td>“Give” in the menu on every page, monthly or one-time, an “in honor of” option, the EIN on the page, and an automatic thank-you.</td></tr>
+</tbody></table></div>
+
+<h2 id="bots">A five-bot team for the Foundation</h2>
+<p>A website brings people in. What happens next usually lands on Mike and Christine: emails, sign-ups, community, thank-you notes. We’d set up five small AI helpers, each with one job, and anything sent in Mike’s name waits for your approval.</p>
+<div class="ideas bots">
+<div><b>1. Front Desk</b><p>Answers “is this for me?” questions on the site and by email, using only your books, The Insight Trap and the training. Anyone who sounds like they’re in crisis is handed to a person right away.</p></div>
+<div><b>2. Welcome Guide</b><p>Everyone who downloads The Insight Trap gets a short series in Mike’s voice, one rep at a time, leading to the training and the community.</p></div>
+<div><b>3. Community Host</b><p>Posts the week’s practice prompt and cohort reminders, and gives Mike a short list of questions and of people who’ve gone quiet.</p></div>
+<div><b>4. Donor Thank-You</b><p>Sends a thank-you and receipt for every gift, keeps a simple donor list, and drafts year-end giving statements.</p></div>
+<div><b>5. Findability Scout</b><p>Checks monthly how the Foundation shows up on Google and in AI answers, keeps the listing and page titles current, and flags grants and Google Ad Grants worth applying for.</p></div>
+<div><b>Free AI automation review</b><p>Before building anything, we’d spend 30 minutes mapping where your week goes and mark what a bot could take. You leave with a written plan whether or not we work together.</p></div>
+</div>
+<p class="note">Two ways to run it: in your own Claude account, where you own everything, or we run it for you. We’d walk through both on a call.</p>
+
+<h2 id="gaps">Top 7 gaps, ranked by impact</h2>
+<p class="note">Effort: small is under a day, medium is a few days.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>#</th><th>Gap</th><th>What we found</th><th>Fix</th><th>Effort</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td><b>No clear way to give</b></td><td>We couldn’t find a Give or Donate link on the five pages we reviewed. sayyesfoundation.org/donate redirects to a “404 Error, Whoops!” page. The site says you’re a 501(c)(3) in the footer, but a visitor who wants to support the work has nowhere obvious to go. If donations aren’t a goal right now, skip this one.</td><td>A Give page with monthly and one-time options, your EIN and an “in honor of” option, linked from the header on every page.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">2</td><td><b>Hard to find by name</b></td><td>On Google, “say yes foundation utah” shows a different organization first (sayyesfoundationinc.com), plus sayyesto.org and a Say Yes Foundation in Fresno. Your site appears only through its Contact page. Your Google Maps listing is in the “Life coach” category, has no reviews, and shows (801) 566-3962, a number that isn’t on your website.</td><td>Change the Google listing to a nonprofit category and match the phone on both. Use the full name, “Say Yes to Abundant Living Foundation, West Jordan, Utah,” in page titles. Ask a few people from the community for reviews.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">3</td><td><b>The homepage leads with the program, not the Foundation</b></td><td>The main button is “WORK WITH ME,” the homepage builds toward a money-back guarantee, and the About page’s foundation story (founded in 1987, education and support for adults healing from toxic shame) isn’t on the homepage. That works well for the program, but donors, referral partners and grant reviewers may not be sure what kind of organization you are.</td><td>Lead with the Foundation and the practice, keep the free guide as the first step, and give the program its own page where the guarantee lives.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">4</td><td><b>Pages tell different versions</b></td><td>The homepage says the JOY Portal has four steps (Love, Forgiveness, Gratitude, Authenticity); About says the JOY framework is Love, Forgiveness and Gratitude. About names the free introduction “The Great Unlearning”; the homepage offers “The Insight Trap” and a “13 minute” training. The Work With Me page calls the same training “this free hour” and also says “Takes 15 minutes.”</td><td>One name and one length for each free offer, and the same four JOY steps on every page.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">5</td><td><b>Christine and the books are missing from the homepage</b></td><td>Christine co-founded the Foundation, co-wrote all three books and has been married to Mike for more than fifty years, but she isn’t mentioned on the homepage at all, only on About, Work With Me and the free-guide page. When Love Hurts, When Love Heals and All There Is Is Love are named once on About, with no links.</td><td>A “Mike and Christine” section with the 1987 and 1988 moments and the three books, linked to where people can get them.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">6</td><td><b>Sharing and AI tools see very little</b></td><td>No preview image is set, so a link to your homepage shows up blank when it’s shared in a text or on Facebook. There’s no sitemap (/sitemap.xml returns “Sitemap not found”), robots.txt and llms.txt are empty, and there is no structured data telling Google you’re a nonprofit. The homepage has 19 separate main headings (H1s); one is standard. Google’s new “Agentic Browsing” check flags the llms.txt file.</td><td>A share image of Mike and the logo, a sitemap, nonprofit structured data, one main heading, and a short llms.txt so AI assistants can describe the Foundation accurately.</td><td class="e"><span class="pill">Small</span></td></tr>
+<tr><td class="n">7</td><td><b>Small polish</b></td><td>The footer says “Emial us at.” “Join our community” goes to a Facebook personal profile instead of a group or page. The footer reads “Connect with me on social media as that is where I share new photos daily,” in first person on the Foundation’s site.</td><td>Fix the typo, point the community button at the real community, and write the footer in the Foundation’s voice.</td><td class="e"><span class="pill">Small</span></td></tr>
+</tbody></table>
+</div>
+
+<div class="good"><b>What’s already working:</b> the writing. The eight shame patterns, “reps, not revelations,” and the three-phase journey are specific and human, and they sound like a person who has lived it. The site is fast (95 on mobile) and scores 100 for accessibility. The Insight Trap cover and the photos are professional. The designs keep all of that and rearrange it around the Foundation.</div>
+
+<h2 id="outline">The homepage we’d build</h2>
+<p>Four kinds of people land on the site: someone carrying shame, someone who loves that person, someone who wants to support the work, and a partner deciding whether to send people your way. The homepage should give each of them a clear next step without turning the Foundation into a sales page.</p>
+<ol class="outline">
+<li><b>Header</b><p>Logo and “changing lives one heart at a time,” then The practice · Our story · Community · Give. One button: Start free.</p></li>
+<li><b>Hero</b><p>“What if the problem was never you?” with one line on who it’s for, and two buttons: Get the free guide, and See how the practice works.</p></li>
+<li><b>Proof strip</b><p>Founded 1987 · 40+ years in recovery rooms · 3 books · 10 minutes a day.</p></li>
+<li><b>Does this sound like you?</b><p>Four of the eight patterns, then the belief shift: you were taught to believe you were the problem.</p></li>
+<li><b>The JOY Portal</b><p>The four steps in order, and “a rep, then another one tomorrow.”</p></li>
+<li><b>The three-phase journey</b><p>Name it clearly, practice the Portal, become yourself fully, each with how you’ll know it’s working.</p></li>
+<li><b>Start free</b><p>The Insight Trap sign-up right on the page, with the 13-minute training as the second option.</p></li>
+<li><b>Mike and Christine</b><p>The double life, 1987, 1988, fifty-plus years married, and the three books.</p></li>
+<li><b>Community</b><p>Cohort rooms and chat; “shame grows in isolation, it loosens in company.”</p></li>
+<li><b>Give</b><p>“When one person stops relating to themselves with contempt, it reaches their marriage, their friendships, their kids,” with monthly giving.</p></li>
+<li><b>Footer</b><p>Full legal name, EIN, address, email, phone, and social links in the Foundation’s voice.</p></li>
+</ol>
+
+<h2 id="details">Audit details</h2>
+<h3 style="margin-top:0">Page speed (Google PageSpeed Insights, homepage, mobile)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Category</th><th>Score</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Performance</td><td>95</td><td>Main content shows at 3.8 s on a throttled phone connection; layout shift 0.146</td></tr>
+<tr><td>Accessibility</td><td>100</td><td></td></tr>
+<tr><td>Best practices</td><td>100</td><td></td></tr>
+<tr><td>Agentic browsing (new)</td><td>Flagged</td><td>“llms.txt does not follow recommendations”</td></tr>
+</tbody></table></div>
+<p class="note">Run Dec 14, 2026 at 8:15 AM MT. Lab scores move a few points between runs; Google had too little real-visitor data to report field results.</p>
+<h3>Site check</h3>
+<p>The site runs on CoachMatic (HighLevel). Pages we read: home, About, Contact, Work With Me, and The Insight Trap sign-up. /donate redirects to a 404 page; /sitemap.xml returns “Sitemap not found.” robots.txt and llms.txt load but are empty. The homepage has no share (Open Graph) image and no structured data.</p>
+<h3>Google search (signed-in browser, may be slightly personalized)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Search</th><th>The Say Yes Foundation</th><th>Others on page one</th></tr></thead><tbody>
+<tr><td>say yes foundation utah</td><td>Your Contact page and Mike’s LinkedIn; Maps listing as “Life coach”</td><td>Say Y.E.S. Foundation, Inc. (first result), sayyesto.org, Say Yes Foundation (Fresno, CA), PWI Foundation’s nonprofit hub</td></tr>
+<tr><td>how to heal from toxic shame utah</td><td>Not on page one</td><td>A paid ad from relationallifefoundation.org, Utah Family Therapy, Peaceful River Counseling, Alpine Recovery Lodge, NAMI</td></tr>
+</tbody></table></div>
+<h3>Public profiles</h3>
+<p>ProPublica Nonprofit Explorer lists EIN 74-2539674 as “Say Yes To Abundant Living Foundati On,” West Jordan, Utah, under adult and continuing education, with no revenue figures. Mike’s LinkedIn shows 1.7K+ followers.</p>
+
+<h2 id="sources">Sources and method</h2>
+<p class="note">All checks were read-only on December 14, 2026. Nothing was submitted or signed up for.</p>
+<ul class="src">
+<li><a href="https://sayyesfoundation.org/">sayyesfoundation.org homepage</a></li>
+<li><a href="https://sayyesfoundation.org/about">About page</a></li>
+<li><a href="https://sayyesfoundation.org/workwithme">Work With Me page</a></li>
+<li><a href="https://sayyesfoundation.org/the-insight-trap">The Insight Trap sign-up</a></li>
+<li><a href="https://sayyesfoundation.org/contactus">Contact page</a></li>
+<li><a href="https://sayyesfoundation.org/donate">/donate (404 page)</a></li>
+<li><a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fsayyesfoundation.org%2F&form_factor=mobile">PageSpeed Insights: homepage</a></li>
+<li><a href="https://www.google.com/search?q=say+yes+foundation+utah">Google: say yes foundation utah</a></li>
+<li><a href="https://www.google.com/search?q=how+to+heal+from+toxic+shame+utah">Google: how to heal from toxic shame utah</a></li>
+<li><a href="https://projects.propublica.org/nonprofits/search?q=742539674">ProPublica Nonprofit Explorer</a></li>
+<li><a href="https://www.google.com/grants/">Google Ad Grants</a></li>
+</ul>
+</div>
+</main>
+<footer><div class="wrap">Prepared by Impact Sidekick · impactsidekick.com · marc@impactsidekick.com</div></footer>
+</body>
+</html>
