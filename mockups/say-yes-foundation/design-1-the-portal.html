@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Say Yes Foundation · Concept 2: The Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="form.css">
+<script src="shared.js"></script>
+<style>
+/* IDEA: the JOY Portal as a doorway you walk through. Deep navy, warm gold, cream. Arches everywhere. */
+:root{--navy:#14284A;--navy2:#0D1C36;--gold:#C9963A;--gold2:#E8C27A;--cream:#FAF6EE;--ink:#1C2333;--muted:#5D6577;
+--f-accent:#14284A;--f-btn:#C9963A;--f-on:#fff;--f-line:#D9D2C3;--f-ink:#1C2333;--f-radius:10px;--f-btn-radius:999px;--f-focus:#C9963A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"calt" 0}
+.af-btn{color:#0D1C36!important}
+img{display:block;max-width:100%}
+a{color:var(--navy)}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,18px)}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+em{font-style:italic;color:var(--gold)}
+header{position:sticky;top:0;z-index:5;background:var(--navy2);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;letter-spacing:.08em;font-size:14px;text-transform:uppercase}
+.logo img{height:38px;width:auto}
+header nav{margin-left:auto;display:flex;gap:24px;font-size:15px}
+header nav a{color:#DDE3EE;text-decoration:none}
+.btn{display:inline-block;background:var(--gold);color:var(--navy2);font-weight:800;text-decoration:none;padding:12px 22px;border-radius:999px;white-space:nowrap}
+.btn.line{background:transparent;color:inherit;border:1.5px solid currentColor}
+@media(max-width:860px){header nav{display:none}header .btn{margin-left:auto}}
+.hero{background:radial-gradient(120% 90% at 80% 10%,#22406F 0,var(--navy) 45%,var(--navy2) 100%);color:#fff;padding:70px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);font-weight:800;margin:0 0 18px}
+.hero h1{font-size:clamp(48px,7.4vw,98px)}
+.hero p.sub{font-size:clamp(18px,1.9vw,21px);color:#C9D2E2;max-width:38ch;margin:24px 0 30px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:70px}
+.door{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:3/4}
+.door::before{content:"";position:absolute;inset:-22px -22px 0;border:1.5px solid #E8C27A66;border-bottom:0;border-radius:999px 999px 0 0}
+.door::after{content:"";position:absolute;inset:-46px -46px 0;border:1px solid #E8C27A2e;border-bottom:0;border-radius:999px 999px 0 0}
+.door img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 0 0}
+.door .note{position:absolute;left:-30px;bottom:44px;background:var(--cream);color:var(--navy);padding:14px 18px;border-radius:14px;font:italic 22px/1.15 "Instrument Serif",serif;max-width:220px;box-shadow:0 18px 40px #0006}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .btns{padding-bottom:10px}.door{width:min(80%,360px);margin-top:40px}.door .note{left:-12px}}
+.proof{background:var(--navy2);color:#fff;border-top:1px solid #ffffff1a}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.proof div{padding:28px 18px;border-left:1px solid #ffffff1a}
+.proof div:first-child{border-left:0}
+.proof b{display:block;font:400 clamp(40px,4.6vw,58px)/1 "Instrument Serif",serif;color:var(--gold2)}
+.proof span{font-size:14.5px;color:#B9C3D6}
+@media(max-width:760px){.proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(3){border-left:0}}
+section{padding:96px 0}
+h2{font-size:clamp(38px,5vw,64px);color:var(--navy)}
+.lead{font-size:19px;color:var(--muted);max-width:58ch;margin:18px 0 0}
+.mirror{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:44px;background:#E4DCCB;border-radius:18px;overflow:hidden}
+.mirror article{background:#fff;padding:30px 32px}
+.mirror h3{font-size:30px;color:var(--navy)}
+.mirror p{margin:8px 0 0;color:var(--muted)}
+.turn{margin-top:40px;font:italic clamp(26px,3vw,36px)/1.2 "Instrument Serif",serif;color:var(--navy);max-width:30ch}
+@media(max-width:700px){.mirror{grid-template-columns:1fr}}
+.portal{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.portal h2{color:#fff}
+.portal .lead{color:#C9D2E2}
+.arches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:50px;align-items:end}
+.arch{border:1.5px solid var(--gold2);border-bottom:0;border-radius:999px 999px 0 0;padding:70px 22px 26px;text-align:center;position:relative;background:linear-gradient(#ffffff08,#ffffff00)}
+.arch:nth-child(1){min-height:300px}.arch:nth-child(2){min-height:340px}.arch:nth-child(3){min-height:380px}.arch:nth-child(4){min-height:420px;background:linear-gradient(#E8C27A22,#E8C27A05)}
+.arch i{position:absolute;top:22px;left:50%;translate:-50% 0;font:italic 20px "Instrument Serif",serif;color:var(--gold2)}
+.arch h3{font-size:34px;color:#fff}
+.arch p{font-size:15px;color:#C9D2E2;margin:10px 0 0}
+.portal .foot{margin-top:34px;color:var(--gold2);font:italic 24px/1.3 "Instrument Serif",serif;max-width:46ch}
+@media(max-width:860px){.arches{grid-template-columns:repeat(2,minmax(0,1fr))}.arch{min-height:0!important;padding-top:60px}}
+.journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:46px}
+.journey article{border-top:2px solid var(--navy);padding-top:22px}
+.journey b{font:400 52px/1 "Instrument Serif",serif;color:var(--gold)}
+.journey h3{font-size:30px;color:var(--navy);margin:8px 0}
+.journey p{color:var(--muted);margin:0}
+.journey .win{margin-top:16px;padding:14px 16px;background:#fff;border-radius:12px;font-size:15px;color:var(--ink)}
+.journey .win::before{content:"You’ll know it’s working: ";font-weight:800;color:var(--navy)}
+@media(max-width:860px){.journey{grid-template-columns:1fr}}
+.start{background:#EFE7D6}
+.start .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.start .cover{transform:rotate(-3deg);border-radius:6px;box-shadow:0 30px 60px #14284A40;max-width:340px;justify-self:center}
+.card{background:#fff;border-radius:20px;padding:30px}
+.or{margin:18px 0 0;font-size:15px;color:var(--muted)}
+@media(max-width:860px){.start .wrap{grid-template-columns:1fr}.start .cover{max-width:240px}}
+.founders .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.founders img{border-radius:999px 999px 18px 18px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.founders p{color:var(--muted)}
+.books{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.books span{border:1.5px solid var(--navy);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--navy)}
+@media(max-width:860px){.founders .wrap{grid-template-columns:1fr}}
+.together{background:var(--navy2);color:#fff;padding:0}
+.together .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;padding:0;max-width:none}
+.together img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.together div{padding:70px max(5vw,24px)}
+.together h2{color:#fff}
+.together p{color:#C9D2E2;font-size:18px;max-width:44ch}
+@media(max-width:860px){.together .wrap{grid-template-columns:1fr}}
+.giveband{text-align:center}
+.giveband h2{max-width:20ch;margin:0 auto}
+.giveband .lead{margin:18px auto 30px}
+.btn.navy{background:var(--navy);color:#fff}
+footer{background:var(--navy2);color:#AEB9CC;padding:54px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between}
+footer a{color:#fff}
+.give-page{padding:70px 0 90px}
+.give-page .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.give-page h1{font-size:clamp(44px,6vw,76px);color:var(--navy)}
+@media(max-width:860px){.give-page .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top"><img src="img/mark.png" alt="">Say Yes Foundation</a>
+<nav><a href="#practice">The practice</a><a href="#story">Our story</a><a href="#community">Community</a><a href="#give">Give</a></nav>
+<a class="btn" href="#start">Start free</a>
+</div></header>
+
+<main data-view="home">
+<section class="hero" style="padding-bottom:0"><div class="wrap">
+<div>
+<p class="kicker">Helping heart-sensitive adults unlearn the shame they were taught</p>
+<h1>What if the problem was <em>never you?</em></h1>
+<p class="sub" data-t="heroSub"></p>
+<div class="btns"><a class="btn" href="#start">Get the free guide</a><a class="btn line" href="#practice">See how the practice works</a></div>
+</div>
+<div class="door"><img src="img/mike-portrait.jpg" alt="Mike Gifford, founder"><p class="note">“Reps, not revelations.”</p></div>
+</div></section>
+<div class="proof"><div class="wrap" data-proof></div></div>
+
+<section><div class="wrap">
+<h2>Does this sound like you?</h2>
+<p class="lead">You’ve read the books. You’ve done the work. You can explain your patterns better than most people ever could.</p>
+<div class="mirror" data-patterns></div>
+<p class="turn">You were never the problem. You were taught to believe you were. And anything that was taught can be unlearned.</p>
+</div></section>
+
+<section class="portal" id="practice"><div class="wrap">
+<h2>The JOY Portal</h2>
+<p class="lead">Shame isn’t an idea you can argue with. It’s a practiced way of relating to yourself. You won’t out-think it. You can only out-practice it.</p>
+<div class="arches" data-joy></div>
+<p class="foot" data-t="joyNote"></p>
+</div></section>
+
+<section><div class="wrap">
+<h2>The three-phase journey</h2>
+<div class="journey" data-phases></div>
+</div></section>
+
+<section class="start" id="start"><div class="wrap">
+<img class="cover" src="img/insight-trap.jpg" alt="The Insight Trap guide cover">
+<div class="card">
+<h2 style="font-size:clamp(34px,4vw,48px)">Start with one rep. Free.</h2>
+<p class="lead" style="margin-bottom:22px">The Insight Trap is a short guide that names why understanding hasn’t been enough, and ends with a three-minute practice you do right on the page.</p>
+<div data-slot="guide"></div>
+<p class="or">Prefer to watch? <a href="#start">The free training</a> is a real 13-minute experience, with a live exercise. No camera required.</p>
+</div>
+</div></section>
+
+<section class="founders" id="story"><div class="wrap">
+<img src="img/mike-table.jpg" alt="Mike Gifford talking with someone over coffee">
+<div>
+<p class="kicker" style="color:var(--gold)">Mike and Christine Gifford</p>
+<h2>Before Mike asked anyone to trust him, he put his whole story in the room.</h2>
+<p data-t="founders"></p>
+<div class="books" data-books></div>
+</div>
+</div></section>
+
+<section class="together" id="community"><div class="wrap">
+<img src="img/community.jpg" alt="Members of the Say Yes community">
+<div>
+<h2>You don’t have to do this alone.</h2>
+<p data-t="community"></p>
+<a class="btn" href="#start">Join the community</a>
+</div>
+</div></section>
+
+<section class="giveband"><div class="wrap">
+<h2>When one person heals, it reaches their whole family.</h2>
+<p class="lead" data-t="ripple"></p>
+<a class="btn navy" href="#give">Give to the Foundation</a>
+</div></section>
+</main>
+
+<main data-view="give" hidden>
+<section class="give-page"><div class="wrap">
+<div>
+<p class="kicker" style="color:var(--gold)">Give</p>
+<h1>Help someone take their first rep.</h1>
+<p class="lead" data-t="mission"></p>
+<p class="lead" data-t="ripple"></p>
+<p><a href="#top">Back to the homepage</a></p>
+</div>
+<div class="card" style="box-shadow:0 20px 50px #14284A1f"><div data-slot="give"></div></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div><b style="color:#fff">The Say Yes to Abundant Living Foundation</b><br>Changing lives, one heart at a time.<br>A 501(c)(3) nonprofit · EIN 74-2539674</div>
+<div>2828 Dimond Dr, West Jordan, UT 84084<br><a href="mailto:gif@sayyesfoundation.org">gif@sayyesfoundation.org</a></div>
+<div>Facebook · Instagram · YouTube · LinkedIn</div>
+</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=SY[e.dataset.t]);
+document.querySelector('[data-proof]').innerHTML=SY.proof.map(p=>`<div><b>${p.n}</b><span>${p.l}</span></div>`).join('');
+document.querySelector('[data-patterns]').innerHTML=SY.patterns.map(p=>`<article><h3>${p.t}</h3><p>${p.d}</p></article>`).join('');
+document.querySelector('[data-joy]').innerHTML=SY.joy.map((j,i)=>`<div class="arch"><i>Step ${i+1}</i><h3>${j.t}</h3><p>${j.d}</p></div>`).join('');
+document.querySelector('[data-phases]').innerHTML=SY.phases.map(p=>`<article><b>${p.n}</b><h3>${p.t}</h3><p>${p.d}</p><div class="win">${p.win}</div></article>`).join('');
+document.querySelector('[data-books]').innerHTML=SY.books.map(b=>`<span>${b}</span>`).join('');
+});
+</script>
+</body>
+</html>
