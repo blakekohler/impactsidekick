@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTAHGIVES · Concept 2: the AI campaign kit</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: every registered nonprofit, however small, shows up to April 29 with a finished campaign. Red-rock colors from the UTAHGIVES art. */
+:root{--rock:#B5541E;--ember:#7A2E12;--sun:#E89A52;--sand:#FBF4EC;--teal:#0B4F66;--ink:#2A1C14;--muted:#6E5D52;--line:#EADCCD}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rock)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,18px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+.concept{background:#FFF7D6;color:#5A4A00;font-size:14px;text-align:center;padding:7px 12px}
+.concept a{color:inherit}
+.hero{background:linear-gradient(150deg,var(--ember),var(--rock) 55%,var(--sun));color:#fff;padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.brand{font:700 15px "Public Sans";letter-spacing:.22em}
+.hero h1{font-size:clamp(36px,5vw,60px);margin-top:14px}
+.hero p{font-size:clamp(18px,2vw,21px);color:#FFE6D6;max-width:46ch;margin:16px 0 0}
+.hero ol{margin:0;padding:22px 22px 22px 44px;background:#ffffff1f;border-radius:16px}
+.hero li{margin:6px 0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.tool{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin:-34px auto 0;position:relative}
+.card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 14px 40px #7a2e121a}
+.card h2{font-size:26px}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input,select,textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid #F6C9A6;border-color:var(--rock)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-block;margin-top:18px;border:0;border-radius:999px;padding:13px 22px;background:var(--rock);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--ember)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tabs button{border:1px solid var(--line);background:var(--sand);border-radius:999px;padding:7px 14px;font:inherit;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.out{margin-top:16px;border:1px dashed var(--line);border-radius:14px;padding:18px;min-height:260px;white-space:pre-wrap;font-size:15.5px}
+.out h3{font-size:19px;margin:0 0 6px;white-space:normal}
+.out .sub{color:var(--muted);font-size:14px}
+.empty{color:var(--muted)}
+.fine{color:var(--muted);font-size:14px;margin-top:10px}
+@media(max-width:900px){.tool{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+section{padding:60px 0 0}
+section h2{font-size:clamp(28px,3.4vw,40px);color:var(--ember)}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.plan div{background:#fff;border-radius:16px;padding:18px;border-top:5px solid var(--c)}
+.plan b{display:block;font:700 20px Fraunces,serif}
+.plan span{color:var(--muted);font-size:15px}
+@media(max-width:860px){.plan{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.plan{grid-template-columns:1fr}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.three div{background:#fff;border-radius:16px;padding:20px}
+.three b{display:block;font:700 20px Fraunces,serif;color:var(--teal)}
+.three p{margin:6px 0 0;color:var(--muted);font-size:15.5px}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+footer{margin-top:64px;background:var(--ember);color:#FFE6D6;padding:36px 0;font-size:15px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<div class="concept">Concept by Impact Sidekick for UNA · nothing here is saved or sent · <a href="./">back to the review</a></div>
+
+<div class="hero"><div class="wrap">
+<div>
+<div class="brand">UTAHGIVES · APRIL 29, 2027</div>
+<h1>Your whole UTAHGIVES campaign, ready in ten minutes.</h1>
+<p>Most participating nonprofits don’t have a marketing person. The campaign kit gives every registered nonprofit a page story, emails, social posts and a day-of plan, written in its own voice, free with registration.</p>
+</div>
+<ol>
+<li>Tell us about your nonprofit</li>
+<li>Get your page story, emails and posts</li>
+<li>Edit anything, then copy it out</li>
+<li>Follow the plan to April 29</li>
+</ol>
+</div></div>
+
+<div class="wrap">
+<div class="tool">
+<form class="card" onsubmit="event.preventDefault();build()">
+<h2>Tell us about your nonprofit</h2>
+<label for="org">Nonprofit name</label>
+<input id="org" value="Example Animal Rescue">
+<div class="row">
+<div><label for="county">County</label><select id="county"><option>Salt Lake</option><option>Utah</option><option>Davis</option><option>Weber</option><option selected>Summit</option><option>Washington</option><option>Cache</option><option>San Juan</option></select></div>
+<div><label for="goal">Goal for April 29</label><input id="goal" value="$20,000" inputmode="numeric"></div>
+</div>
+<label for="who">Who you help, in one sentence</label>
+<textarea id="who">We rescue, foster and rehome dogs and cats in rural Summit County and pay for the vet care they need first.</textarea>
+<label for="unit">What a gift does (optional)</label>
+<input id="unit" value="$40 covers one animal’s first vet visit">
+<button class="btn" type="submit">Build my campaign</button>
+<p class="fine">Sample nonprofit, made up for this demo. The live kit writes with AI from your own website and past emails; this concept uses a simple template so you can see the shape.</p>
+</form>
+
+<div class="card">
+<h2>Your campaign</h2>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="story">Page story</button>
+<button role="tab" aria-selected="false" data-t="emails">6 emails</button>
+<button role="tab" aria-selected="false" data-t="social">Social posts</button>
+<button role="tab" aria-selected="false" data-t="day">Day-of plan</button>
+<button role="tab" aria-selected="false" data-t="press">Local press note</button>
+</div>
+<div class="out" id="out" aria-live="polite"><span class="empty">Press “Build my campaign” to see it.</span></div>
+</div>
+</div>
+
+<section>
+<h2>The road to April 29</h2>
+<div class="plan">
+<div style="--c:var(--teal)"><b>January 26</b><span>Kit introduced at the “UTAHGIVES 2027: Getting Started” session</span></div>
+<div style="--c:var(--rock)"><b>By March 30</b><span>Register, build your page story and pick your goal</span></div>
+<div style="--c:var(--sun)"><b>April</b><span>Early giving opens; emails 1–3 go out; county press notes</span></div>
+<div style="--c:var(--ember)"><b>April 29</b><span>Morning, noon and final-hour posts; thank-yous that night</span></div>
+</div>
+</section>
+
+<section>
+<h2>What UNA gets from it</h2>
+<div class="three">
+<div><b>More nonprofits finish strong</b><p>Small teams show up with a full campaign instead of a half-finished page, which lifts the statewide total.</p></div>
+<div><b>Donors can find a cause</b><p>A “find a cause near me” helper on UTAHGIVES.org that points donors to participating nonprofits by county and cause.</p></div>
+<div><b>UTAHGIVES in AI answers</b><p>A real description, FAQ and 2026 results on UTAHGIVES.org, so ChatGPT and Google name it when people ask how to give in Utah.</p></div>
+</div>
+</section>
+</div>
+
+<footer><div class="wrap">UTAHGIVES is powered by the Utah Nonprofits Association · Concept prepared by Impact Sidekick · <a href="./">back to the review</a></div></footer>
+
+<script>
+const $=id=>document.getElementById(id);let tab='story',C=null;
+function build(){C={o:$('org').value.trim()||'Our nonprofit',c:$('county').value,g:$('goal').value.trim()||'our goal',w:$('who').value.trim().replace(/\.$/,''),u:$('unit').value.trim()};show()}
+const T={
+story:c=>`<h3>${c.o}</h3><span class="sub">${c.c} County · Goal: ${c.g}</span>\n\n${c.w}.\n\nOn April 29, Utahns across the state are giving to the local nonprofits that show up for their neighbors. We’re one of them, and we’re asking for your help to reach ${c.g}.\n\n${c.u?c.u+'. ':''}Every gift stays here in ${c.c} County.\n\nGive today at UtahGives.org, and thank you for being part of UTAHGIVES.`,
+emails:c=>`<h3>Six emails, April 1 to April 30</h3>1. Apr 1 · “Save the date: April 29”: what UTAHGIVES is and what ${c.o} is raising for.\n2. Apr 15 · “Early giving is open”: one story, one link, the ${c.g} goal.\n3. Apr 27 · “Two days out”: ${c.u||'what a gift does'}.\n4. Apr 29, 7 AM · “Today is the day”: the link, the goal, a photo.\n5. Apr 29, 8 PM · “Four hours left”: where you are toward ${c.g}.\n6. Apr 30 · “Thank you”: what you raised and what it will do in ${c.c} County.`,
+social:c=>`<h3>Three posts</h3>• April 29 is UTAHGIVES. ${c.w}. Help us reach ${c.g}: UtahGives.org #UTAHGIVES\n\n• ${c.u?c.u+'.':'Every gift counts.'} One day, hundreds of Utah nonprofits, and ${c.o} is one of them. #UTAHGIVES\n\n• Thank you, ${c.c} County. Here’s what you made possible today. #UTAHGIVES`,
+day:c=>`<h3>April 29, hour by hour</h3>7:00 AM · Email 4 and the first post\n10:00 AM · Board members share the link with five people each\n12:00 PM · Progress post: where you are toward ${c.g}\n5:00 PM · Short video or photo from the work\n8:00 PM · Email 5, “four hours left”\n11:00 PM · Final-hour post\nNext morning · Thank-you email and post`,
+press:c=>`<h3>For local outlets in ${c.c} County</h3>${c.o} joins UTAHGIVES, Utah’s statewide day of giving on April 29, with a goal of ${c.g}. ${c.w}. ${c.u?c.u+'. ':''}Donations are open at UtahGives.org, with early giving before the day. UTAHGIVES is powered by the Utah Nonprofits Association.`};
+function show(){if(!C)return;$('out').innerHTML=T[tab](C)}
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));tab=b.dataset.t;C?show():build()});
+</script>
+</body>
+</html>
