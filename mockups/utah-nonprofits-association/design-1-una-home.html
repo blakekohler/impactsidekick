@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utah Nonprofits Association · Concept 1: a new homepage</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: one clear message, three paths, real events, and an Ask UNA box in the hero. UNA teal and logo green, red-rock orange for UTAHGIVES. */
+:root{--teal:#0B4F66;--deep:#08384A;--green:#3E9B3A;--leaf:#E7F3E4;--rock:#C2602A;--sand:#F7F1E8;--ink:#182A31;--muted:#5A6A71;--line:#E1E6E8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:#fff;font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,18px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+.concept{background:#FFF7D6;color:#5A4A00;font-size:14px;text-align:center;padding:7px 12px}
+.concept a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:#fffffff0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;line-height:1.05}
+.mark{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--green) 0 50%,var(--teal) 50%);display:grid;place-items:center;color:#fff;font:700 15px Fraunces,serif}
+.logo small{display:block;font-weight:400;font-size:12px;letter-spacing:.14em;color:var(--muted)}
+nav.main{display:flex;gap:18px;margin-left:auto;font-size:15.5px;font-weight:600}
+nav.main a{text-decoration:none;color:var(--ink)}
+.btn{display:inline-block;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none;border:2px solid var(--teal);color:var(--teal);background:#fff;white-space:nowrap;cursor:pointer;font:inherit;font-weight:700}
+.btn.solid{background:var(--teal);color:#fff}
+.btn.rock{background:var(--rock);border-color:var(--rock);color:#fff}
+.hbtns{display:flex;gap:10px}
+@media(max-width:980px){nav.main{display:none}.hbtns{margin-left:auto}}
+@media(max-width:520px){.hbtns .btn:first-child{display:none}}
+.hero{background:linear-gradient(160deg,var(--deep),var(--teal) 60%,#0F6B6B);color:#fff;padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,64px)}
+.hero p{font-size:clamp(18px,2vw,21px);color:#D7ECF1;max-width:40ch;margin:18px 0 0}
+.tag{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#A8E3A2;font-weight:700}
+.ask{background:#fff;color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 24px 60px #0004}
+.ask h2{font-size:24px}
+.ask p{color:var(--muted);font-size:15px;margin:6px 0 12px}
+.ask form{display:flex;gap:8px}
+.ask input{flex:1;border:2px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit}
+.ask input:focus{outline:3px solid #A8E3A2;border-color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{border:1px solid var(--line);background:var(--sand);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.answer{margin-top:14px;background:var(--leaf);border-radius:12px;padding:14px 16px;font-size:15.5px;display:none}
+.answer.on{display:block}
+.answer small{display:block;margin-top:8px;color:var(--muted)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.paths{margin-top:-36px;position:relative}
+.paths .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.path{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 30px #0b4f6614;border-top:6px solid var(--c)}
+.path h3{font-size:24px}
+.path ul{list-style:none;padding:0;margin:12px 0 0}
+.path li{padding:7px 0;border-bottom:1px solid var(--line)}
+.path li a{text-decoration:none;font-weight:600;color:var(--ink)}
+.path li a::after{content:" →";color:var(--c)}
+@media(max-width:860px){.paths .wrap{grid-template-columns:1fr}}
+section{padding:64px 0}
+section h2{font-size:clamp(30px,3.6vw,42px);color:var(--deep)}
+.proof .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:center}
+.proof b{display:block;font:700 clamp(40px,5vw,60px)/1 Fraunces,serif;color:var(--teal)}
+.proof span{color:var(--muted)}
+@media(max-width:700px){.proof .wrap{grid-template-columns:1fr}}
+.ug{background:linear-gradient(120deg,#7A2E12,var(--rock) 55%,#D9733A);color:#fff}
+.ug .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.ug h2{color:#fff}
+.ug p{color:#FCE6D8;max-width:52ch}
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.count div{background:#ffffff1f;border-radius:14px;padding:16px 8px}
+.count b{display:block;font:700 40px/1 Fraunces,serif}
+.count span{font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:860px){.ug .wrap{grid-template-columns:1fr}}
+.events{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.ev{border:1px solid var(--line);border-radius:16px;padding:18px}
+.ev .d{font:700 15px "Public Sans";color:var(--rock);text-transform:uppercase;letter-spacing:.08em}
+.ev h3{font-size:20px;margin:6px 0 10px}
+.ev a{font-weight:700;font-size:15px}
+@media(max-width:900px){.events{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.events{grid-template-columns:1fr}}
+.ben{background:var(--sand)}
+.bens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.bens div{background:#fff;border-radius:16px;padding:20px}
+.bens i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;font-style:normal;font-weight:700;margin-bottom:10px}
+.bens h3{font-size:20px}
+.bens p{color:var(--muted);font-size:15.5px;margin:6px 0 0}
+@media(max-width:900px){.bens{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.bens{grid-template-columns:1fr}}
+.policy .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.policy blockquote{margin:0;border-left:5px solid var(--green);padding:6px 0 6px 20px}
+.policy blockquote b{display:block;font:700 22px Fraunces,serif}
+@media(max-width:860px){.policy .wrap{grid-template-columns:1fr}}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.quotes figure{margin:0;background:var(--leaf);border-radius:16px;padding:22px}
+.quotes blockquote{margin:0;font:500 19px/1.4 Fraunces,serif}
+.quotes figcaption{margin-top:12px;color:var(--muted);font-size:14px}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}}
+footer{background:var(--deep);color:#CFE3E9;padding:48px 0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+footer b{color:#fff}
+footer a{color:#A8E3A2}
+.news{display:flex;gap:8px;margin-top:10px}
+.news input{flex:1;border:0;border-radius:10px;padding:10px 12px;font:inherit}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="concept">Concept by Impact Sidekick for UNA · nothing here sends or signs up · <a href="./">back to the review</a></div>
+<header><div class="wrap">
+<a class="logo" href="#"><span class="mark">UNA</span><span>Utah Nonprofits<small>ASSOCIATION</small></span></a>
+<nav class="main" aria-label="Main"><a href="#paths">Membership</a><a href="#events">Learn</a><a href="#paths">Jobs</a><a href="#paths">Directory</a><a href="#policy">Public Policy</a><a href="#utahgives">UTAHGIVES</a></nav>
+<div class="hbtns"><a class="btn" href="#">Member login</a><a class="btn solid" href="#paths">Join UNA</a></div>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+<div>
+<span class="tag">Unify · Strengthen · Elevate</span>
+<h1>Utah’s nonprofits, stronger together.</h1>
+<p>Training, advocacy, jobs and a statewide network for the people doing the work, from Salt Lake City to the smallest rural town.</p>
+</div>
+<div class="ask" id="ask">
+<h2>Ask UNA</h2>
+<p>Answers come from UNA’s own pages. Anything else goes to our team.</p>
+<form onsubmit="event.preventDefault();answer(this.q.value)"><label class="sr" for="q" hidden>Your question</label><input id="q" name="q" placeholder="How do I start a nonprofit in Utah?" autocomplete="off"><button class="btn solid" type="submit">Ask</button></form>
+<div class="chips">
+<button type="button" onclick="answer('job')">Post a job</button>
+<button type="button" onclick="answer('utahgives')">Join UTAHGIVES</button>
+<button type="button" onclick="answer('health')">Group health</button>
+<button type="button" onclick="answer('credential')">The Credential</button>
+</div>
+<div class="answer" id="ans" aria-live="polite"></div>
+</div>
+</div></div>
+
+<div class="paths" id="paths"><div class="wrap">
+<div class="path" style="--c:var(--teal)"><h3>I run a nonprofit</h3><ul><li><a href="#">Membership and benefits</a></li><li><a href="#">The Nonprofit Credential</a></li><li><a href="#">Starting a nonprofit in Utah</a></li><li><a href="#">Group health with Nonstop Health</a></li></ul></div>
+<div class="path" style="--c:var(--green)"><h3>I work in nonprofits</h3><ul><li><a href="#">Job Board (salaries always posted)</a></li><li><a href="#events">Trainings and events</a></li><li><a href="#">UNA Slack community</a></li><li><a href="#">Volunteer Board</a></li></ul></div>
+<div class="path" style="--c:var(--rock)"><h3>I support nonprofits</h3><ul><li><a href="#utahgives">UTAHGIVES, April 29, 2027</a></li><li><a href="#">Find a business partner</a></li><li><a href="#policy">Public policy</a></li><li><a href="#">Donate to UNA</a></li></ul></div>
+</div></div>
+
+<section class="proof"><div class="wrap">
+<div><b>115,000</b><span>Utahns employed by nonprofits</span></div>
+<div><b>6.7%</b><span>of Utah’s workforce</span></div>
+<div><b>1</b><span>statewide voice, a member of the National Council of Nonprofits</span></div>
+</div></section>
+
+<section class="ug" id="utahgives"><div class="wrap">
+<div>
+<span class="tag" style="color:#FFD9C2">UTAHGIVES 2027</span>
+<h2>One day. Hundreds of nonprofits. Thousands of Utahns.</h2>
+<p>Utah’s statewide day of giving returns April 29, 2027. Nonprofit registration is open until March 30, and every registered nonprofit gets the AI campaign kit: page story, emails, posts and a day-of plan.</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="design-2-utahgives-kit.html">See the campaign kit</a><a class="btn rock" style="border-color:#fff" href="#">Register your nonprofit</a></p>
+</div>
+<div class="count" aria-label="Countdown to UTAHGIVES"><div><b id="cd">133</b><span>days</span></div><div><b>Mar 30</b><span>register by</span></div><div><b>Apr 29</b><span>giving day</span></div></div>
+</div></section>
+
+<section id="events"><div class="wrap">
+<h2>Coming up</h2>
+<div class="events">
+<div class="ev"><div class="d">Jan 13</div><h3>Beyond the Numbers</h3><a href="#">Details and registration</a></div>
+<div class="ev"><div class="d">Jan 21</div><h3>Nonprofit Day on the Hill</h3><a href="#">Details and registration</a></div>
+<div class="ev"><div class="d">Jan 26</div><h3>UTAHGIVES 2027: Getting Started</h3><a href="#">Details and registration</a></div>
+<div class="ev"><div class="d">Feb 2</div><h3>Membership Roundtable (online)</h3><a href="#">Details and registration</a></div>
+</div>
+</div></section>
+
+<section class="ben"><div class="wrap">
+<h2>What members get</h2>
+<div class="bens">
+<div style="--c:var(--teal)"><i>+</i><h3>Group health</h3><p>A cost-saving healthcare option through our partnership with Nonstop Health.</p></div>
+<div style="--c:var(--green)"><i>9</i><h3>The Credential</h3><p>A nine-course program with personalized coaching to build your organization’s capacity.</p></div>
+<div style="--c:var(--rock)"><i>#</i><h3>Slack community</h3><p>Channels to connect and share with nonprofit professionals across the state.</p></div>
+<div style="--c:var(--deep)"><i>$</i><h3>Job Board</h3><p>Post openings where Utah’s nonprofit talent looks first. Salaries always listed.</p></div>
+</div>
+<p style="margin-top:22px"><a class="btn solid" href="#">Compare membership levels</a></p>
+</div></section>
+
+<section class="policy" id="policy"><div class="wrap">
+<div><span class="tag" style="color:var(--green)">Public policy</span><h2>We speak up for the sector.</h2><p>UNA tracks state and federal policy that affects Utah nonprofits and tells members what it means and what to do.</p><p><a class="btn" href="#">Get policy alerts</a></p></div>
+<blockquote><b>OMB proposes major changes to federal grant rules</b><p>November 10, 2026. UNA urges Utah’s congressional delegation to protect the communities these grants serve.</p><a href="#">Read the update and act</a></blockquote>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>What members say</h2>
+<div class="quotes">
+<figure><blockquote>“UNA is the single best resource for proper nonprofit management in Utah.”</blockquote><figcaption>UNA member</figcaption></figure>
+<figure><blockquote>“The UNA job board was the first place I looked in my job hunt, and throughout the job hunt.”</blockquote><figcaption>UNA member</figcaption></figure>
+<figure><blockquote>“You help us do our jobs and do them well, and the entire state benefits greatly.”</blockquote><figcaption>UNA member</figcaption></figure>
+</div>
+<p style="color:var(--muted);font-size:15px">On the live site each quote would carry the member’s name and organization, with their permission.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div><b>Utah Nonprofits Association</b><br>P.O. Box 65782, Salt Lake City, UT 84165<br><a href="tel:+18015961800">(801) 596-1800</a><br>Registered 501(c)(3) · EIN 87-0481455</div>
+<div><b>Explore</b><br><a href="#paths">Membership</a> · <a href="#events">Events</a> · <a href="#paths">Jobs</a><br><a href="#policy">Public policy</a> · <a href="#utahgives">UTAHGIVES</a><br><a href="#">Business Affiliates</a> · <a href="#">Donate</a></div>
+<div><b>Stay in the loop</b><form class="news" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks (concept)'"><label for="em" hidden>Email</label><input id="em" type="email" placeholder="Your email"><button class="btn rock" type="submit">Sign up</button></form></div>
+</div></footer>
+
+<script>
+const A={
+job:'Members post jobs on the UNA Job Board as part of membership. Every posting includes a salary range, which UNA requires. Log in to the member portal and choose “Post a job.”',
+utahgives:'UTAHGIVES 2027 is April 29. Nonprofit registration is open until March 30 at UtahGives.org. Registered nonprofits get statewide marketing, fundraising tools, training and support. A “Getting Started” session is on January 26.',
+health:'UNA members can access group health coverage through our partnership with Nonstop Health, a program that helps employers fund employees’ premiums and out-of-pocket costs while reducing annual costs.',
+credential:'The Nonprofit Credential is a nine-course program with immersive training and personalized coaching. It’s designed for 501(c) nonprofit staff and leadership.',
+start:'Starting a nonprofit in Utah means registering with the state and applying for tax-exempt status with the IRS. UNA’s Business Directory lists partners under “Nonprofit Registration and Startup,” and our team can point you to the right training.'
+};
+function answer(q){q=(q||'').toLowerCase();let k=/job|hire|post/.test(q)?'job':/give|utahgives/.test(q)?'utahgives':/health|insur/.test(q)?'health':/credential|course|train/.test(q)?'credential':'start';
+const el=document.getElementById('ans');el.innerHTML=A[k]+'<small>Concept: a sample answer. The live helper would answer only from UNA’s pages and hand anything else to staff.</small>';el.classList.add('on')}
+const d=Math.ceil((new Date('2027-04-29T00:00:00-06:00')-new Date())/864e5);if(d>0)document.getElementById('cd').textContent=d;
+</script>
+</body>
+</html>
