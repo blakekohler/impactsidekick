@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say Yes Foundation · Round 2 · Concept B: Watch First</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../form.css">
+<script src="../shared.js"></script>
+<style>
+/* IDEA: a small media home. Mike's videos, interviews and the Unlearning series are the front door, so every new video grows the site. */
+:root{--bg:#101826;--panel:#18233A;--ink:#EEF1F6;--muted:#A9B3C6;--gold:#F0B65A;--coral:#E86B4F;--line:#263350;
+--f-accent:#18233A;--f-btn:#E86B4F;--f-line:#C9CFDB;--f-ink:#1B2230;--f-radius:10px;--f-btn-radius:99px;--f-focus:#F0B65A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,18px)}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+header .wrap{display:flex;align-items:center;gap:20px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;letter-spacing:.04em}
+.logo img{height:38px;width:auto}
+header nav{margin-left:auto;display:flex;gap:22px;font-size:15px}
+header nav a{color:var(--muted);text-decoration:none}
+.btn{display:inline-block;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:99px;white-space:nowrap}
+.btn.line{background:transparent;border:1.5px solid var(--muted);color:var(--ink)}
+@media(max-width:860px){header nav{display:none}header .btn{margin-left:auto}}
+.hero{padding:30px 0 60px}
+.stage{position:relative;border-radius:24px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101826f2 0,#101826b3 45%,#10182600 80%)}
+.stage .txt{position:relative;z-index:1;padding:48px;max-width:640px}
+.tag{display:inline-block;background:#ffffff1f;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:99px;margin-bottom:16px}
+.stage h1{font-size:clamp(40px,5.6vw,72px)}
+.stage p{font-size:19px;color:#D7DDE8;margin:18px 0 24px;max-width:44ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:700px){.stage{min-height:600px}.stage .txt{padding:26px}.stage::after{background:linear-gradient(0deg,#101826f7 0,#101826c0 60%,#10182630 100%)}}
+section{padding:70px 0}
+.row-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+h2{font-size:clamp(30px,3.8vw,46px)}
+.sub{color:var(--muted);margin:8px 0 0;max-width:60ch}
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vid{background:var(--panel);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.thumb{position:relative;aspect-ratio:16/9;background:#000}
+.thumb img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.thumb i{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:#fffffff0;display:grid;place-items:center}
+.thumb i::before{content:"";border-left:18px solid var(--coral);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.thumb b{position:absolute;right:10px;bottom:10px;background:#000c;color:#fff;font-size:13px;padding:2px 8px;border-radius:6px}
+.vid div.t{padding:16px 18px 20px}
+.vid h3{font-size:22px}
+.vid p{margin:6px 0 0;color:var(--muted);font-size:15px}
+@media(max-width:860px){.videos{grid-template-columns:1fr}}
+.path{background:var(--panel);border-radius:24px;padding:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.path div{border-top:3px solid var(--gold);padding-top:14px}
+.path b{display:block;font:400 26px "DM Serif Display",serif}
+.path p{color:var(--muted);font-size:15px;margin:6px 0 0}
+@media(max-width:860px){.path{grid-template-columns:repeat(2,minmax(0,1fr));padding:26px}}
+@media(max-width:480px){.path{grid-template-columns:1fr}}
+.letter{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.letter .card{background:#fff;color:#1B2230;border-radius:20px;padding:28px}
+.letter .card h3{color:#18233A;font-size:28px;margin-bottom:6px}
+@media(max-width:860px){.letter{grid-template-columns:1fr}}
+.founders{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.founders img{border-radius:20px}
+.founders p{color:var(--muted)}
+.books{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.books span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+@media(max-width:860px){.founders{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.concept{background:#FFF4D6;color:#5B4300;text-align:center;font-size:13px;padding:6px}
+</style>
+</head>
+<body>
+<div class="concept">Concept B from Impact Sidekick. Mock-up only: nothing is sent and the videos don’t play.</div>
+<header><div class="wrap">
+<a class="logo" href="#top"><img src="../img/mark.png" alt="">SAY YES FOUNDATION</a>
+<nav><a href="#watch">Watch</a><a href="#path">The practice</a><a href="#letter">Weekly letter</a><a href="#story">Mike and Christine</a></nav>
+<a class="btn" href="#training">Free training</a>
+</div></header>
+<main data-view="home">
+<section class="hero"><div class="wrap">
+<div class="stage" id="training"><img src="../img/mike-stage.jpg" alt="Mike Gifford speaking to an audience">
+<div class="txt"><span class="tag">Free · 13 minutes · No camera required</span><h1>Understanding your shame hasn’t changed it. <em>Here’s what does.</em></h1><p>A real 13-minute experience with a live exercise, from a man who spent forty years in recovery rooms before a daily practice finally reached the part of him that hurt.</p><div class="btns"><a class="btn" href="#letter">Watch the free training</a><a class="btn line" href="#watch">Browse the videos</a></div></div>
+</div>
+</div></section>
+
+<section id="watch" style="padding-top:20px"><div class="wrap">
+<div class="row-head"><div><h2>Watch and listen</h2><p class="sub">Conversations and short lessons from Mike. New ones go up as part of the Unlearning series.</p></div><a href="#watch">All videos</a></div>
+<div class="videos">
+<article class="vid"><div class="thumb"><img src="../img/mike-portrait.jpg" alt=""><i></i><b>2:38</b></div><div class="t"><h3>Jack Canfield and Mike Gifford</h3><p>A conversation on love and healing.</p></div></article>
+<article class="vid"><div class="thumb"><img src="../img/mike-stage.jpg" alt=""><i></i><b>20:07</b></div><div class="t"><h3>Grace On Fire: healing shame out loud</h3><p>Mike on healing shame out loud.</p></div></article>
+<article class="vid"><div class="thumb"><img src="../img/mike-table.jpg" alt=""><i></i><b>18:27</b></div><div class="t"><h3>Unlearning, Part 1</h3><p>Why understanding your childhood trauma didn’t heal it.</p></div></article>
+</div>
+</div></section>
+
+<section id="path"><div class="wrap">
+<h2 style="margin-bottom:24px">The JOY Portal: ten minutes a day, four steps in order</h2>
+<div class="path">
+<div><b>Love</b><p>Your first lived rep.</p></div>
+<div><b>Forgiveness</b><p>Self-forgiveness first, on purpose.</p></div>
+<div><b>Gratitude</b><p>Practiced daily, until it feels normal.</p></div>
+<div><b>Authenticity</b><p>Stop performing fine and start feeling free.</p></div>
+</div>
+</div></section>
+
+<section id="letter"><div class="wrap letter">
+<div><h2>One rep a week, in your inbox</h2><p class="sub">Each week: a short note from Mike, the newest video, and one small practice to try. Start with The Insight Trap, free.</p></div>
+<div class="card"><h3>Get The Insight Trap</h3><div data-slot="guide"></div></div>
+</div></section>
+
+<section id="story"><div class="wrap founders">
+<img src="../img/community.jpg" alt="Members of the Say Yes community">
+<div><h2>Mike and Christine Gifford</h2><p data-t="founders"></p><div class="books"><span>When Love Hurts</span><span>When Love Heals</span><span>All There Is Is Love</span></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div>The Say Yes to Abundant Living Foundation · 501(c)(3) · EIN 74-2539674</div><div>YouTube · Substack · LinkedIn · Instagram · Facebook</div></div></footer>
+<script>document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-t]').forEach(e=>e.textContent=SY[e.dataset.t]));</script>
+</body>
+</html>

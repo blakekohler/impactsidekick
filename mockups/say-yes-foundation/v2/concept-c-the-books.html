@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say Yes Foundation · Round 2 · Concept C: The Books</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../form.css">
+<script src="../shared.js"></script>
+<style>
+/* IDEA: Mike and Christine as authors. The books and their 50-year story are the front door; readers are invited into the free guide and the journey. */
+:root{--paper:#F7F1E6;--ink:#2A2622;--muted:#6E655B;--line:#E2D7C4;--sage:#4F6B58;--rust:#B4532A;--plum:#5B3550;
+--f-accent:#4F6B58;--f-btn:#B4532A;--f-line:#D6CAB4;--f-ink:#2A2622;--f-radius:6px;--f-btn-radius:6px;--f-focus:#B4532A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--rust)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,18px)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 22px "Cormorant Garamond",serif}
+.logo img{height:40px;width:auto}
+header nav{margin-left:auto;display:flex;gap:22px;font-size:16px;font-weight:600}
+header nav a{color:var(--ink);text-decoration:none}
+.btn{display:inline-block;background:var(--rust);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:6px;white-space:nowrap}
+.btn.soft{background:transparent;color:var(--sage);border:1.5px solid var(--sage)}
+@media(max-width:860px){header nav{display:none}header .btn{margin-left:auto}}
+.hero{padding:64px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.kick{font:italic 500 22px "Cormorant Garamond",serif;color:var(--sage);margin:0 0 10px}
+.hero h1{font-size:clamp(44px,6vw,80px)}
+.hero p{color:var(--muted);font-size:19px;max-width:42ch;margin:20px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.stack{position:relative;height:440px}
+.cover{position:absolute;width:210px;aspect-ratio:2/3;border-radius:3px 10px 10px 3px;padding:20px 16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 8px 0 0 #0003,0 24px 40px #2A262240;font:600 26px/1.05 "Cormorant Garamond",serif}
+.cover small{font:700 11px "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.cover:nth-child(1){left:0;top:40px;background:var(--plum);rotate:-8deg}
+.cover:nth-child(2){left:24%;top:0;background:var(--rust);z-index:2}
+.cover:nth-child(3){left:46%;top:46px;background:var(--sage);rotate:7deg}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stack{height:340px}.cover{width:150px;font-size:20px}}
+section{padding:80px 0}
+h2{font-size:clamp(34px,4.4vw,54px)}
+.lead{color:var(--muted);max-width:60ch;margin:14px 0 0}
+.quote{background:var(--sage);color:#fff}
+.quote .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.quote img{border-radius:12px}
+.quote blockquote{margin:0;font:italic 500 clamp(26px,3vw,38px)/1.25 "Cormorant Garamond",serif}
+.quote p{color:#DDE7DF;margin-top:16px}
+@media(max-width:860px){.quote .wrap{grid-template-columns:1fr}}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:36px}
+.bk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+.bk .mini{width:70px;aspect-ratio:2/3;border-radius:2px 6px 6px 2px;margin-bottom:14px;box-shadow:inset 4px 0 0 #0003}
+.bk h3{font-size:28px}
+.bk p{color:var(--muted);font-size:16px;margin:8px 0 12px}
+.bk a{font-weight:700;font-size:16px}
+@media(max-width:860px){.shelf{grid-template-columns:1fr}}
+.bridge{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.bridge ol{margin:18px 0 0;padding-left:22px;color:var(--muted)}
+.bridge ol li{margin:8px 0}
+.bridge .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+@media(max-width:860px){.bridge{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:15px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.concept{background:#FFF4D6;color:#5B4300;text-align:center;font-size:13px;padding:6px}
+</style>
+</head>
+<body>
+<div class="concept">Concept C from Impact Sidekick. Mock-up only: nothing is sent.</div>
+<header><div class="wrap">
+<a class="logo" href="#top"><img src="../img/mark.png" alt="">The Say Yes Foundation</a>
+<nav><a href="#books">The books</a><a href="#story">Our story</a><a href="#start">Start the practice</a></nav>
+<a class="btn" href="#start">Free guide</a>
+</div></header>
+<main data-view="home">
+<section class="hero"><div class="wrap">
+<div>
+<p class="kick">Mike and Christine Gifford</p>
+<h1>Fifty years, the hardest parts included, and what healed them.</h1>
+<p>Three books and a ten-minute daily practice for people who understand their shame and still can’t change it. Start with a book, or start free today.</p>
+<div class="btns"><a class="btn" href="#books">Explore the books</a><a class="btn soft" href="#start">Get the free guide</a></div>
+</div>
+<div class="stack" aria-label="The three books">
+<div class="cover"><small>Mike &amp; Christine Gifford</small>When Love Heals</div>
+<div class="cover"><small>Mike &amp; Christine Gifford</small>When Love Hurts</div>
+<div class="cover"><small>Mike &amp; Christine Gifford</small>All There Is Is Love</div>
+</div>
+</div></section>
+
+<section class="quote" id="story"><div class="wrap">
+<img src="../img/mike-table.jpg" alt="Mike Gifford in conversation">
+<div><blockquote>“He was sure that if anyone knew him the way he knew himself, they would hate him the way he hated himself.”</blockquote><p>For years Mike lived a double life. In 1988 he said the thing nobody was supposed to say on national television. Christine stayed through all of it. Together they founded the Say Yes Foundation in 1987, and Mike has been telling the truth about it ever since.</p></div>
+</div></section>
+
+<section id="books"><div class="wrap">
+<h2>The books</h2>
+<p class="lead">Written together by Mike and Christine Gifford and published by the Say Yes Foundation.</p>
+<div class="shelf">
+<div class="bk"><div class="mini" style="background:var(--rust)"></div><h3>When Love Hurts</h3><p>A raw, honest memoir told from both Mike’s and Christine’s perspectives: codependency, betrayal, self-forgiveness, and staying.</p><a href="#books">Read more and buy</a></div>
+<div class="bk"><div class="mini" style="background:var(--plum)"></div><h3>When Love Heals</h3><p>The second book from Mike and Christine.</p><a href="#books">Read more and buy</a></div>
+<div class="bk"><div class="mini" style="background:var(--sage)"></div><h3>All There Is Is Love</h3><p>The third book from Mike and Christine.</p><a href="#books">Read more and buy</a></div>
+</div>
+</div></section>
+
+<section id="start" style="padding-top:20px"><div class="wrap bridge">
+<div><h2>Finished the book? Take the first rep.</h2><p class="lead">The books tell the story. The practice is how it changes you.</p><ol><li>Read The Insight Trap, free, with a three-minute practice at the end</li><li>Watch the 13-minute training</li><li>Begin the JOY Portal journey, ten minutes a day, with a small community</li></ol></div>
+<div class="card"><h3 style="font-size:30px;margin-bottom:8px">Get The Insight Trap</h3><div data-slot="guide"></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div>The Say Yes to Abundant Living Foundation · Since 1987 · 501(c)(3) · EIN 74-2539674</div><div>2828 Dimond Dr, West Jordan, UT 84084</div></div></footer>
+</body>
+</html>
