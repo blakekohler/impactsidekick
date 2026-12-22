@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say Yes Foundation · Round 2 · Concept A: Proof First</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../form.css">
+<script src="../shared.js"></script>
+<style>
+/* IDEA: trust before the ask. The proof (Jack Canfield, Grace On Fire, since 1987, three books) sits right under the headline, then one clear path. */
+:root{--ink:#1B2230;--muted:#5B6372;--line:#E6E2D9;--cream:#FBF8F2;--navy:#13294B;--maroon:#7A2233;--gold:#C8973D;
+--f-accent:#13294B;--f-btn:#7A2233;--f-line:#D9D3C6;--f-ink:#1B2230;--f-radius:10px;--f-btn-radius:10px;--f-focus:#C8973D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--navy)}
+.wrap{max-width:1140px;margin:0 auto;padding-inline:max(5vw,18px)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 18px Fraunces,serif}
+.logo img{height:40px;width:auto}
+header nav{margin-left:auto;display:flex;gap:22px;font-size:15px;font-weight:600}
+header nav a{color:var(--ink);text-decoration:none}
+.btn{display:inline-block;background:var(--maroon);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:10px;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+@media(max-width:860px){header nav{display:none}header .btn{margin-left:auto}}
+.hero{padding:60px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.kick{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin:0 0 14px}
+.hero h1{font-size:clamp(40px,5.6vw,70px);color:var(--navy)}
+.hero p{font-size:19px;color:var(--muted);max-width:42ch;margin:20px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;position:relative}
+.hero figure img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero figcaption{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted);box-shadow:0 14px 30px #0003}
+.hero figcaption b{display:block;font:600 18px Fraunces,serif;color:var(--ink)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero figure{max-width:380px}}
+.proof{background:var(--navy);color:#fff}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.proof div{padding:24px 18px;border-left:1px solid #ffffff22}
+.proof div:first-child{border-left:0}
+.proof b{display:block;font:600 22px/1.2 Fraunces,serif;color:var(--gold)}
+.proof span{font-size:14px;color:#C9D1E0}
+@media(max-width:760px){.proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.proof div:nth-child(3){border-left:0}}
+section{padding:84px 0}
+h2{font-size:clamp(32px,4vw,48px);color:var(--navy)}
+.lead{font-size:18px;color:var(--muted);max-width:60ch;margin:14px 0 0}
+.watch{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;margin-top:34px}
+.player{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.player img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.player button{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px #0006}
+.player button::before{content:"";border-left:26px solid var(--maroon);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.player span{position:absolute;left:16px;bottom:14px;color:#fff;font-weight:700;font-size:14px;background:#0008;padding:4px 10px;border-radius:99px}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;counter-reset:p}
+.path article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;counter-increment:p}
+.path article::before{content:"Step " counter(p);display:block;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--maroon);margin-bottom:8px}
+.path h3{font-size:24px;color:var(--navy)}
+.path p{color:var(--muted);margin:8px 0 14px;font-size:16px}
+.path a{font-weight:700}
+@media(max-width:860px){.path{grid-template-columns:1fr}}
+.books{background:#fff;border-block:1px solid var(--line)}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
+.book{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center}
+.cover{aspect-ratio:2/3;border-radius:3px 8px 8px 3px;padding:14px 10px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 #0003,0 12px 26px #0003;font:600 15px/1.15 Fraunces,serif}
+.cover small{font:600 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.book h3{font-size:21px;color:var(--navy)}
+.book p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+@media(max-width:860px){.shelf{grid-template-columns:1fr}}
+.founders .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.founders img{border-radius:20px}
+@media(max-width:860px){.founders .wrap{grid-template-columns:1fr}}
+.start{background:var(--navy);color:#fff}
+.start .wrap{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.start h2{color:#fff}.start .lead{color:#C9D1E0}
+.start .card{background:#fff;color:var(--ink);border-radius:18px;padding:26px}
+@media(max-width:860px){.start .wrap{grid-template-columns:1fr}}
+footer{padding:40px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.concept{background:#FFF4D6;color:#5B4300;text-align:center;font-size:13px;padding:6px}
+</style>
+</head>
+<body>
+<div class="concept">Concept A from Impact Sidekick. Mock-up only: nothing is sent.</div>
+<header><div class="wrap">
+<a class="logo" href="#top"><img src="../img/mark.png" alt="">Say Yes Foundation</a>
+<nav><a href="#watch">Watch</a><a href="#path">How it works</a><a href="#books">Books</a><a href="#story">Our story</a></nav>
+<a class="btn" href="#start">Start free</a>
+</div></header>
+<main data-view="home">
+<section class="hero" style="padding-bottom:50px"><div class="wrap">
+<div>
+<p class="kick">A Utah nonprofit since 1987</p>
+<h1>What if the problem was never you?</h1>
+<p>For people who understand their shame completely and still can’t change it. A ten-minute daily practice from Mike and Christine Gifford, and a community where being seen is the point.</p>
+<div class="btns"><a class="btn" href="#watch">Watch the free 13-minute training</a><a class="btn ghost" href="#start">Get the free guide</a></div>
+</div>
+<figure><img src="../img/mike-portrait.jpg" alt="Mike Gifford"><figcaption><b>Mike Gifford</b>40+ years in recovery rooms. Still doing the same ten-minute practice every day.</figcaption></figure>
+</div></section>
+<div class="proof"><div class="wrap">
+<div><b>In conversation with Jack Canfield</b><span>On love and healing</span></div>
+<div><b>Grace On Fire</b><span>Healing shame out loud</span></div>
+<div><b>Three books</b><span>Written together by Mike and Christine</span></div>
+<div><b>Since 1987</b><span>A 501(c)(3) in West Jordan, Utah</span></div>
+</div></div>
+
+<section id="watch"><div class="wrap">
+<h2>Start here: 13 minutes, free</h2>
+<p class="lead">Not a teaser and not a pitch. A real experience with a live exercise. Watch from wherever you are, no camera required.</p>
+<div class="watch">
+<div class="player"><img src="../img/mike-stage.jpg" alt="Mike Gifford speaking"><button type="button" aria-label="Play the free training (mock-up)"></button><span>Free training · 13 min</span></div>
+<div><h3 style="font-size:26px;color:var(--navy)">What you’ll leave with</h3><ul style="color:var(--muted);padding-left:18px"><li>Why understanding your patterns hasn’t been enough</li><li>The idea that shame was taught, not born</li><li>Your first ten-minute rep, the same day</li></ul><a class="btn" href="#start">Save my seat</a></div>
+</div>
+</div></section>
+
+<section id="path" style="padding-top:20px"><div class="wrap">
+<h2>One clear path</h2>
+<div class="path">
+<article><h3>Read The Insight Trap</h3><p>A short free guide that ends with a three-minute practice right on the page.</p><a href="#start">Get the guide</a></article>
+<article><h3>Watch the training</h3><p>Thirteen minutes on the four JOY steps: Love, Forgiveness, Gratitude, Authenticity.</p><a href="#watch">Watch it</a></article>
+<article><h3>Begin the journey</h3><p>The JOY Portal practice, ten minutes a day, with a small community doing it alongside you.</p><a href="#start">See how it works</a></article>
+</div>
+</div></section>
+
+<section class="books" id="books"><div class="wrap">
+<h2>The books</h2>
+<p class="lead">Written together by Mike and Christine Gifford and published by the Say Yes Foundation.</p>
+<div class="shelf">
+<div class="book"><div class="cover" style="background:#7A2233"><small>Mike &amp; Christine Gifford</small>When Love Hurts</div><div><h3>When Love Hurts</h3><p>A memoir told from both Mike’s and Christine’s perspectives. <a href="#books">Where to buy</a></p></div></div>
+<div class="book"><div class="cover" style="background:#13294B"><small>Mike &amp; Christine Gifford</small>When Love Heals</div><div><h3>When Love Heals</h3><p><a href="#books">Where to buy</a></p></div></div>
+<div class="book"><div class="cover" style="background:#C8973D"><small>Mike &amp; Christine Gifford</small>All There Is Is Love</div><div><h3>All There Is Is Love</h3><p><a href="#books">Where to buy</a></p></div></div>
+</div>
+</div></section>
+
+<section class="founders" id="story"><div class="wrap">
+<img src="../img/mike-table.jpg" alt="Mike Gifford talking with someone">
+<div><p class="kick">Mike and Christine Gifford</p><h2>He put his whole story in the room first.</h2><p class="lead" data-t="founders"></p></div>
+</div></section>
+
+<section class="start" id="start"><div class="wrap">
+<div><h2>Take your first rep today</h2><p class="lead">Get The Insight Trap free. Near the end you stop reading and do one small practice on the page.</p></div>
+<div class="card"><div data-slot="guide"></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div><b>The Say Yes to Abundant Living Foundation</b> · A 501(c)(3) nonprofit · EIN 74-2539674</div><div>2828 Dimond Dr, West Jordan, UT 84084 · gif@sayyesfoundation.org</div></div></footer>
+<script>document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-t]').forEach(e=>e.textContent=SY[e.dataset.t]));</script>
+</body>
+</html>
