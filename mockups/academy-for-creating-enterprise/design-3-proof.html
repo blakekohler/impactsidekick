@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academy for Creating Enterprise · Design 3: 25 Years of Proof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* IDEA: for major donors and foundations. Quiet, confident, numbers and annual reports up front. */
+:root{--ink:#1B1A18;--muted:#625C55;--line:#E5E0D8;--paper:#FFFFFF;--warm:#F6F2EC;--red:#B81F27;--green:#2F5B3A}
+body{background:var(--paper);color:var(--ink);font:18px/1.65 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+header.site{border-bottom:1px solid var(--line)}
+.btn{background:var(--ink);color:#fff}.btn.red{background:var(--red)}.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hero{padding:70px 0 0}
+.hero h1{font-size:clamp(40px,5.4vw,70px);max-width:16ch}
+.hero p{font-size:21px;color:var(--muted);max-width:52ch;margin:20px 0 28px}
+.hero .img{margin-top:50px;height:clamp(240px,36vw,440px);background:url(img/hero-3.jpg) 70% center/cover;border-radius:4px}
+.nums{border-bottom:1px solid var(--line)}
+.nums .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.nums div{padding:30px 18px 30px 0;border-right:1px solid var(--line)}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:400 clamp(32px,3.6vw,48px)/1 "DM Serif Display",serif;color:var(--red)}
+.nums span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+@media(max-width:860px){.nums .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{border-right:0;border-bottom:1px solid var(--line)}}
+section{padding:84px 0}
+h2{font-size:clamp(32px,3.8vw,50px);margin-bottom:14px}
+.lead{font-size:20px;color:var(--muted);max-width:60ch}
+.timeline{list-style:none;padding:0;margin:30px 0 0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 26px 26px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.timeline b{display:block;font:400 26px "DM Serif Display",serif}
+.timeline p{margin:2px 0 0;color:var(--muted)}
+.reports{background:var(--warm)}
+.rep{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px;text-decoration:none;color:var(--ink)}
+.rep:hover{border-color:var(--ink)}
+.rep b{display:block;font:400 28px "DM Serif Display",serif}
+.rep span{font-size:15px;color:var(--muted)}
+blockquote{margin:0;font:400 clamp(26px,3vw,36px)/1.3 "DM Serif Display",serif;max-width:30ch}
+blockquote cite{display:block;margin-top:16px;font:600 16px "DM Sans",sans-serif;color:var(--muted);font-style:normal}
+.give{background:var(--green);color:#fff}
+.give h2{color:#fff}.give .lead{color:#D5E3D8}
+.card{background:#fff;color:var(--ink);border-radius:6px;padding:26px}
+.amts button{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.amts button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.card .btn{width:100%}
+.note{font-size:14px;color:var(--muted)}
+footer.site{background:var(--ink);color:#BDB6AD}
+footer.site b{color:#fff}
+</style>
+</head>
+<body>
+<div class="mock">Mock-up by Impact Sidekick for the Academy for Creating Enterprise · <a href="index.html">See all three directions</a></div>
+<header class="site"><div class="wrap">
+<a class="logo" href="#"><img src="img/logo.png" alt="Academy for Creating Enterprise"></a>
+<nav><a href="#model">Our model</a><a href="#history">25 years</a><a href="#reports">Annual reports</a><a href="https://www.the-academy.org/chapter-champions/">Champion a chapter</a></nav>
+<a class="btn red" href="#give">Donate</a>
+</div></header>
+
+<section class="hero" style="padding-bottom:0"><div class="wrap">
+<h1>Self-reliance that lasts, measured for 25 years.</h1>
+<p>Free entrepreneurship training and lifelong mentoring for faith-driven people in developing countries. More than 170,000 graduates, and we publish the results every year.</p>
+<a class="btn red" href="#give">Donate</a> <a class="btn line" href="#reports">Read the 2025 report</a>
+<div class="img" role="img" aria-label="An Academy member with her son"></div>
+</div></section>
+
+<div class="nums"><div class="wrap">
+<div><b>170,000+</b><span>total graduates</span></div>
+<div><b>50,000+</b><span>new businesses created</span></div>
+<div><b>87%</b><span>improved quality of life</span></div>
+<div><b>76%</b><span>increased personal income</span></div>
+<div><b>90%</b><span>increased commitment to serve</span></div>
+</div></div>
+
+<section id="model"><div class="wrap grid2">
+<div>
+<h2>A model built to outlast the training</h2>
+<p class="lead">Members don’t just take a course. They join a local chapter that meets every month, and graduates come back to lead it. That’s why 7,500+ volunteers run 1,200+ chapter groups across 17 countries.</p>
+</div>
+<div>
+<ol class="timeline" style="border:0;padding:0">
+<li><b>Start Now</b><p>Four-day bootcamp and the first 12 Rules of Thumb.</p></li>
+<li><b>Grow Now</b><p>Monthly chapter meetings and a working business plan.</p></li>
+<li><b>Expand Now</b><p>Significant business growth with peer support.</p></li>
+<li><b>Give Now</b><p>Graduates lead chapters and mentor new members.</p></li>
+</ol>
+</div>
+</div></section>
+
+<section id="history" style="background:var(--warm)"><div class="wrap">
+<h2>From 30 students to 170,000 graduates</h2>
+<ol class="timeline">
+<li><b>1999</b><p>The first school opens in the Philippines with 30 students.</p></li>
+<li><b>2010</b><p>Mexico opens; today it has 4,000+ members.</p></li>
+<li><b>2022</b><p>South America South opens; 1,200+ businesses created since.</p></li>
+<li><b>Today</b><p>8 areas, 17 countries, 1,200+ chapter groups.</p></li>
+</ol>
+</div></section>
+
+<section class="reports" id="reports"><div class="wrap">
+<h2>We publish the numbers</h2>
+<div class="grid4" style="margin-top:24px">
+<a class="rep" href="https://www.the-academy.org/wp-content/uploads/2026/05/2025-Annual-Report-4.pdf"><b>2025</b><span>Annual report (PDF)</span></a>
+<a class="rep" href="https://www.the-academy.org/wp-content/uploads/2025/05/Academy-2024-Digital-Annual-Report.pdf"><b>2024</b><span>Annual report (PDF)</span></a>
+<a class="rep" href="https://www.the-academy.org/wp-content/uploads/2025/03/2023-Digital-Academy-for-Creating-Enterprise-Annual-Report.pdf"><b>2023</b><span>Annual report (PDF)</span></a>
+<a class="rep" href="https://www.the-academy.org/financials/"><b>Financials</b><span>Audits and filings</span></a>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<blockquote>“Each act of support helps us empower individuals to lift themselves and their families out of poverty through entrepreneurship.”<cite>Cam Crowther, President</cite></blockquote>
+</div></section>
+
+<section class="give" id="give"><div class="wrap grid2">
+<div>
+<h2>Invest in the next graduate</h2>
+<p class="lead">Training is free for members. Gifts fund the curriculum, the member platform and local staff. Prefer to follow one group? Champion a chapter for a year.</p>
+</div>
+<div class="card">
+<b style="font:400 26px 'DM Serif Display',serif">Make a gift</b>
+<div class="amts"><button data-amt="$100">$100</button><button data-amt="$250" aria-pressed="true">$250</button><button data-amt="$500">$500</button><button data-amt="$1,000">$1,000</button></div>
+<label class="note"><input type="checkbox"> Make it monthly</label>
+<p></p><a class="btn" href="#" data-mock-give>Give <span data-amt-out>$250</span></a>
+<p class="note">Mock-up only. Nothing is charged.</p>
+</div>
+</div></section>
+
+<footer class="site"><div class="wrap">
+<div><b>Academy for Creating Enterprise</b><p>Igniting the entrepreneurial mindset in faith-driven people through training and support to create more abundant lives.</p><p>PO Box 299, Lehi, UT 84043 · 801-609-7448 · info@the-academy.org</p></div>
+<div><b>Impact</b><a href="#model">Programs</a><a href="#">Areas</a><a href="#">Rules of Thumb</a></div>
+<div><b>Get involved</b><a href="#give">Donate</a><a href="#">Champion a chapter</a><a href="#">Careers</a></div>
+<div><b>About</b><a href="#history">About us</a><a href="#reports">Annual reports</a><a href="#">Contact</a></div>
+</div></footer>
+<script src="shared.js"></script>
+</body>
+</html>
