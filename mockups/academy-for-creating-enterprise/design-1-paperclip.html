@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academy for Creating Enterprise · Design 1: From a Paperclip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* IDEA: the Start Now trade-up (a paperclip traded up into something that earns) is the story donors remember. */
+:root{--red:#C8202A;--ink:#21170F;--muted:#6A5D52;--cream:#FBF6EE;--sand:#F2E7D6;--gold:#E7B32E}
+body{background:var(--cream);color:var(--ink);font:18px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+header.site{background:var(--cream);border-bottom:1px solid #E6DACA}
+.btn{background:var(--red);color:#fff}.btn.alt{background:transparent;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.hero{position:relative;background:#EDE6DD url(img/hero-1.jpg) right center/cover;min-height:560px;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--cream) 0%,rgba(251,246,238,.92) 38%,rgba(251,246,238,0) 64%)}
+.hero .wrap{position:relative;width:100%}
+.hero h1{font-size:clamp(40px,5.6vw,72px);max-width:12ch;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{max-width:34ch;font-size:20px;color:var(--muted);margin:18px 0 26px}
+.trade{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 26px;font-weight:700;font-size:15px}
+.trade span{background:#fff;border:1px solid #E6DACA;border-radius:99px;padding:6px 12px}
+.trade i{font-style:normal;color:var(--red)}
+@media(max-width:760px){.hero{min-height:auto;padding:300px 0 36px;background-position:70% top;background-size:auto 300px;background-repeat:no-repeat}.hero::before{background:linear-gradient(180deg,rgba(251,246,238,0) 0,var(--cream) 300px)}}
+.proof{background:var(--red);color:#fff;padding:34px 0}
+.proof b{display:block;font:800 clamp(30px,3.6vw,44px)/1 Fraunces,serif}
+.proof span{font-size:15px;opacity:.9}
+.proof small{display:block;margin-top:18px;font-size:13px;opacity:.8}
+section{padding:80px 0}
+h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:14px}
+.lead{font-size:20px;color:var(--muted);max-width:60ch}
+.steps{counter-reset:s;margin-top:34px}
+.steps div{background:#fff;border-radius:14px;padding:22px;border-top:6px solid var(--gold);counter-increment:s}
+.steps div::before{content:"Stage " counter(s);display:block;font-size:13px;font-weight:700;color:var(--red);letter-spacing:.04em;text-transform:uppercase}
+.steps b{display:block;font:800 22px Fraunces,serif;margin:4px 0 6px}
+.steps p{margin:0;font-size:16px;color:var(--muted)}
+.stories{background:var(--sand)}
+.story{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;background:#fff;border-radius:16px;padding:22px}
+.story img{border-radius:50%}
+.story q{display:block;font:700 20px/1.4 Fraunces,serif}
+.story cite{display:block;margin-top:10px;font-style:normal;color:var(--muted);font-size:15px}
+@media(max-width:600px){.story{grid-template-columns:1fr}.story img{width:160px}}
+.give{background:var(--ink);color:#fff}
+.give h2{color:#fff}.give .lead{color:#D8CBBC}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:26px}
+.amts button{border:2px solid #E0D4C4;background:#fff;color:var(--ink)}
+.amts button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.card .btn{width:100%;margin-top:6px}
+.note{font-size:14px;color:var(--muted)}
+footer.site{background:#17100A;color:#CDBFAF}
+footer.site b{color:#fff}
+</style>
+</head>
+<body>
+<div class="mock">Mock-up by Impact Sidekick for the Academy for Creating Enterprise · <a href="index.html">See all three directions</a></div>
+<header class="site"><div class="wrap">
+<a class="logo" href="#"><img src="img/logo.png" alt="Academy for Creating Enterprise"></a>
+<nav><a href="#how">How it works</a><a href="#stories">Members</a><a href="#chapters">Chapters</a><a href="https://www.the-academy.org/financials/">Annual reports</a></nav>
+<a class="btn" href="#give">Donate</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<h1>It starts with a <em>paperclip.</em></h1>
+<p>On day one of training, every new member trades a single paperclip up into something that earns. Four days later, they leave with a real, working way to earn.</p>
+<div class="trade"><span>Paperclip</span><i>→</i><span>Trade</span><i>→</i><span>Trade</span><i>→</i><span>A first sale</span></div>
+<a class="btn" href="#give">Fund a new member</a> <a class="btn alt" href="#chapters">Champion a chapter</a>
+</div></section>
+
+<div class="proof"><div class="wrap">
+<div class="grid4">
+<div><b>170,000+</b><span>graduates</span></div>
+<div><b>50,000+</b><span>new businesses created</span></div>
+<div><b>76%</b><span>increased their personal income</span></div>
+<div><b>17</b><span>countries, 1,200+ chapter groups</span></div>
+</div>
+<small>From the-academy.org homepage and Areas page.</small>
+</div></div>
+
+<section id="how"><div class="wrap">
+<h2>Training that keeps going after day four</h2>
+<p class="lead">ACT NOW is a four-stage path. Members learn by doing, then stay in a local chapter that meets every month for support and mentoring.</p>
+<div class="grid4 steps">
+<div><b>Start Now</b><p>A four-day bootcamp: the paperclip trade-up and the first 12 Rules of Thumb.</p></div>
+<div><b>Grow Now</b><p>Monthly chapter meetings and a business plan that keeps moving.</p></div>
+<div><b>Expand Now</b><p>Bigger goals, better records and real business expansion.</p></div>
+<div><b>Give Now</b><p>Graduates lead chapters and mentor the next members.</p></div>
+</div>
+</div></section>
+
+<section class="stories" id="stories"><div class="wrap">
+<h2>What members say</h2>
+<div class="grid2" style="margin-top:26px">
+<div class="story"><img src="img/member-1.png" alt="Academy member family in front of their auto shop"><div><q>Thanks to Start Now, we learned that we can start a business and achieve self-reliance through entrepreneurship.</q><cite>Maria Rosângela, Brazil</cite></div></div>
+<div class="story"><img src="img/member-2.png" alt="Academy members with a delivery bicycle"><div><q>The Academy has been a game-changer for me, and I’m grateful for the growth and progress I’ve made.</q><cite>Helen, wholesale eggs, Nigeria</cite></div></div>
+</div>
+</div></section>
+
+<section id="chapters"><div class="wrap grid2">
+<div>
+<h2>Champion a chapter for a year</h2>
+<p class="lead">Pick a country, pick a local chapter group, and follow its members as they start and grow their businesses. It’s your personal window into the work.</p>
+<a class="btn" href="https://www.the-academy.org/chapter-champions/">Choose a chapter</a>
+</div>
+<img src="img/hero-2.jpg" alt="An Academy member arranging her goods, with a map of chapter countries" style="border-radius:16px">
+</div></section>
+
+<section class="give" id="give"><div class="wrap grid2">
+<div>
+<h2>Give someone their first paperclip</h2>
+<p class="lead">Your gift pays for the curriculum, the platform and the local staff that keep chapters running. Training is free for members.</p>
+<p class="lead">“The impact goes far beyond today—it creates opportunity, dignity, and hope that can bless generations to come.” <br><span style="font-size:16px">Cam Crowther, President</span></p>
+</div>
+<div class="card">
+<b style="font:800 22px Fraunces,serif">Make a gift</b>
+<div class="amts"><button data-amt="$25">$25</button><button data-amt="$50" aria-pressed="true">$50</button><button data-amt="$100">$100</button><button data-amt="$250">$250</button></div>
+<label class="note"><input type="checkbox" checked> Make it monthly</label>
+<a class="btn" href="#" data-mock-give>Give <span data-amt-out>$50</span></a>
+<p class="note">Mock-up only. Nothing is charged.</p>
+</div>
+</div></section>
+
+<footer class="site"><div class="wrap">
+<div><b>Academy for Creating Enterprise</b><p>Igniting the entrepreneurial mindset in faith-driven people through training and support to create more abundant lives.</p><p>PO Box 299, Lehi, UT 84043 · 801-609-7448 · info@the-academy.org</p></div>
+<div><b>Impact</b><a href="#how">Programs</a><a href="#">Areas</a><a href="#">Rules of Thumb</a></div>
+<div><b>Get involved</b><a href="#give">Donate</a><a href="#chapters">Champion a chapter</a><a href="#">Careers</a></div>
+<div><b>About</b><a href="#">About us</a><a href="#">Annual reports</a><a href="#">Contact</a></div>
+</div></footer>
+<script src="shared.js"></script>
+</body>
+</html>

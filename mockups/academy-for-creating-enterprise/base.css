@@ -1,0 +1,24 @@
+/* Academy for Creating Enterprise mock-ups: shared base. Each design sets its own colors and type. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;overflow-x:clip}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(5vw,18px)}
+.mock{background:#111;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}
+.mock a{color:#ffd76a}
+header.site .wrap{display:flex;align-items:center;gap:24px;padding-block:12px}
+header.site .logo img{height:48px;width:auto}
+header.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+header.site nav a{text-decoration:none;color:inherit}
+header.site .btn{margin-left:8px}
+@media(max-width:860px){header.site nav{display:none}header.site .btn{margin-left:auto}}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:8px;white-space:nowrap;cursor:pointer;border:0;font-size:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:center}
+@media(max-width:860px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.grid2{grid-template-columns:1fr}}
+.amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.amts button{font:inherit;font-weight:700;padding:12px 4px;border-radius:8px;cursor:pointer}
+footer.site{padding:40px 0 48px;font-size:15px}
+footer.site .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+footer.site a{color:inherit;display:block;margin:4px 0;text-decoration:none}
+@media(max-width:760px){footer.site .wrap{grid-template-columns:1fr 1fr}}

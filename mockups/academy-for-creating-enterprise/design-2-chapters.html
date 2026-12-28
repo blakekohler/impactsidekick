@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academy for Creating Enterprise · Design 2: Pick a Chapter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* IDEA: donors give to people, not programs. Lead with the chapters: pick a country, follow a group for a year. */
+:root{--blue:#1F5C99;--deep:#0F2D4D;--red:#D2232A;--sun:#F3C33B;--ink:#13202E;--muted:#55636F;--sky:#EEF4FA}
+body{background:#fff;color:var(--ink);font:18px/1.6 Archivo,system-ui,sans-serif}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance;font-weight:900;letter-spacing:-.01em}
+header.site{border-bottom:1px solid #E1E8EF}
+.btn{background:var(--red);color:#fff}.btn.sun{background:var(--sun);color:var(--deep)}.btn.ghost{background:#fff;color:var(--deep)}
+.hero{background:var(--sky) url(img/hero-2.jpg) right bottom/auto 100% no-repeat;padding:80px 0 90px}
+.hero h1{font-size:clamp(42px,6vw,78px);max-width:11ch;color:var(--deep)}
+.hero p{max-width:36ch;font-size:20px;color:var(--muted);margin:18px 0 26px}
+@media(max-width:900px){.hero{background-size:auto 240px;padding:260px 0 40px;background-position:right top}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;max-width:560px}
+.chips button{font:inherit;font-size:15px;font-weight:600;padding:7px 13px;border-radius:99px;border:1.5px solid #C9D6E2;background:#fff;color:var(--deep);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pick{font-size:16px;color:var(--muted);margin:0 0 14px}
+.pick b{color:var(--deep)}
+.band{background:var(--deep);color:#fff;padding:36px 0}
+.band b{display:block;font:900 clamp(30px,3.8vw,46px)/1 Archivo,sans-serif;color:var(--sun)}
+.band span{font-size:15px;color:#C8D6E4}
+section{padding:84px 0}
+h2{font-size:clamp(32px,4vw,50px);margin-bottom:14px;color:var(--deep)}
+.lead{font-size:20px;color:var(--muted);max-width:60ch}
+.how div{border-left:5px solid var(--sun);padding:6px 0 6px 18px}
+.how b{display:block;font-size:22px;font-weight:800;color:var(--deep)}
+.how p{margin:4px 0 0;color:var(--muted);font-size:16px}
+.areas{background:var(--sky)}
+.area{background:#fff;border-radius:14px;padding:22px}
+.area b{display:block;font-size:22px;font-weight:800;color:var(--blue)}
+.area small{display:block;color:var(--muted);font-size:14px;margin-bottom:10px}
+.area dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;font-size:16px}
+.area dd{margin:0;font-weight:800;color:var(--deep)}
+.member{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+.member img{border-radius:50%}
+.member q{display:block;font-size:20px;font-weight:600;line-height:1.45}
+.member cite{display:block;margin-top:8px;font-style:normal;color:var(--muted);font-size:15px}
+@media(max-width:600px){.member{grid-template-columns:1fr}.member img{width:130px}}
+.give{background:var(--red);color:#fff}
+.give h2{color:#fff}.give .lead{color:#FFE1E1}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:26px}
+.amts button{border:2px solid #D6E0EA;background:#fff;color:var(--deep)}
+.amts button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.card .btn{width:100%}
+.note{font-size:14px;color:var(--muted)}
+footer.site{background:var(--deep);color:#B9C9D8}
+footer.site b{color:#fff}
+</style>
+</head>
+<body>
+<div class="mock">Mock-up by Impact Sidekick for the Academy for Creating Enterprise · <a href="index.html">See all three directions</a></div>
+<header class="site"><div class="wrap">
+<a class="logo" href="#"><img src="img/logo.png" alt="Academy for Creating Enterprise"></a>
+<nav><a href="#how">How it works</a><a href="#areas">Where we work</a><a href="#stories">Members</a><a href="https://www.the-academy.org/financials/">Annual reports</a></nav>
+<a class="btn" href="#give">Donate</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<h1>Pick a chapter. Watch it grow.</h1>
+<p>Follow one local group of new entrepreneurs for a year and see what your support builds, meeting by meeting.</p>
+<p class="pick">Start with a country: <b data-country-out>Brazil</b></p>
+<div class="chips">
+<button data-country="Argentina">Argentina</button><button data-country="Bolivia">Bolivia</button><button data-country="Brazil" aria-pressed="true">Brazil</button><button data-country="Chile">Chile</button><button data-country="Colombia">Colombia</button><button data-country="Ecuador">Ecuador</button><button data-country="Ghana">Ghana</button><button data-country="Guatemala">Guatemala</button><button data-country="Honduras">Honduras</button><button data-country="Mexico">Mexico</button><button data-country="Nigeria">Nigeria</button><button data-country="Paraguay">Paraguay</button><button data-country="Peru">Peru</button><button data-country="Philippines">Philippines</button><button data-country="Uruguay">Uruguay</button><button data-country="Venezuela">Venezuela</button>
+</div>
+<a class="btn" href="https://www.the-academy.org/chapter-champions/">See chapters</a> <a class="btn ghost" href="#give">Or give once</a>
+</div></section>
+
+<div class="band"><div class="wrap grid4">
+<div><b>1,200+</b><span>chapter groups meeting every month</span></div>
+<div><b>7,500+</b><span>chapter volunteers</span></div>
+<div><b>170,000+</b><span>graduates</span></div>
+<div><b>87%</b><span>say their quality of life improved</span></div>
+</div></div>
+
+<section id="how"><div class="wrap">
+<h2>Champion a chapter in three steps</h2>
+<div class="grid3 how" style="margin-top:28px">
+<div><b>1. Choose a country</b><p>Sixteen countries across Latin America, West Africa and the Philippines.</p></div>
+<div><b>2. Choose a chapter</b><p>Search by city and pick the group you want to follow.</p></div>
+<div><b>3. Follow along</b><p>Your support keeps the training, platform and local staff going for the year.</p></div>
+</div>
+</div></section>
+
+<section class="areas" id="areas"><div class="wrap">
+<h2>Where the work happens</h2>
+<p class="lead">8 areas, 17 countries. Each area has its own director and team.</p>
+<div class="grid3" style="margin-top:26px">
+<div class="area"><b>Philippines</b><small>Founded 1999 · where it began</small><dl><dt>Members</dt><dd>7,000+</dd><dt>Businesses created</dt><dd>4,000+</dd><dt>Chapter volunteers</dt><dd>1,300+</dd></dl></div>
+<div class="area"><b>Mexico</b><small>Founded 2010</small><dl><dt>Members</dt><dd>4,000+</dd><dt>Businesses created</dt><dd>950+</dd><dt>Chapter volunteers</dt><dd>1,000+</dd></dl></div>
+<div class="area"><b>South America South</b><small>Founded 2022</small><dl><dt>Members</dt><dd>2,500+</dd><dt>Businesses created</dt><dd>1,200+</dd><dt>Chapter volunteers</dt><dd>600+</dd></dl></div>
+</div>
+<p class="note" style="margin-top:14px">Figures from the-academy.org Areas page. The live site would list all eight areas.</p>
+</div></section>
+
+<section id="stories"><div class="wrap grid2">
+<div class="member"><img src="img/member-1.png" alt="Academy member family in front of their auto shop"><div><q>Today we support our house with the sales of these products!</q><cite>Maria Rosângela, Brazil</cite></div></div>
+<div class="member"><img src="img/member-2.png" alt="Academy members with a delivery bicycle"><div><q>I’m continually learning new ways to expand my business through the Academy’s principles.</q><cite>Helen, wholesale eggs, Nigeria</cite></div></div>
+</div></section>
+
+<section class="give" id="give"><div class="wrap grid2">
+<div>
+<h2>Not ready to pick? Give where it’s needed most.</h2>
+<p class="lead">Training is free for members. Gifts fund the global curriculum, the member platform and the staff who support every chapter.</p>
+</div>
+<div class="card">
+<b style="font-size:22px;font-weight:900">Make a gift</b>
+<div class="amts"><button data-amt="$25">$25</button><button data-amt="$50" aria-pressed="true">$50</button><button data-amt="$100">$100</button><button data-amt="$250">$250</button></div>
+<label class="note"><input type="checkbox" checked> Make it monthly</label>
+<p></p><a class="btn" href="#" data-mock-give>Give <span data-amt-out>$50</span></a>
+<p class="note">Mock-up only. Nothing is charged.</p>
+</div>
+</div></section>
+
+<footer class="site"><div class="wrap">
+<div><b>Academy for Creating Enterprise</b><p>Igniting the entrepreneurial mindset in faith-driven people through training and support to create more abundant lives.</p><p>PO Box 299, Lehi, UT 84043 · 801-609-7448 · info@the-academy.org</p></div>
+<div><b>Impact</b><a href="#">Programs</a><a href="#areas">Areas</a><a href="#">Rules of Thumb</a></div>
+<div><b>Get involved</b><a href="#give">Donate</a><a href="#how">Champion a chapter</a><a href="#">Careers</a></div>
+<div><b>About</b><a href="#">About us</a><a href="#">Annual reports</a><a href="#">Contact</a></div>
+</div></footer>
+<script src="shared.js"></script>
+</body>
+</html>
