@@ -309,6 +309,16 @@
             transform: translateY(-2px);
         }
 
+        /* Skip link: hidden until it gets keyboard focus */
+        .skip-link {
+            position: fixed; top: 12px; left: 12px; z-index: 100000;
+            padding: 12px 20px; border-radius: 8px;
+            background: var(--slate); color: white; font-weight: 600;
+            text-decoration: none; transform: translateY(-200%);
+        }
+        .skip-link:focus { transform: translateY(0); outline: 3px solid var(--amber); outline-offset: 2px; }
+        main:focus { outline: none; }
+
         /* Navigation */
         nav {
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
@@ -326,7 +336,7 @@
         .top-banner p { color: rgba(255, 255, 255, 0.85); }
         .top-banner strong { color: white; }
         .top-banner a {
-            color: var(--amber); font-weight: 700;
+            color: var(--amber-light); font-weight: 700;
             text-decoration: none; white-space: nowrap;
             display: inline-flex; align-items: center; gap: 4px;
             transition: all 0.3s ease;
@@ -414,17 +424,18 @@
             position: fixed; top: 0; right: -100%; width: 320px; height: 100vh; 
             background: white;
             padding: 100px 30px 30px; 
-            transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+            visibility: hidden; /* keeps the closed menu out of the keyboard tab order */
+            transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.5s; 
             z-index: 1001;
             box-shadow: -20px 0 60px rgba(0, 0, 0, 0.15);
             overflow-y: auto;
         }
-        .mobile-menu.active { right: 0; }
+        .mobile-menu.active { right: 0; visibility: visible; transition-delay: 0s; }
         .mobile-menu-close { 
             position: absolute; top: 24px; right: 24px; 
             background: var(--cream); border: none; cursor: pointer; 
             color: var(--slate); padding: 12px; border-radius: 12px;
-            transition: all 0.3s ease;
+            transition: background 0.3s ease, color 0.3s ease; /* not "all": that delays focus when the menu opens */
         }
         .mobile-menu-close:hover { background: var(--coral); color: white; }
         .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
@@ -955,8 +966,10 @@
             font-size: 2.75rem; font-weight: 800;
             color: var(--slate); margin-bottom: 8px;
         }
-        .pricing-price span { font-size: 1rem; font-weight: 500; color: var(--gray-400); }
-        .pricing-note { font-size: 0.85rem; color: var(--gray-400); margin-bottom: 32px; }
+        .pricing-price span { font-size: 1rem; font-weight: 500; color: var(--gray-500); }
+        .pricing-note { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 32px; }
+        .pricing-card.featured .pricing-price span,
+        .pricing-card.featured .pricing-note { color: var(--gray-300); }
         .pricing-note-addon { margin-top: -28px; }
         .pricing-features { list-style: none; text-align: left; margin-bottom: 32px; }
         .pricing-features li {
@@ -1202,6 +1215,7 @@
             margin-bottom: 70px;
         }
         .footer-brand .logo-text { color: white; }
+        .footer-brand .logo-text span { color: var(--teal-light); }
         .footer-brand p { color: rgba(255, 255, 255, 0.6); margin-top: 24px; max-width: 320px; line-height: 1.75; }
         .footer-col h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 24px; }
         .footer-col ul { list-style: none; }
@@ -1283,6 +1297,8 @@
         <textarea name="message"></textarea>
     </form>
 
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Loading Screen -->
     <div class="loader" id="loader">
         <div class="loader-content">
@@ -1303,7 +1319,7 @@
 
     <!-- Mobile Menu -->
     <div class="mobile-menu-overlay" id="mobileOverlay"></div>
-    <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
         <button class="mobile-menu-close" id="mobileClose" aria-label="Close menu">
             <i data-lucide="x" style="width: 24px; height: 24px;"></i>
         </button>
@@ -1348,12 +1364,13 @@
                 <li><a href="#free-resources">Free Resources</a></li>
                 <li><a href="#contact" class="btn btn-nav"><span class="btn-text">Get Started</span></a></li>
             </ul>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
                 <div class="hamburger"><span></span><span></span><span></span></div>
             </button>
         </div>
     </nav>
 
+    <main id="main-content" tabindex="-1">
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-bg">
@@ -1825,6 +1842,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -1942,12 +1961,31 @@
             mobileMenu.classList.toggle('active', open);
             mobileOverlay.classList.toggle('active', open);
             mobileMenuBtn.classList.toggle('active', open);
+            mobileMenuBtn.setAttribute('aria-expanded', open);
             document.body.style.overflow = open ? 'hidden' : '';
+            if (open) mobileClose.focus();
         }
 
+        function closeMobileMenu() {
+            toggleMobileMenu(false);
+            mobileMenuBtn.focus();
+        }
+
+        // Keyboard: Escape closes the menu, Tab stays inside it while it's open
+        document.addEventListener('keydown', (e) => {
+            if (!mobileMenu.classList.contains('active')) return;
+            if (e.key === 'Escape') return closeMobileMenu();
+            if (e.key !== 'Tab') return;
+            const items = mobileMenu.querySelectorAll('button, a[href]');
+            const first = items[0], last = items[items.length - 1];
+            if (!mobileMenu.contains(document.activeElement)) { e.preventDefault(); first.focus(); return; }
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
+
         mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(true));
-        mobileClose.addEventListener('click', () => toggleMobileMenu(false));
-        mobileOverlay.addEventListener('click', () => toggleMobileMenu(false));
+        mobileClose.addEventListener('click', closeMobileMenu);
+        mobileOverlay.addEventListener('click', closeMobileMenu);
         mobileLinks.forEach(link => link.addEventListener('click', () => toggleMobileMenu(false)));
 
         // Process Tabs
@@ -2046,7 +2084,7 @@
         });
 
         // Smooth Anchor Scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
